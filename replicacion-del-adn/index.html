@@ -594,7 +594,7 @@ const DEF={
    names:['antiparalel','extremo','5 3','3 5','prima'],fn:'Indican la dirección de cada cadena; son antiparalelas y la cadena nueva solo crece de 5′ a 3′.'},
  molde:{n:'Cadena molde',c:'--old',src:'vp',w:'Cada una de las dos cadenas del ADN original, ya separadas por la helicasa.',
    h:'Sirve de modelo: frente a cada una de sus bases, la ADN polimerasa coloca el nucleótido complementario. Así, a partir de cada molde se fabrica una cadena nueva.',
-   r:{2:'Queda expuesta cuando se abre la horquilla.',3:'La primasa se une a ella para fabricar el primer.',4:'La de abajo se copia sin interrupciones: hebra continua.',5:'La de arriba se copia en pedazos: fragmentos de Okazaki.'},
+   r:{2:'Queda expuesta cuando se abre la horquilla.',3:'La primasa se une a ella para fabricar el primer.',4:'La de arriba se copia sin interrupciones: hebra continua.',5:'La de abajo se copia en pedazos: fragmentos de Okazaki.'},
    names:['molde','original','plantilla','parental','progenitora'],not:['nueva'],fn:'Es la cadena original que se lee para fabricar una cadena nueva complementaria.'},
  origen:{n:'Origen de replicación',c:'--focus',src:'px',w:'El punto del ADN donde empieza la replicación y se forma la horquilla.',
    h:'Desde ahí el ADN se abre en las dos direcciones (replicación bidireccional). En eucariotas cada cromosoma tiene muchos orígenes, para copiar más rápido.',
@@ -603,7 +603,7 @@ const DEF={
    h:'Es donde ocurre la copia. Avanza a medida que la helicasa separa las cadenas.',
    names:['horquilla'],fn:'Zona en forma de Y donde se separan las cadenas y quedan expuestos los moldes para copiarlos.'},
  horquilla2:{n:'La otra horquilla (bidireccional)',c:'--hel',src:'p',w:'Una segunda horquilla que sale del mismo origen de replicación, pero avanza en sentido contrario.',
-   h:'Hace que la replicación sea <b>bidireccional</b>: el ADN se abre hacia los dos lados del origen. En la animación seguimos solo la horquilla de la derecha.',
+   h:'Hace que la replicación sea <b>bidireccional</b>: el ADN se abre hacia los dos lados del origen. En la animación se sigue solo la horquilla de la izquierda.',
    names:['bidireccional','otra horquilla','horquilla'],fn:'Avanza en sentido contrario desde el mismo origen: la replicación es bidireccional.'},
  topo:{n:'Topoisomerasa',c:'--topo',src:'vp',w:'Enzima que actúa delante de la horquilla, sobre el ADN que todavía no se ha abierto.',
    h:'Desenrolla el ADN y <b>alivia la tensión del superenrollamiento</b> que se forma al abrir la doble hélice. Esto es necesario para que las demás enzimas puedan actuar sobre el ADN y replicarlo.',
@@ -622,7 +622,7 @@ const DEF={
    names:['primasa'],fn:'Fabrica los primers (cebadores) de ARN, el punto de inicio de cada cadena nueva.'},
  primer:{n:'Primer (cebador)',c:'--primer',src:'vp',w:'Una pequeña cadena de <b>ARN</b> que fabrica la primasa. También se llama "cebador".',
    h:'Es el punto de inicio: las ADN polimerasas solo adicionan nucleótidos sobre un fragmento previo de ácido nucleico, no pueden empezar una cadena desde cero. Al final se elimina y se reemplaza por ADN.',
-   r:{3:'La primasa lo fabrica sobre el molde de abajo.',4:'La ADN polimerasa III empieza a trabajar a partir de él.',5:'Cada fragmento de Okazaki empieza con su propio primer.',6:'La exonucleasa lo elimina y la ADN polimerasa I rellena el espacio con ADN.'},
+   r:{3:'La primasa lo fabrica sobre el molde de arriba.',4:'La ADN polimerasa III empieza a trabajar a partir de él.',5:'Cada fragmento de Okazaki empieza con su propio primer.',6:'La exonucleasa lo elimina y la ADN polimerasa I rellena el espacio con ADN.'},
    warn:'Error común: decir que el primer es de ADN. Es de <b>ARN</b>.',
    names:['primer','cebador','partidor','iniciador'],fn:'Pequeña cadena de ARN que sirve de punto de inicio para la ADN polimerasa; luego se elimina.'},
  pol3:{n:'ADN polimerasa III',c:'--pol',src:'vpx',w:'La enzima principal que fabrica las cadenas nuevas de ADN. Ese nombre se usa en bacterias; en eucariotas las principales son la δ y la ε.',
@@ -676,7 +676,7 @@ const STEPS=[
  {t:'Cómo es el ADN que se va a copiar',s:'Estructura',src:'vp',who:['adn','nucleotido','pares','puentes','extremos'],
   h:'<p>El ADN tiene <b>dos cadenas</b> enrolladas formando una <b>doble hélice</b>, modelo propuesto por Watson y Crick. Cada cadena es una secuencia de <b>desoxirribonucleótidos</b> (fosfato + desoxirribosa + base): A (adenina), C (citosina), G (guanina) y T (timina). Los fosfatos y los azúcares forman el esqueleto de azúcar-fosfato.</p><p>Las cadenas son <b>complementarias</b>: <b>A–T</b> se unen por <b>2 puentes de hidrógeno</b> y <b>C–G</b> por <b>3</b>. Esto estabiliza las cadenas y forma la estructura secundaria: la doble hélice.</p><p>Cada cadena tiene un extremo <b>5′</b> y uno <b>3′</b>. El ADN es <b>antiparalelo</b>: si una cadena va 5′→3′, la otra va 3′→5′. Esto explica cómo se replica.</p>'},
  {t:'Se abre la doble hélice: horquilla de replicación',s:'Iniciación',src:'vpx',who:['topo','helicasa','horquilla','ssb','puentes','molde','origen','horquilla2'],
-  h:'<p>El primer paso es <b>separar las dos cadenas</b>, rompiendo los <b>puentes de hidrógeno</b> entre las bases. Lo hace la <b>helicasa</b>, que continúa el desenrollamiento y forma la <b>horquilla de replicación</b>.</p><p>Delante, la <b>topoisomerasa</b> desenrolla el ADN y alivia la tensión del superenrollamiento, para que las enzimas puedan actuar sobre él. Las <b>proteínas de unión a la cadena simple</b> mantienen estable la horquilla.</p><p>Cada cadena de la horquilla es una <b>hebra molde</b>: a partir de ella se crea una hebra complementaria, y así de un ADN salen dos idénticos.</p><p class="note">La replicación empieza en un <b>origen de replicación</b> y avanza en las dos direcciones: es <b>bidireccional</b>. Aquí se sigue la horquilla de la derecha.</p>'},
+  h:'<p>El primer paso es <b>separar las dos cadenas</b>, rompiendo los <b>puentes de hidrógeno</b> entre las bases. Lo hace la <b>helicasa</b>, que continúa el desenrollamiento y forma la <b>horquilla de replicación</b>.</p><p>Delante, la <b>topoisomerasa</b> desenrolla el ADN y alivia la tensión del superenrollamiento, para que las enzimas puedan actuar sobre él. Las <b>proteínas de unión a la cadena simple</b> mantienen estable la horquilla.</p><p>Cada cadena de la horquilla es una <b>hebra molde</b>: a partir de ella se crea una hebra complementaria, y así de un ADN salen dos idénticos.</p><p class="note">La replicación empieza en un <b>origen de replicación</b> y avanza en las dos direcciones: es <b>bidireccional</b>. Aquí se sigue la horquilla de la izquierda.</p>'},
  {t:'La primasa coloca el primer',s:'Iniciación',src:'vp',who:['primasa','primer','molde'],
   h:'<p>Una enzima llamada <b>primasa</b> inicia el proceso: crea una pequeña cadena de <b>ARN</b> llamada <b>primer</b> o <b>cebador</b>. Es el punto de inicio de la hebra complementaria.</p><p class="ppt">Las ADN polimerasas solo adicionan nucleótidos sobre un fragmento previo de ácido nucleico (ADN o ARN). Por eso necesitan el primer.</p>'},
  {t:'La ADN polimerasa III fabrica la hebra continua',s:'Elongación',src:'vp',who:['pol3','continua','dntp','primer','molde','helicasa'],
@@ -700,9 +700,9 @@ const CAPS=[[0,'En el núcleo, el ADN está enrollado en las histonas: es la cro
  [21.5,'La helicasa llega al origen de replicación.'],
  [24,'La helicasa rompe los puentes de hidrógeno y separa las cadenas: se forma la horquilla de replicación.'],
  [27,'Las proteínas de unión a la cadena simple se pegan a las cadenas separadas y estabilizan la horquilla.'],
- [29,'El ADN se abre hacia los dos lados (bidireccional). Seguimos la horquilla de la derecha.'],
+ [29,'El ADN se abre hacia los dos lados (bidireccional). Seguimos la horquilla de la izquierda.'],
  [32,'Cada cadena separada es un molde para fabricar una cadena nueva.'],
- [33,'Llega la primasa a la cadena molde de abajo.'],
+ [33,'Llega la primasa a la cadena molde de arriba.'],
  [35.5,'La primasa fabrica un primer (cebador): una pequeña cadena de ARN que marca el punto de inicio.'],
  [42,'La ADN polimerasa III se une al primer.'],
  [44.5,'Incorpora desoxirribonucleótidos y alarga la cadena nueva de 5′ a 3′, hacia donde se abre la horquilla.'],
@@ -747,26 +747,28 @@ function segsAt(T){
  return {top,bot};
 }
 const cov=(s,x)=>s.some(q=>x>=q.a-3&&x<=q.b+3);
-function focusX(T){const F=forkX(T);if(T>=86||F==null)return 500;if(T>=54&&T<68)return pw(T,[[54,600],[59,360],[61,600],[64,540],[67,660]]);if(T>=68&&T<78)return 480;if(T>=78)return 470;return F-40}
+function focusX(T){const F=forkX(T);if(T>=86||F==null)return 500;if(T>=54&&T<68)return 1000-pw(T,[[54,600],[59,360],[61,600],[64,540],[67,660]]);if(T>=68&&T<78)return 520;if(T>=78)return 530;return 1040-F}
 
 /* ---------- escena en el tiempo T ---------- */
 function renderAt(T,opt){
  const o=Object.assign({labels:true,nums:null,interactive:true},opt||{});
- const out=[],lab=[],done=new Set();
+ const out=[],lab=[],done=new Set();let FL=false;
+ const flipA=a=>a==='start'?'end':a==='end'?'start':a;
  const H=(id,inner,extra='')=>o.interactive?`<g class="hit" data-id="${id}" tabindex="0" role="button" aria-label="${esc(DEF[id].n)}"${extra}>${inner}</g>`:`<g${extra}>${inner}</g>`;
  const st=(f,s,w,x='')=>`style="fill:${f||'none'};stroke:${s||'none'};stroke-width:${w||0};${x}"`;
  const leader=(x,y,lx,ly)=>{if(lx==null)return'';const sy=ly>y?y+5:y-17;return `<line x1="${x}" y1="${sy}" x2="${lx}" y2="${ly}" class="ld"/>`};
  function L(id,x,y,txt,anchor='middle',lx=null,ly=null,cls='lb',op=1){
+  if(FL){x=1000-x;y=556-y;anchor=flipA(anchor);if(lx!=null){lx=1000-lx;ly=544-ly;}}
   if(o.nums){const n=o.nums[id];if(n&&!done.has(id)&&op>.3){done.add(id);const by=y-6;
     lab.push(`${lx!=null?`<line x1="${x}" y1="${by}" x2="${lx}" y2="${ly}" class="ld"/>`:''}<g class="badge"><circle cx="${x}" cy="${by}" r="14"/><text x="${x}" y="${by+5}" text-anchor="middle">${n}</text></g>`);}return;}
   if(!o.labels||op<=0.05)return;
   lab.push(H(id,`${cls==='lb-in'?'':leader(x,y,lx,ly)}<text x="${x}" y="${y}" text-anchor="${anchor}" class="${cls}">${txt}</text>`,op<1?` style="opacity:${op.toFixed(2)}"`:''));
  }
- const A=(x,y,txt,anchor='middle',cls='an',always=false,op=1)=>{if(!always&&(o.nums||!o.labels))return;if(op<=0.05)return;lab.push(`<text x="${x}" y="${y}" text-anchor="${anchor}" class="${cls}"${op<1?` style="opacity:${op.toFixed(2)}"`:''}>${txt}</text>`)};
+ const A=(x,y,txt,anchor='middle',cls='an',always=false,op=1)=>{if(FL){x=1000-x;y=556-y;anchor=flipA(anchor);}if(!always&&(o.nums||!o.labels))return;if(op<=0.05)return;lab.push(`<text x="${x}" y="${y}" text-anchor="${anchor}" class="${cls}"${op<1?` style="opacity:${op.toFixed(2)}"`:''}>${txt}</text>`)};
  const ribbon=(d,c,op=1)=>`<g style="opacity:${op.toFixed(2)}"><path d="${d}" ${st(null,c,26,'stroke-linejoin:round;stroke-linecap:round')}/><path d="${d}" ${st(null,'var(--stage)',16,'stroke-linejoin:round;stroke-linecap:round')}/><path d="${d}" ${st(null,c,3,'stroke-dasharray:3 7;opacity:.8')}/></g>`;
  const pts=a=>'M'+a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' L');
  function inset(title,lines,id,op){if(o.nums||!o.labels||op<=0.05)return;
-  const body=`<g class="inset" style="opacity:${op.toFixed(2)}"><rect x="672" y="12" width="316" height="${30+lines.length*23}" rx="10"/><text x="686" y="34" class="it">${title}</text>${lines.map((l,i)=>`<text x="686" y="${58+i*23}" class="il">${l}</text>`).join('')}</g>`;
+  const ix=FL?12:672;const body=`<g class="inset" style="opacity:${op.toFixed(2)}"><rect x="${ix}" y="12" width="316" height="${30+lines.length*23}" rx="10"/><text x="${ix+14}" y="34" class="it">${title}</text>${lines.map((l,i)=>`<text x="${ix+14}" y="${58+i*23}" class="il">${l}</text>`).join('')}</g>`;
   lab.push(id?H(id,body):body);}
  const chOp=(a,b)=>Math.min(lin(T,a,a+.6),1-lin(T,b-.6,b));
  const pac=(cx,cy,r,dir,op)=>{const m=(18+16*Math.abs(Math.sin(T*9)))*Math.PI/180;const ax=cx+dir*r*Math.cos(m),ay1=cy-r*Math.sin(m),ay2=cy+r*Math.sin(m);
@@ -795,9 +797,9 @@ function renderAt(T,opt){
    inset('Antes de la fase S',['ADN + histonas = cromatina','Condensado → no se replica','Se separa de las histonas','→ se descondensa'],null,chOp(0,10));
   }
   /* ---- estado de la horquilla ---- */
-  const F=forkX(T),Lf=leftX(T);const S=segsAt(T);
+  const F=forkX(T),Lf=leftX(T);const S=segsAt(T);FL=F!=null;
   if(dsOp>0.01){
-   out.push(`<g style="opacity:${dsOp.toFixed(2)}">`);
+   out.push(`<g style="opacity:${dsOp.toFixed(2)}" transform="rotate(180 500 272)">`);
    const ty=x=>lerp(YT0,YTA,openAt(x,F,Lf)),by=x=>lerp(YB0,YBA,openAt(x,F,Lf));
    const tp=[],bp=[];for(let x=X0;x<=X1;x+=5){tp.push([x,ty(x)]);bp.push([x,by(x)])}
    /* dientes (bases) */
@@ -814,7 +816,7 @@ function renderAt(T,opt){
    out.push(H(id0,`<path d="${pts(bp)}" ${st(null,'transparent',16)}/><path d="${pts(bp)}" ${st(null,'var(--old)',6,'stroke-linecap:round;stroke-linejoin:round')}/>`));
    if(F!=null){const hx=Math.max(F-150,X0);out.push(H('horquilla',`<path d="M${hx},${YTA+30} L${F},${YMID-8} L${F},${YMID+8} L${hx},${YBA-30}Z" ${st('transparent')}/>`));}
    /* extremos */
-   const e5=(x,y,t,an)=>lab.push(H('extremos',`<text x="${x}" y="${y}" text-anchor="${an}" class="an mono" style="font-size:14px;font-weight:700;fill:var(--ink)">${t}</text>`));
+   const e5=(x,y,t,an)=>{if(FL){x=1000-x;y=554-y;an=flipA(an);}lab.push(H('extremos',`<text x="${x}" y="${y}" text-anchor="${an}" class="an mono" style="font-size:14px;font-weight:700;fill:var(--ink)">${t}</text>`))};
    if(!o.nums){e5(X0-6,ty(X0)+5,'5′','end');e5(X0-6,by(X0)+5,'3′','end');e5(X1+6,ty(X1)+5,'3′','start');e5(X1+6,by(X1)+5,'5′','start');}
    /* cadenas nuevas */
    const drawSeg=(s,y)=>{const col=s.k==='pri'?'var(--primer)':'var(--new)';out.push(H(s.id,`<path d="M${s.a.toFixed(1)},${y} L${s.b.toFixed(1)},${y}" ${st(null,'transparent',16)}/><path d="M${s.a.toFixed(1)},${y} L${s.b.toFixed(1)},${y}" ${st(null,col,7)}/>`));};
@@ -841,6 +843,7 @@ function renderAt(T,opt){
     L('extremos',X1-6,YB0+104,'extremos 5′ y 3′','end',X1+8,YB0+10,'lb sm',no);
     inset('Complementariedad',['A = T → 2 puentes de H','C ≡ G → 3 puentes de H','Una 5′→3′, la otra 3′→5′'],null,no);
    }
+   out.push('<g transform="rotate(180 500 272)">');
    /* ---- proteínas ---- */
    const Fx=F==null?300:F;
    /* topoisomerasa */
@@ -854,7 +857,7 @@ function renderAt(T,opt){
    /* otra horquilla */
    if(T>=24&&Lf>-60){const lo=lin(T,24,25)*(1-lin(T,33,36));const lx=Lf+6;
     out.push(H('horquilla2',`<path d="${hexa(lx,YMID,24)}" ${st('var(--hel)','var(--stage)',3,`opacity:${(.55*lo).toFixed(2)}`)}/>`));
-    if(T<32)L('horquilla2',Math.max(lx+30,24),YMID+84,'← otra horquilla (bidireccional)','start',lx+6,YMID+26,'lb sm',lo);}
+    if(T<32)L('horquilla2',Math.max(lx+30,24),YMID+84,'otra horquilla (bidireccional) →','start',lx+6,YMID+26,'lb sm',lo);}
    /* origen */
    if(T>=21.5&&T<44){const oo=Math.min(lin(T,21.5,22.2),1-lin(T,42,44));out.push(H('origen',`<path d="M300,${YMID-9} L309,${YMID} L300,${YMID+9} L291,${YMID}Z" ${st('var(--focus)',null,0,`opacity:${oo.toFixed(2)}`)}/>`));
     if(T<32)L('origen',T<24?300:285,T<24?YMID+80:YMID+40,'origen de replicación',T<24?'middle':'end',T<24?300:296,T<24?YMID+12:YMID+6,'lb sm',oo);}
@@ -897,15 +900,15 @@ function renderAt(T,opt){
    if(dn.length){let g='';const C=['A','T','G','C'];dn.forEach(([px,py,dir])=>{for(let i=0;i<6;i++){const th=.5+i*.4,f=((T*.9+i/6)%1);const r=(1-f)*96;const x=px+dir*Math.cos(th)*r*.9,y=py+(dir>0?-1:1)*(16+Math.abs(Math.sin(th))*r*.75);
       g+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" ${st(`var(--b${C[i%4]})`,null,0,`opacity:${(Math.sin(Math.PI*f)*.9).toFixed(2)}`)}/>`}});
      out.push(H('dntp',g));
-     if(LP&&T>=44.5&&T<54)L('dntp',LP.x-40,YMID-40,'desoxirribonucleótidos','end',LP.x-34,LP.y-80,'lb sm',lin(T,44.5,45.2));
+     if(LP&&T>=44.5&&T<54)L('dntp',LP.x-110,YMID+20,'desoxirribonucleótidos','end',LP.x-60,LP.y-55,'lb sm',o.nums?1:lin(T,44.5,45.2)*(1-lin(T,46,46.8)));
      else if(UP&&T>=56.5&&T<68)L('dntp',UP.x+60,YMID+40,'desoxirribonucleótidos','start',UP.x+36,YTN+34,'lb sm',.95);}
    if(LP){out.push(H('pol3',polBox(LP.x,LP.y,58,46,'var(--pol)','var(--polEdge)',.92*LP.o)));
     if(T<54)L('pol3',LP.x,YBA+44,'ADN polimerasa III','middle',LP.x,LP.y+24,'lb',LP.o);}
    if(UP){out.push(H('pol3',polBox(UP.x,UP.y,58,46,'var(--pol)','var(--polEdge)',.92*UP.o)));
     L('pol3',UP.x,YTA-30,'ADN polimerasa III','middle',UP.x,UP.y-24,'lb',UP.o);}
    /* hebras nuevas: etiquetas */
-   if(T>=46&&T<86){const lt=leadTip(T),cx=(370+lt)/2;L('continua',Math.max(cx-50,280),T>=70.6&&T<81?YMID+24:YMID+50,`hebra continua (líder) · 5′→3′ →`,'middle',Math.max(cx,300),YBN-6,'lb',lin(T,46,47)*(T<54?1:T<68?1:.9));}
-   if(T>=57&&T<86){L('discontinua',T<68?250:220,YMID-48,'← hebra discontinua (rezagada)','middle',T<68?250:220,YTN+6,'lb',lin(T,57,58));
+   if(T>=46&&T<86){const lt=leadTip(T),cx=(370+lt)/2;L('continua',Math.max(cx-50,280),T>=70.6&&T<81?YMID+24:YMID+50,`← hebra continua (líder) · crece 5′→3′`,'middle',Math.max(cx,300),YBN-6,'lb',lin(T,46,47)*(T<54?1:T<68?1:.9));}
+   if(T>=57&&T<86){L('discontinua',T<68?250:220,YMID-48,'hebra discontinua (rezagada) →','middle',T<68?250:220,YTN+6,'lb',lin(T,57,58));
     const oc=T<61?365:T<68?525:360;L('okazaki',oc,YMID-20,'fragmento de Okazaki','middle',oc,YTN+6,'lb sm',T<61?lin(T,57,58):1);}
    if(T>=46&&T<68)A(322,YBN+5,'5′','end','an mono',false,lin(T,46,47));
    /* exonucleasa y ADN polimerasa I */
@@ -926,6 +929,7 @@ function renderAt(T,opt){
    if(T>=79.5&&T<83.5){const ly=pw(T,[[79.5,480],[80.5,YBN]]);const lo=Math.min(lin(T,79.5,80),1-lin(T,82.8,83.5));const glow=T>80.6&&T<81.8;
     out.push(H('ligasa',`<circle cx="370" cy="${ly.toFixed(1)}" r="17" ${st('var(--lig)','var(--stage)',2,`fill-opacity:.85;opacity:${lo.toFixed(2)}`)}/>${glow?`<circle cx="370" cy="${ly.toFixed(1)}" r="${(22+3*Math.abs(Math.sin(T*8))).toFixed(1)}" ${st(null,'var(--focus)',2.5)}/>`:''}`));
     L('ligasa',370,YBA+44,'ADN ligasa','middle',370,ly+19,'lb',lo);}
+   out.push('</g>');
    /* recuadros */
    inset('Iniciación',['Topoisomerasa: alivia la tensión','Helicasa: rompe puentes de H','Proteínas de unión: estabilizan'],null,chOp(21,32));
    inset('El primer',['Pequeña cadena de ARN','La pone la primasa','= cebador (iniciador)'],null,chOp(33.5,42));
@@ -934,6 +938,7 @@ function renderAt(T,opt){
   out.push('</g>');
  }
  /* ---- parte 8: dos ADN hijos ---- */
+ FL=false;
  if(sceneB>0.01){
   out.push(`<g style="opacity:${sceneB.toFixed(2)}">`);
   const amp=22*prog(T,88,91.5),ph=T*.8;
@@ -953,8 +958,8 @@ function renderAt(T,opt){
   duplex(140,true,0);duplex(360,false,1.3);
   const lo=lin(T,88,89),l2=lin(T,89,90);
   L('hija',150,46,'ADN hijo 1','middle',150,90,'lb',lo);L('hija',150,474,'ADN hijo 2','middle',150,410,'lb',lo);
-  L('original',470,46,'cadena original','middle',470,yA(470,140,0)-4,'lb',l2);L('nueva',760,46,'cadena nueva','middle',760,yB(760,140,0)-4,'lb',l2);
-  L('nueva',470,474,'cadena nueva (continua)','middle',470,yA(470,360,1.3)+4,'lb sm',l2);L('original',760,474,'cadena original','middle',760,yB(760,360,1.3)+4,'lb sm',l2);
+  L('original',470,46,'cadena original','middle',470,yA(470,140,0)-4,'lb',l2);L('nueva',760,46,'cadena nueva (continua)','middle',760,yB(760,140,0)-4,'lb',l2);
+  L('nueva',470,474,'cadena nueva (discontinua ya unida)','middle',470,yA(470,360,1.3)+4,'lb sm',l2);L('original',760,474,'cadena original','middle',760,yB(760,360,1.3)+4,'lb sm',l2);
   L('pares',380,256,'mismos pares de bases → ADN idénticos','middle',380,yB(380,140,0)+6,'lb',lin(T,92.5,93.5));
   L('extremos',X1-40,256,'extremos 5′ y 3′','end',X1-4,yB(X1,140,0)+8,'lb sm',lin(T,93,94));
   A(500,290,'Semiconservativa: cada ADN hijo = 1 cadena original + 1 cadena nueva','middle','an strong',false,lin(T,89.5,90.5));
@@ -1193,8 +1198,8 @@ const ABS=[
  {q:'Las imágenes A y B muestran la misma horquilla en dos momentos. Explique qué enzimas actuaron para pasar de A a B y qué consecuencia tendría que alguna de ellas faltara.',
   m:'En A la hebra discontinua tiene fragmentos de Okazaki separados, cada uno con su primer de ARN (naranja). En B ya no hay primers ni cortes. Actuaron la exonucleasa, que eliminó los primers; la ADN polimerasa I, que rellenó esos espacios con ADN; y la ADN ligasa, que unió los fragmentos. Si faltara la ligasa, la cadena nueva quedaría en pedazos; si faltara la exonucleasa o la polimerasa I, quedarían trozos de ARN en el ADN.',
   svg:()=>ABfig(67.5,85.5)},
- {q:'Las imágenes A y B muestran dos momentos de la elongación. Explique por qué en B la cadena de arriba se fabrica en pedazos mientras la de abajo es continua.',
-  m:'La ADN polimerasa III solo trabaja en sentido 5′→3′. Abajo, ese sentido va hacia la horquilla, así que la hebra continua (líder) se alarga sin detenerse con un solo primer (A). Arriba, el molde va en sentido contrario, así que la copia debe hacerse alejándose de la horquilla: cada vez que se abre más molde, la primasa pone un nuevo primer y la polimerasa fabrica un fragmento de Okazaki (B). Por eso la replicación es semidiscontinua.',
+ {q:'Las imágenes A y B muestran dos momentos de la elongación. Explique por qué en B la cadena de abajo se fabrica en pedazos mientras la de arriba es continua.',
+  m:'La ADN polimerasa III solo trabaja en sentido 5′→3′. Arriba, ese sentido va hacia la horquilla, así que la hebra continua (líder) se alarga sin detenerse con un solo primer (A). Abajo, el molde va en sentido contrario, así que la copia debe hacerse alejándose de la horquilla: cada vez que se abre más molde, la primasa pone un nuevo primer y la polimerasa fabrica un fragmento de Okazaki (B). Por eso la replicación es semidiscontinua.',
   svg:()=>ABfig(51,65.5)}];
 
 /* ---------- temas de transcripción y ARN ---------- */
