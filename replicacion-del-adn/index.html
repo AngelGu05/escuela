@@ -898,7 +898,7 @@ function renderAt(T,opt){
      if(!cov(S.top,x)&&!(T>=54.5&&x>=420&&x<=480)){g+=`<circle cx="${x}" cy="${YTA}" r="${(8*s).toFixed(1)}" ${st('var(--ssb)','var(--stage)',1.5)}/>`;if(firstT==null)firstT=x}
      if(!cov(S.bot,x)&&!(T>=33&&T<38&&x>=320&&x<=380)){g+=`<circle cx="${x}" cy="${YBA}" r="${(8*s).toFixed(1)}" ${st('var(--ssb)','var(--stage)',1.5)}/>`;if(firstB==null)firstB=x}}
     if(g)out.push(H('ssb',g));
-    const showS=T<32||(T>=54&&T<68);
+    const showS=T<32||(T>=63.8&&T<68)||!!o.nums;
     if(showS){if(firstT!=null)L('ssb',Math.min(firstT,560),T<32?YTA-56:YTA-30,'proteínas de unión a la cadena simple','start',firstT,YTA-9,'lb sm',s);
      else if(firstB!=null)L('ssb',Math.min(firstB,560),YBA+44,'proteínas de unión a la cadena simple','start',firstB,YBA+9,'lb sm',s);}}
    /* moldes */
@@ -922,15 +922,26 @@ function renderAt(T,opt){
    /* ADN polimerasa III (continua) */
    let LP=null;
    if(T>=42){const p=prog(T,42,44);LP={x:lerp(470,leadTip(T),p),y:lerp(480,(YBN+YBA)/2,p),o:Math.min(lin(T,42,42.6),T<86?1:0)};
-    if(T>=44&&T<62.5&&leadTip(T)<719)dn.push([LP.x,LP.y,1]);}
+    if(T>=44&&T<62.5&&leadTip(T)<719)dn.push(1);}
    let UP=null;
-   if(T>=55.5){const ux=pw(T,[[55.5,470],[56.5,430],[59,300],[60.5,520],[61,580],[63.5,470],[65.5,640],[66,680],[67.5,620],[68.4,620]]),uy=pw(T,[[55.5,40],[56.5,(YTA+YTN)/2]]);const uo=Math.min(lin(T,55.5,56.1),1-lin(T,67.6,68.4));
-    if(uo>0){UP={x:ux,y:uy,o:uo};if((T>56.5&&T<59)||(T>61&&T<63.5)||(T>66&&T<67.5))dn.push([ux,uy,-1]);}}
-   if(dn.length){let g='';const C=['A','T','G','C'];dn.forEach(([px,py,dir])=>{for(let i=0;i<6;i++){const th=.5+i*.4,f=((T*.9+i/6)%1);const r=(1-f)*96;const x=px+dir*Math.cos(th)*r*.9,y=py+(dir>0?-1:1)*(16+Math.abs(Math.sin(th))*r*.75);
-      g+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" ${st(`var(--b${C[i%4]})`,null,0,`opacity:${(Math.sin(Math.PI*f)*.9).toFixed(2)}`)}/>`}});
+   const upX=t=>pw(t,[[55.5,470],[56.5,430],[59,300],[60.5,520],[61,580],[63.5,470],[65.5,640],[66,680],[67.5,620],[68.4,620]]);
+   if(T>=55.5){const ux=upX(T),uy=pw(T,[[55.5,40],[56.5,(YTA+YTN)/2]]);const uo=Math.min(lin(T,55.5,56.1),1-lin(T,67.6,68.4));
+    if(uo>0){UP={x:ux,y:uy,o:uo};if((T>56.5&&T<59)||(T>61&&T<63.5)||(T>66&&T<67.5))dn.push(0);}}
+   /* nucleótidos que llegan uno a uno a la polimerasa, con la base complementaria al molde */
+   if(dn.length){let g='';const CY=1.6,NN=5;
+    const nuc=(x,y,a,b,op)=>{const r=a*Math.PI/180,dx=Math.cos(r),dy=Math.sin(r);
+     return `<g style="opacity:${op.toFixed(2)}"><line x1="${(x-dx*8).toFixed(1)}" y1="${(y-dy*8).toFixed(1)}" x2="${(x+dx*11).toFixed(1)}" y2="${(y+dy*11).toFixed(1)}" ${st(null,`var(--b${b})`,6.5,'stroke-linecap:round')}/><circle cx="${(x-dx*11).toFixed(1)}" cy="${(y-dy*11).toFixed(1)}" r="5.2" ${st('#C9D2E0','var(--stage)',1.4)}/></g>`};
+    dn.forEach(lead=>{for(let k=0;k<NN;k++){const ph=T/CY+k/NN,f=ph-Math.floor(ph),cyc=Math.floor(ph);const ta=T+(1-f)*CY;
+      const ok=lead?(ta<62&&leadTip(ta)<719):((ta>56.5&&ta<59)||(ta>61&&ta<63.5)||(ta>66&&ta<67.5));if(!ok)continue;
+      const tx=lead?leadTip(ta):upX(ta);const bi=Math.max(0,Math.min(NR-1,Math.round((tx-X0-8)/14)));const base=lead?SEQ[bi]:COMP[SEQ[bi]];
+      const ty=lead?(YBN+3+YBA-22)/2:(YTA+22+YTN-3)/2;const th=.7+k*1.3+cyc*2.1;
+      const sx=tx+(lead?-1:1)*(30+60*Math.abs(Math.cos(th))),sy=lead?250+45*Math.sin(th):294+45*Math.sin(th);
+      const e=ease(f),x=lerp(sx,tx,e)+(1-e)*7*Math.sin(T*2.6+k*1.7),y=lerp(sy,ty,e)+(1-e)*5*Math.cos(T*2.2+k);
+      const a=(lead?90:-90)+(1-e)*(160+k*45);const op=Math.min(1,f*5)*(1-lin(f,.88,1));
+      g+=nuc(x,y,a,base,op);}});
      out.push(H('dntp',g));
      if(LP&&T>=44.5&&T<54)L('dntp',LP.x-110,YMID+20,'desoxirribonucleótidos','end',LP.x-60,LP.y-55,'lb sm',o.nums?1:lin(T,44.5,45.2)*(1-lin(T,46,46.8)));
-     else if(UP&&T>=56.5&&T<68)L('dntp',UP.x+60,YMID+40,'desoxirribonucleótidos','start',UP.x+36,YTN+34,'lb sm',.95);}
+     else if(o.nums&&UP&&T>=56.5&&T<68)L('dntp',UP.x+60,YMID+40,'desoxirribonucleótidos','start',UP.x+36,YTN+34,'lb sm',1);}
    if(LP){out.push(H('pol3',polBox(LP.x,LP.y,58,46,'var(--pol)','var(--polEdge)',.92*LP.o)));
     if(T<54)L('pol3',LP.x,YBA+44,'ADN polimerasa III','middle',LP.x,LP.y+24,'lb',LP.o);}
    if(UP){out.push(H('pol3',polBox(UP.x,UP.y,58,46,'var(--pol)','var(--polEdge)',.92*UP.o)));
