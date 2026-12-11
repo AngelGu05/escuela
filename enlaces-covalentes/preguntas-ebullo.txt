@@ -1,0 +1,507 @@
+P: ¿Qué es un enlace químico?
+O: qué significa enlace químico; definición de enlace
+R: Es la fuerza de atracción que mantiene unidos a los átomos. Hay tres tipos: iónico, covalente y metálico.
+
+P: ¿Qué es un enlace covalente?
+O: definición de enlace covalente; qué es compartir electrones
+R: Es el enlace en el que dos átomos comparten pares de electrones. Se da entre no metales, por ejemplo en H₂O, CO₂ o CCl₄.
+
+P: ¿Qué es la regla del octeto?
+O: qué dice la regla del octeto; octeto; por qué 8 electrones
+R: Dice que los átomos tienden a ganar, perder o compartir electrones hasta estar rodeados por ocho electrones de valencia, como los gases nobles. El H es la excepción: solo necesita 2.
+
+P: ¿Qué es un octeto?
+O: qué significa octeto; ocho electrones
+R: Son 8 electrones de valencia alrededor de un átomo: las subcapas s y p llenas. En Lewis se ve como cuatro pares de puntos (o rayas) alrededor del átomo.
+
+P: ¿Qué es una estructura de Lewis?
+O: qué es un diagrama de Lewis; para qué sirve la estructura de Lewis
+R: Es un dibujo de la molécula con todos sus átomos y sus electrones de valencia: los pares compartidos (enlaces) se dibujan como rayas y los no compartidos (pares solitarios) como dos puntos.
+
+P: ¿Qué son los electrones de valencia?
+O: qué es valencia; electrones del último nivel
+R: Son los electrones del último nivel de energía del átomo. Son los que forman los enlaces. En los grupos A, el número del grupo te dice cuántos tiene: 1A = 1, 4A = 4, 7A = 7.
+
+P: ¿Cómo sé cuántos electrones de valencia tiene un átomo?
+O: cómo saco los electrones de valencia; electrones de valencia por grupo; cuántos tiene el oxígeno
+R: Miras su grupo en la tabla periódica: grupo 1A = 1, 2A = 2, 3A = 3, 4A = 4, 5A = 5, 6A = 6, 7A = 7, 8A = 8. Ejemplos: H 1, C 4, N 5, O 6, F 7, Cl 7, S 6, P 5, B 3.
+
+P: ¿Cuáles son los pasos para hacer una estructura de Lewis?
+O: cómo se hace una estructura de Lewis; procedimiento de Lewis; pasos
+R: 1. Suma los electrones de valencia (± la carga si es ion). 2. Pon el átomo central (el menos electronegativo, nunca el H) y únelo con enlaces sencillos. 3. Completa los octetos de los átomos de afuera. 4. Pon los electrones que sobren en el central. 5. Calcula la carga formal. 6. Revisa si el central cumple el octeto; si no, forma enlaces dobles o triples.
+
+P: ¿Cómo sumo los electrones de valencia de una molécula?
+O: total de electrones; cómo cuento los electrones; suma de electrones de valencia
+R: Multiplica los electrones de valencia de cada elemento por cuántos átomos hay (el subíndice) y suma todo. Ejemplo CCl₄: C = 4 × 1 = 4, Cl = 7 × 4 = 28, total 32 e⁻.
+
+P: ¿Cómo escojo el átomo central?
+O: cuál va en el centro; átomo central; quién es el central
+R: El átomo central es el MENOS electronegativo (sin contar el H). Casi siempre es el que aparece una sola vez en la fórmula. En CCl₄ es el C; en NH₃ es el N; en Cl₂O es el O porque hay dos Cl.
+
+P: ¿Por qué el hidrógeno nunca es el átomo central?
+O: H en el centro; por qué el H va afuera
+R: Porque el H solo puede formar un enlace (se llena con 2 electrones). El átomo central tiene que unirse a dos o más átomos.
+
+P: ¿Qué es la electronegatividad?
+O: EN; qué significa electronegativo
+R: Es la capacidad de un átomo para atraer los electrones de un enlace. Aumenta hacia la derecha y hacia arriba de la tabla. El F es el más electronegativo (4.0).
+
+P: ¿Qué es un par solitario?
+O: par no enlazante; par libre; par no compartido; puntos
+R: Es un par de electrones que no se comparte en un enlace. Se dibuja como dos puntos junto al átomo. Por ejemplo, el O del agua tiene 2 pares solitarios.
+
+P: ¿Qué es un par enlazante?
+O: par compartido; qué es la raya
+R: Es un par de electrones compartido entre dos átomos, o sea, un enlace. Se dibuja como una raya (–) que vale 2 electrones.
+
+P: ¿Qué es un enlace sencillo?
+O: enlace simple; una raya
+R: Es cuando dos átomos comparten un par de electrones (2 e⁻). Se dibuja con una raya: H–Cl.
+
+P: ¿Qué es un enlace doble?
+O: doble enlace; dos rayas
+R: Es cuando dos átomos comparten dos pares de electrones (4 e⁻). Se dibuja con dos rayas: O=C=O.
+
+P: ¿Qué es un enlace triple?
+O: triple enlace; tres rayas
+R: Es cuando dos átomos comparten tres pares de electrones (6 e⁻). Se dibuja con tres rayas: N≡N, H–C≡N.
+
+P: ¿Cuándo tengo que poner un enlace doble o triple?
+O: cuándo se usa enlace múltiple; enlace múltiple; cuando no alcanzan los electrones
+R: Cuando después de poner todos los electrones el átomo central no completa su octeto. Entonces mueves un par solitario de un átomo de afuera para compartirlo con el central. Si sigue faltando, mueves otro.
+
+P: ¿Qué hago si los electrones no alcanzan para completar los octetos?
+O: faltan electrones; no completa el octeto
+R: Formas enlaces múltiples: un átomo de afuera comparte uno de sus pares solitarios con el central. Así el central gana 2 electrones sin cambiar el total.
+
+P: ¿Qué hago si me sobran electrones?
+O: sobran electrones; electrones de más
+R: Después de completar los octetos de los átomos de afuera, los que sobran van en el átomo central, aunque quede con más de 8 (si es del periodo 3 en adelante, como P, S, Cl, I o Xe).
+
+P: ¿Cómo compruebo que usé bien los electrones?
+O: cómo reviso la estructura; contar electrones
+R: Cuenta cada raya como 2 e⁻ y cada punto como 1 e⁻. La suma tiene que dar el total del paso 1. Ejemplo CCl₄: 4 enlaces = 8 e⁻ y 24 puntos, 8 + 24 = 32 ✓.
+
+P: ¿Qué es la carga formal?
+O: C.F; CF; carga formal definición
+R: Es la carga que tendría un átomo en la molécula si todos los pares se compartieran por igual. C.F = e⁻ de valencia − (puntos + rayas del átomo).
+
+P: ¿Cómo calculo la carga formal?
+O: fórmula de la carga formal; cómo saco la C.F
+R: C.F = electrones de valencia − (electrones no compartidos + número de enlaces). Cada punto cuenta 1 y cada raya cuenta 1. Ejemplo, el O con un enlace y 3 pares: 6 − (6 + 1) = 1−.
+
+P: ¿Cada raya cuenta 1 o 2 en la carga formal?
+O: raya en la carga formal; cómo cuento los enlaces en la C.F
+R: En la carga formal cada raya cuenta 1, porque el enlace se reparte: un electrón para cada átomo. (Para revisar el octeto sí cuenta 2).
+
+P: ¿Cuánto debe sumar la carga formal?
+O: suma de las cargas formales; total de C.F
+R: En una molécula neutra la suma de las cargas formales es 0. En un ion, la suma es igual a la carga del ion (por ejemplo 1− en NO₃⁻).
+
+P: ¿Cuáles son las reglas de la carga formal?
+O: reglas C.F; cuál estructura es mejor
+R: • En una molécula neutra suman 0. • En un ion suman la carga del ion. • Deben ser tan pequeñas como sea posible. • Las negativas deben estar en los átomos más electronegativos. • Cargas del mismo signo en átomos vecinos son poco probables.
+
+P: ¿Para qué sirve la carga formal?
+O: por qué se calcula la carga formal; escoger estructura
+R: Para comprobar la estructura y escoger entre dos o más posibles: la mejor es la que tiene las cargas formales más pequeñas (ojalá todas 0) y las negativas en los átomos más electronegativos.
+
+P: ¿Qué es un ion poliatómico?
+O: ion poliatómico definición; iones de varios átomos
+R: Es un grupo de átomos unidos por enlaces covalentes que en conjunto tiene carga. Ejemplos: NH₄⁺, OH⁻, NO₃⁻, CO₃²⁻, SO₄²⁻.
+
+P: ¿Cómo hago la estructura de Lewis de un ion?
+O: estructura de un ion; Lewis de iones; corchetes
+R: Igual que una molécula, pero al sumar electrones ajustas la carga (negativo suma, positivo resta) y al final pones la estructura entre corchetes con la carga afuera, arriba a la derecha.
+
+P: Si el ion es negativo, ¿sumo o resto electrones?
+O: carga negativa; ion negativo electrones; anión
+R: SUMAS. Un ion negativo ganó electrones. Ejemplo OH⁻: 6 + 1 = 7, + 1 = 8 e⁻. CO₃²⁻: 4 + 18 = 22, + 2 = 24 e⁻.
+
+P: Si el ion es positivo, ¿sumo o resto electrones?
+O: carga positiva; ion positivo electrones; catión
+R: RESTAS. Un ion positivo perdió electrones. Ejemplo NH₄⁺: 5 + 4 = 9, − 1 = 8 e⁻. NO₂⁺: 5 + 12 = 17, − 1 = 16 e⁻.
+
+P: ¿Por qué los iones van entre corchetes?
+O: corchetes en Lewis; para qué los corchetes
+R: Para mostrar que la carga es de todo el grupo de átomos y no de un solo átomo. La carga se escribe afuera del corchete, arriba a la derecha.
+
+P: ¿Qué es la resonancia?
+O: estructuras de resonancia; qué significa resonancia
+R: Cuando una molécula o ion se puede dibujar con más de una estructura de Lewis válida, cambiando solo dónde va el enlace múltiple (sin mover los átomos). Se unen con una flecha de dos puntas ↔. Ejemplo: O₃, NO₃⁻, CO₃²⁻.
+
+P: ¿Cuándo hay estructuras de resonancia?
+O: cómo sé si hay resonancia; cuándo hay resonancia
+R: Cuando hay un enlace doble que se puede poner con distintos átomos iguales (o casi iguales) del central, sin mover ningún átomo. Por ejemplo, en NO₃⁻ el doble enlace puede ir con cualquiera de los 3 O.
+
+P: ¿Qué flecha se usa en la resonancia?
+O: flecha de resonancia; doble flecha
+R: Una flecha de dos puntas (↔) entre las estructuras. Significa que la molécula real es una mezcla de todas.
+
+P: ¿Cuáles son las excepciones a la regla del octeto?
+O: excepciones del octeto; tipos de excepciones; cuando no se cumple el octeto
+R: Son tres: 1. Número impar de electrones (como NO₂). 2. Menos de un octeto (como BF₃, en compuestos de boro, aluminio y berilio). 3. Más de un octeto (como PCl₅ o SF₆, con átomos del periodo 3 en adelante).
+
+P: ¿Qué es la excepción de número impar de electrones?
+O: número impar; electrón desapareado; radical; NO2
+R: Cuando el total de electrones de valencia es impar no se pueden aparear todos, y no todos los átomos logran el octeto. Ejemplo NO₂: 17 e⁻; el N se queda con 7.
+
+P: ¿Qué es la excepción de menos de un octeto?
+O: menos de 8; octeto incompleto; BF3
+R: Es cuando un átomo queda con menos de 8 electrones. Es rara y pasa en compuestos de boro, aluminio y berilio. Ejemplo BF₃: el B tiene solo 6 e⁻.
+
+P: ¿Qué es la excepción de más de un octeto?
+O: octeto expandido; más de 8; PCl5
+R: Es cuando un átomo tiene más de 8 electrones de valencia. Solo pasa con átomos del periodo 3 en adelante (P, S, Cl, Br, I, Xe), que pueden tener 10, 12 o 14. Ejemplo PCl₅: el P tiene 10 e⁻; SF₆: el S tiene 12.
+
+P: ¿Por qué el boro no cumple el octeto?
+O: boro octeto; BF3 no cumple
+R: El boro solo tiene 3 electrones de valencia, así que forma 3 enlaces y queda con 6 e⁻. No forma enlaces dobles con el F porque las cargas formales empeoran.
+
+P: ¿Por qué el carbono, el nitrógeno y el oxígeno no pueden tener más de 8?
+O: periodo 2 más de 8; N con 10 electrones
+R: Porque son del periodo 2: solo tienen las subcapas 2s y 2p, donde caben 8 electrones. Los átomos del periodo 3 en adelante sí pueden tener más.
+
+P: ¿Cómo sé si el átomo central cumple la regla del octeto?
+O: revisar octeto; cumple o no cumple
+R: Cuenta los electrones alrededor del central: cada punto vale 1 y cada raya vale 2. Si da 8, cumple. Si da menos, más o un número impar, es una excepción.
+
+P: ¿Cuántos enlaces forma cada átomo normalmente?
+O: cuántos enlaces forma el carbono; enlaces del nitrógeno; enlaces del oxígeno
+R: H: 1 enlace. C: 4 enlaces. N: 3 enlaces y 1 par solitario. O: 2 enlaces y 2 pares solitarios. F, Cl, Br, I: 1 enlace y 3 pares solitarios. B: 3 enlaces.
+
+P: ¿Cuántos electrones necesita el hidrógeno?
+O: H dos electrones; dueto
+R: Solo 2 (como el helio). Por eso forma un solo enlace y no lleva puntos.
+
+P: ¿Qué elementos son diatómicos?
+O: moléculas diatómicas; átomos en pares
+R: H₂, N₂, O₂, F₂, Cl₂, Br₂ e I₂. Están formados por dos átomos iguales unidos por enlace covalente.
+
+P: ¿Qué es la teoría RPECV?
+O: VSEPR; repulsión de pares; RPECV
+R: RPECV = repulsión de pares de electrones de la capa de valencia. Dice que los grupos de electrones alrededor del átomo central se separan lo más posible, y eso da la forma de la molécula.
+
+P: ¿Qué es un grupo de electrones?
+O: grupos de electrones RPECV; cómo cuento los grupos
+R: Es cada enlace (sencillo, doble o triple cuenta como 1) o cada par solitario del átomo central. Ejemplo: el N del NH₃ tiene 3 enlaces + 1 par = 4 grupos.
+
+P: ¿Cómo saco la forma de una molécula?
+O: cómo determino la forma; geometría molecular
+R: 1. Dibuja la estructura de Lewis. 2. Cuenta los grupos de electrones del central. 3. Mira cuántos son átomos enlazados y cuántos pares solitarios. 2 grupos = lineal; 3 = planar trigonal (o angular con 1 par); 4 = tetraédrica (piramidal trigonal con 1 par, angular con 2).
+
+P: ¿Qué forma tiene una molécula con 2 grupos de electrones?
+O: forma lineal; 180 grados
+R: Lineal, con ángulo de 180°. Ejemplos: CO₂, HCN, BeCl₂.
+
+P: ¿Qué forma tiene una molécula con 3 grupos de electrones?
+O: planar trigonal; 120 grados
+R: Si los 3 son átomos: planar trigonal, 120° (BF₃, H₂CO). Si 2 son átomos y 1 es par solitario: angular, cerca de 120° (SO₂, NO₂⁻, O₃).
+
+P: ¿Qué forma tiene una molécula con 4 grupos de electrones?
+O: tetraédrica; piramidal trigonal; angular; 109 grados
+R: Geometría tetraédrica (109°). Con 4 átomos: tetraédrica (CH₄). Con 3 átomos y 1 par: piramidal trigonal (NH₃). Con 2 átomos y 2 pares: angular (H₂O).
+
+P: ¿Por qué el agua es angular y no lineal?
+O: forma del agua; H2O angular
+R: Porque el O tiene 4 grupos de electrones: 2 enlaces y 2 pares solitarios. Los pares solitarios empujan a los H hacia abajo y la molécula queda angular (unos 105°).
+
+P: ¿Por qué el NH₃ es piramidal?
+O: forma del amoniaco; NH3 piramidal
+R: El N tiene 4 grupos: 3 enlaces con H y 1 par solitario. El par solitario ocupa una esquina del tetraedro, así que los átomos forman una pirámide: piramidal trigonal.
+
+P: ¿Cuál es la diferencia entre geometría de los grupos y forma?
+O: geometría electrónica vs forma molecular
+R: La geometría de los grupos cuenta todos los grupos (enlaces y pares solitarios). La forma solo mira dónde están los átomos. Por eso el H₂O tiene geometría tetraédrica pero forma angular.
+
+P: ¿Qué pasa si dos estructuras tienen las mismas cargas formales?
+O: dos estructuras iguales; empate de carga formal
+R: Si cambian solo dónde está el enlace doble, son estructuras de resonancia y se dibujan todas. Si no, se prefiere la que tiene la carga negativa en el átomo más electronegativo.
+
+P: ¿Dónde se pone la carga negativa en una estructura?
+O: carga negativa en el más electronegativo
+R: En el átomo más electronegativo. Por ejemplo, en OCN⁻ la mejor estructura tiene el 1− sobre el O.
+
+P: ¿Qué significa que el central tenga más de 8 para bajar la carga formal?
+O: octeto expandido con carga formal; SO3 2-; ClO2-; IO3-
+R: Con un central del periodo 3 o más (S, P, Cl, Br, I) se pueden formar enlaces dobles extra para que las cargas formales queden más pequeñas, aunque el central pase de 8. Ejemplo ClO₂⁻: O=Cl–O. Pregúntale a tu profe si prefiere esa o la que cumple el octeto; la app acepta las dos.
+
+P: ¿Cómo se usa la sección Resolver de la app?
+O: cómo uso resolver; solucionador
+R: Escoge una molécula de la lista (guía, Práctica #2, libro o más) o escribe una fórmula con el teclado y su carga. Toca "Resolver" y ve los 6 pasos uno por uno con "Siguiente paso", o todos con "Ver todo".
+
+P: ¿Cómo se usa la práctica de la app?
+O: cómo practico; práctica paso a paso
+R: Escoge el tema, si quieres ejercicios de tus hojas o nuevos, y cuántos. Cada molécula se resuelve en pasos: total de e⁻, átomo central, armar la estructura, cargas formales y octeto. Cada paso se corrige con explicación.
+
+P: ¿Cómo armo la estructura en la práctica?
+O: tocar enlaces; poner puntos en la app
+R: Toca un enlace para cambiarlo de sencillo a doble a triple. Toca un átomo para agregarle un par de puntos (si das una vuelta completa se borran). Abajo ves cuántos electrones llevas usados.
+
+P: ¿Qué son las Formas 3D de la app?
+O: modelos 3D; girar moléculas
+R: Son modelos de barras y esferas que puedes girar con el dedo. Los lóbulos de color son los pares solitarios del central. También hay un quiz para adivinar la forma.
+
+P: ¿La app guarda mi progreso?
+O: progreso guardado; se borra mi avance
+R: Sí, en tu dispositivo (en el navegador). Si borras los datos del navegador o cambias de teléfono, empieza de cero.
+
+P: ¿Cuál es la estructura de Lewis de CCl₄?
+O: Lewis del CCl4; cómo se hace el CCl4; estructura de CCl4
+R: Electrones: C = 4 × 1 = 4, Cl = 7 × 4 = 28 = 32 e⁻. Átomo central: C. Enlaces: 4 × C–Cl. Pares solitarios: 4 Cl con 3 pares solitarios cada uno. Cargas formales: todas 0. C: sí cumple con la regla del octeto (tiene 8 e⁻ a su alrededor). Forma: tetraédrica (109°).
+
+P: ¿Cuál es la estructura de Lewis de PCl₃?
+O: Lewis del PCl3; cómo se hace el PCl3; estructura de PCl3
+R: Electrones: P = 5 × 1 = 5, Cl = 7 × 3 = 21 = 26 e⁻. Átomo central: P. Enlaces: 3 × P–Cl. Pares solitarios: P con 1 par solitario, 3 Cl con 3 pares solitarios cada uno. Cargas formales: todas 0. P: sí cumple con la regla del octeto (tiene 8 e⁻ a su alrededor). Forma: piramidal trigonal (109° (aprox. 107°)).
+
+P: ¿Cuál es la estructura de Lewis de SnI₄?
+O: Lewis del SnI4; cómo se hace el SnI4; estructura de SnI4
+R: Electrones: Sn = 4 × 1 = 4, I = 7 × 4 = 28 = 32 e⁻. Átomo central: Sn. Enlaces: 4 × Sn–I. Pares solitarios: 4 I con 3 pares solitarios cada uno. Cargas formales: todas 0. Sn: sí cumple con la regla del octeto (tiene 8 e⁻ a su alrededor). Forma: tetraédrica (109°).
+
+P: ¿Cuál es la estructura de Lewis de SeBr₂?
+O: Lewis del SeBr2; cómo se hace el SeBr2; estructura de SeBr2
+R: Electrones: Se = 6 × 1 = 6, Br = 7 × 2 = 14 = 20 e⁻. Átomo central: Se. Enlaces: 2 × Se–Br. Pares solitarios: Se con 2 pares solitarios, 2 Br con 3 pares solitarios cada uno. Cargas formales: todas 0. Se: sí cumple con la regla del octeto (tiene 8 e⁻ a su alrededor). Forma: angular (109° (aprox. 105°)).
+
+P: ¿Cuál es la estructura de Lewis de NH₃?
+O: Lewis del NH3; cómo se hace el NH3; estructura de NH3
+R: Electrones: N = 5 × 1 = 5, H = 1 × 3 = 3 = 8 e⁻. Átomo central: N. Enlaces: 3 × N–H. Pares solitarios: N con 1 par solitario. Cargas formales: todas 0. N: sí cumple con la regla del octeto (tiene 8 e⁻ a su alrededor). Forma: piramidal trigonal (109° (aprox. 107°)).
+
+P: ¿Cuál es la estructura de Lewis de O₂?
+O: Lewis del O2; cómo se hace el O2; estructura de O2
+R: Electrones: O = 6 × 2 = 12 = 12 e⁻. Enlaces: O=O. Pares solitarios: 2 O con 2 pares solitarios cada uno. Cargas formales: todas 0. O: sí cumple con la regla del octeto (tiene 8 e⁻ a su alrededor).
+
+P: ¿Cuál es la estructura de Lewis de N₂?
+O: Lewis del N2; cómo se hace el N2; estructura de N2
+R: Electrones: N = 5 × 2 = 10 = 10 e⁻. Enlaces: N≡N. Pares solitarios: 2 N con 1 par solitario cada uno. Cargas formales: todas 0. N: sí cumple con la regla del octeto (tiene 8 e⁻ a su alrededor).
+
+P: ¿Cuál es la estructura de Lewis de CO₂?
+O: Lewis del CO2; cómo se hace el CO2; estructura de CO2
+R: Electrones: C = 4 × 1 = 4, O = 6 × 2 = 12 = 16 e⁻. Átomo central: C. Enlaces: 2 × C=O. Pares solitarios: 2 O con 2 pares solitarios cada uno. Cargas formales: todas 0. C: sí cumple con la regla del octeto (tiene 8 e⁻ a su alrededor). Forma: lineal (180°).
+
+P: ¿Cuál es la estructura de Lewis de HCN?
+O: Lewis del HCN; cómo se hace el HCN; estructura de HCN
+R: Electrones: H = 1 × 1 = 1, C = 4 × 1 = 4, N = 5 × 1 = 5 = 10 e⁻. Átomo central: C. Enlaces: C–H, C≡N. Pares solitarios: N con 1 par solitario. Cargas formales: todas 0. C: sí cumple con la regla del octeto (tiene 8 e⁻ a su alrededor). Forma: lineal (180°).
+
+P: ¿Cuál es la estructura de Lewis de NH₂⁻?
+O: Lewis del NH2-; cómo se hace el NH2-; estructura de NH2-; ion poliatómico
+R: Electrones: N = 5 × 1 = 5, H = 1 × 2 = 2; se suma 1 e⁻ por la carga = 8 e⁻. Átomo central: N. Enlaces: 2 × N–H. Pares solitarios: N con 2 pares solitarios. Cargas formales: N 1−. N: sí cumple con la regla del octeto (tiene 8 e⁻ a su alrededor). Forma: angular (109° (aprox. 105°)).
+
+P: ¿Cuál es la estructura de Lewis de ClO₂⁻?
+O: Lewis del ClO2-; cómo se hace el ClO2-; estructura de ClO2-; ion clorito
+R: Electrones: Cl = 7 × 1 = 7, O = 6 × 2 = 12; se suma 1 e⁻ por la carga = 20 e⁻. Átomo central: Cl. Enlaces: Cl=O, Cl–O. Pares solitarios: Cl con 2 pares solitarios, O con 2 pares solitarios, O con 3 pares solitarios. Cargas formales: O 1−. Tiene 2 estructuras de resonancia. (También vale la que cumple el octeto, con solo enlaces sencillos.) Cl: no cumple, tiene 10 e⁻ (excepción: más de un octeto). Pasa con átomos del periodo 3 en adelante, como P, S, Cl, Br, I y Xe. Forma: angular (109° (aprox. 105°)).
+
+P: ¿Cuál es la estructura de Lewis de NO₂?
+O: Lewis del NO2; cómo se hace el NO2; estructura de NO2
+R: Electrones: N = 5 × 1 = 5, O = 6 × 2 = 12 = 17 e⁻. Átomo central: N. Enlaces: N–O, N=O. Pares solitarios: N con 1 e⁻ sueltos, O con 3 pares solitarios, O con 2 pares solitarios. Cargas formales: N 1+, O 1−. Tiene 2 estructuras de resonancia. N: no cumple, tiene 7 e⁻ (excepción: número impar de electrones). El total es 17, un número impar: es imposible aparear todos los electrones. Forma: angular (120° (aprox.)).
+
+P: ¿Cuál es la estructura de Lewis de BF₃?
+O: Lewis del BF3; cómo se hace el BF3; estructura de BF3
+R: Electrones: B = 3 × 1 = 3, F = 7 × 3 = 21 = 24 e⁻. Átomo central: B. Enlaces: 3 × B–F. Pares solitarios: 3 F con 3 pares solitarios cada uno. Cargas formales: todas 0. B: no cumple, tiene solo 6 e⁻ (excepción: menos de un octeto). Es común en compuestos de boro, aluminio y berilio. Forma: planar trigonal (120°).
+
+P: ¿Cuál es la estructura de Lewis de PCl₅?
+O: Lewis del PCl5; cómo se hace el PCl5; estructura de PCl5
+R: Electrones: P = 5 × 1 = 5, Cl = 7 × 5 = 35 = 40 e⁻. Átomo central: P. Enlaces: 5 × P–Cl. Pares solitarios: 5 Cl con 3 pares solitarios cada uno. Cargas formales: todas 0. P: no cumple, tiene 10 e⁻ (excepción: más de un octeto). Pasa con átomos del periodo 3 en adelante, como P, S, Cl, Br, I y Xe. Forma: bipiramidal trigonal (90° y 120°).
+
+P: ¿Cuál es la estructura de Lewis de H₂S?
+O: Lewis del H2S; cómo se hace el H2S; estructura de H2S; ejercicio 10.1a
+R: Electrones: H = 1 × 2 = 2, S = 6 × 1 = 6 = 8 e⁻. Átomo central: S. Enlaces: 2 × S–H. Pares solitarios: S con 2 pares solitarios. Cargas formales: todas 0. S: sí cumple con la regla del octeto (tiene 8 e⁻ a su alrededor). Forma: angular (109° (aprox. 105°)).
+
+P: ¿Cuál es la estructura de Lewis de I₂?
+O: Lewis del I2; cómo se hace el I2; estructura de I2; ejercicio 10.1b
+R: Electrones: I = 7 × 2 = 14 = 14 e⁻. Enlaces: I–I. Pares solitarios: 2 I con 3 pares solitarios cada uno. Cargas formales: todas 0. I: sí cumple con la regla del octeto (tiene 8 e⁻ a su alrededor).
+
+P: ¿Cuál es la estructura de Lewis de OH⁻?
+O: Lewis del OH-; cómo se hace el OH-; estructura de OH-; ejercicio 10.1d
+R: Electrones: O = 6 × 1 = 6, H = 1 × 1 = 1; se suma 1 e⁻ por la carga = 8 e⁻. Enlaces: O–H. Pares solitarios: O con 3 pares solitarios. Cargas formales: O 1−. O: sí cumple con la regla del octeto (tiene 8 e⁻ a su alrededor).
+
+P: ¿Cuál es la estructura de Lewis de SBr₂?
+O: Lewis del SBr2; cómo se hace el SBr2; estructura de SBr2; ejercicio 10.2a
+R: Electrones: S = 6 × 1 = 6, Br = 7 × 2 = 14 = 20 e⁻. Átomo central: S. Enlaces: 2 × S–Br. Pares solitarios: S con 2 pares solitarios, 2 Br con 3 pares solitarios cada uno. Cargas formales: todas 0. S: sí cumple con la regla del octeto (tiene 8 e⁻ a su alrededor). Forma: angular (109° (aprox. 105°)).
+
+P: ¿Cuál es la estructura de Lewis de NBr₃?
+O: Lewis del NBr3; cómo se hace el NBr3; estructura de NBr3; ejercicio 10.2b
+R: Electrones: N = 5 × 1 = 5, Br = 7 × 3 = 21 = 26 e⁻. Átomo central: N. Enlaces: 3 × N–Br. Pares solitarios: N con 1 par solitario, 3 Br con 3 pares solitarios cada uno. Cargas formales: todas 0. N: sí cumple con la regla del octeto (tiene 8 e⁻ a su alrededor). Forma: piramidal trigonal (109° (aprox. 107°)).
+
+P: ¿Cuál es la estructura de Lewis de CH₃OH?
+O: Lewis del CH3OH; cómo se hace el CH3OH; estructura de CH3OH; ejercicio 10.2c
+R: Electrones: C = 4 × 1 = 4, H = 1 × 4 = 4, O = 6 × 1 = 6 = 14 e⁻. Enlaces: 3 × C–H, C–O, O–H. Pares solitarios: O con 2 pares solitarios. Cargas formales: todas 0. Sí: C y O cumplen con la regla del octeto (8 e⁻ cada uno).
+
+P: ¿Cuál es la estructura de Lewis de NH₄⁺?
+O: Lewis del NH4+; cómo se hace el NH4+; estructura de NH4+; ejercicio 10.2d
+R: Electrones: N = 5 × 1 = 5, H = 1 × 4 = 4; se resta 1 e⁻ por la carga = 8 e⁻. Átomo central: N. Enlaces: 4 × N–H. Cargas formales: N 1+. N: sí cumple con la regla del octeto (tiene 8 e⁻ a su alrededor). Forma: tetraédrica (109°).
+
+P: ¿Cuál es la estructura de Lewis de HF?
+O: Lewis del HF; cómo se hace el HF; estructura de HF; ejercicio 10.5a
+R: Electrones: H = 1 × 1 = 1, F = 7 × 1 = 7 = 8 e⁻. Enlaces: F–H. Pares solitarios: F con 3 pares solitarios. Cargas formales: todas 0. F: sí cumple con la regla del octeto (tiene 8 e⁻ a su alrededor).
+
+P: ¿Cuál es la estructura de Lewis de SF₂?
+O: Lewis del SF2; cómo se hace el SF2; estructura de SF2; ejercicio 10.5b
+R: Electrones: S = 6 × 1 = 6, F = 7 × 2 = 14 = 20 e⁻. Átomo central: S. Enlaces: 2 × S–F. Pares solitarios: S con 2 pares solitarios, 2 F con 3 pares solitarios cada uno. Cargas formales: todas 0. S: sí cumple con la regla del octeto (tiene 8 e⁻ a su alrededor). Forma: angular (109° (aprox. 105°)).
+
+P: ¿Cuál es la estructura de Lewis de BH₄⁻?
+O: Lewis del BH4-; cómo se hace el BH4-; estructura de BH4-; ejercicio 10.5d
+R: Electrones: B = 3 × 1 = 3, H = 1 × 4 = 4; se suma 1 e⁻ por la carga = 8 e⁻. Átomo central: B. Enlaces: 4 × B–H. Cargas formales: B 1−. B: sí cumple con la regla del octeto (tiene 8 e⁻ a su alrededor). Forma: tetraédrica (109°).
+
+P: ¿Cuál es la estructura de Lewis de H₂O?
+O: Lewis del H2O; cómo se hace el H2O; estructura de H2O; ejercicio 10.6a
+R: Electrones: H = 1 × 2 = 2, O = 6 × 1 = 6 = 8 e⁻. Átomo central: O. Enlaces: 2 × O–H. Pares solitarios: O con 2 pares solitarios. Cargas formales: todas 0. O: sí cumple con la regla del octeto (tiene 8 e⁻ a su alrededor). Forma: angular (109° (aprox. 105°)).
+
+P: ¿Cuál es la estructura de Lewis de H₃O⁺?
+O: Lewis del H3O+; cómo se hace el H3O+; estructura de H3O+; ejercicio 10.6c
+R: Electrones: H = 1 × 3 = 3, O = 6 × 1 = 6; se resta 1 e⁻ por la carga = 8 e⁻. Átomo central: O. Enlaces: 3 × O–H. Pares solitarios: O con 1 par solitario. Cargas formales: O 1+. O: sí cumple con la regla del octeto (tiene 8 e⁻ a su alrededor). Forma: piramidal trigonal (109° (aprox. 107°)).
+
+P: ¿Cuál es la estructura de Lewis de SiF₄?
+O: Lewis del SiF4; cómo se hace el SiF4; estructura de SiF4; ejercicio 10.6d
+R: Electrones: Si = 4 × 1 = 4, F = 7 × 4 = 28 = 32 e⁻. Átomo central: Si. Enlaces: 4 × Si–F. Pares solitarios: 4 F con 3 pares solitarios cada uno. Cargas formales: todas 0. Si: sí cumple con la regla del octeto (tiene 8 e⁻ a su alrededor). Forma: tetraédrica (109°).
+
+P: ¿Cuál es la estructura de Lewis de CO?
+O: Lewis del CO; cómo se hace el CO; estructura de CO; ejercicio 10.7a
+R: Electrones: C = 4 × 1 = 4, O = 6 × 1 = 6 = 10 e⁻. Enlaces: C≡O. Pares solitarios: C con 1 par solitario, O con 1 par solitario. Cargas formales: C 1−, O 1+. C: sí cumple con la regla del octeto (tiene 8 e⁻ a su alrededor).
+
+P: ¿Cuál es la estructura de Lewis de CN⁻?
+O: Lewis del CN-; cómo se hace el CN-; estructura de CN-; ejercicio 10.7b
+R: Electrones: C = 4 × 1 = 4, N = 5 × 1 = 5; se suma 1 e⁻ por la carga = 10 e⁻. Enlaces: C≡N. Pares solitarios: C con 1 par solitario, N con 1 par solitario. Cargas formales: C 1−. C: sí cumple con la regla del octeto (tiene 8 e⁻ a su alrededor).
+
+P: ¿Cuál es la estructura de Lewis de H₂CO?
+O: Lewis del H2CO; cómo se hace el H2CO; estructura de H2CO; ejercicio 10.7c
+R: Electrones: H = 1 × 2 = 2, C = 4 × 1 = 4, O = 6 × 1 = 6 = 12 e⁻. Átomo central: C. Enlaces: 2 × C–H, C=O. Pares solitarios: O con 2 pares solitarios. Cargas formales: todas 0. C: sí cumple con la regla del octeto (tiene 8 e⁻ a su alrededor). Forma: planar trigonal (120°).
+
+P: ¿Cuál es la estructura de Lewis de HCCH?
+O: Lewis del HCCH; cómo se hace el HCCH; estructura de HCCH; ejercicio 10.8a
+R: Electrones: H = 1 × 2 = 2, C = 4 × 2 = 8 = 10 e⁻. Enlaces: H–C, C≡C, C–H. Cargas formales: todas 0. Sí: C cumplen con la regla del octeto (8 e⁻ cada uno).
+
+P: ¿Cuál es la estructura de Lewis de CS₂?
+O: Lewis del CS2; cómo se hace el CS2; estructura de CS2; ejercicio 10.8b
+R: Electrones: C = 4 × 1 = 4, S = 6 × 2 = 12 = 16 e⁻. Átomo central: C. Enlaces: 2 × C=S. Pares solitarios: 2 S con 2 pares solitarios cada uno. Cargas formales: todas 0. C: sí cumple con la regla del octeto (tiene 8 e⁻ a su alrededor). Forma: lineal (180°).
+
+P: ¿Cuál es la estructura de Lewis de NO⁺?
+O: Lewis del NO+; cómo se hace el NO+; estructura de NO+; ejercicio 10.8c
+R: Electrones: N = 5 × 1 = 5, O = 6 × 1 = 6; se resta 1 e⁻ por la carga = 10 e⁻. Enlaces: N≡O. Pares solitarios: N con 1 par solitario, O con 1 par solitario. Cargas formales: O 1+. N: sí cumple con la regla del octeto (tiene 8 e⁻ a su alrededor).
+
+P: ¿Cuál es la estructura de Lewis de ClNO₂?
+O: Lewis del ClNO2; cómo se hace el ClNO2; estructura de ClNO2; ejercicio 10.11a
+R: Electrones: Cl = 7 × 1 = 7, N = 5 × 1 = 5, O = 6 × 2 = 12 = 24 e⁻. Átomo central: N. Enlaces: N–O, N–Cl, N=O. Pares solitarios: O con 3 pares solitarios, Cl con 3 pares solitarios, O con 2 pares solitarios. Cargas formales: N 1+, O 1−. Tiene 2 estructuras de resonancia. N: sí cumple con la regla del octeto (tiene 8 e⁻ a su alrededor). Forma: planar trigonal (120°).
+
+P: ¿Cuál es la estructura de Lewis de OCN⁻?
+O: Lewis del OCN-; cómo se hace el OCN-; estructura de OCN-; ejercicio 10.11b
+R: Electrones: O = 6 × 1 = 6, C = 4 × 1 = 4, N = 5 × 1 = 5; se suma 1 e⁻ por la carga = 16 e⁻. Átomo central: C. Enlaces: C–O, C≡N. Pares solitarios: O con 3 pares solitarios, N con 1 par solitario. Cargas formales: O 1−. Tiene 2 estructuras de resonancia. C: sí cumple con la regla del octeto (tiene 8 e⁻ a su alrededor). Forma: lineal (180°).
+
+P: ¿Cuál es la estructura de Lewis de H₂CNO₂⁻?
+O: Lewis del H2CNO2-; cómo se hace el H2CNO2-; estructura de H2CNO2-; ejercicio 10.12a
+R: Electrones: H = 1 × 2 = 2, C = 4 × 1 = 4, N = 5 × 1 = 5, O = 6 × 2 = 12; se suma 1 e⁻ por la carga = 24 e⁻. Enlaces: 2 × C–H, C=N, 2 × N–O. Pares solitarios: 2 O con 3 pares solitarios cada uno. Cargas formales: N 1+, O 1−, O 1−. Tiene 3 estructuras de resonancia. Sí: C y N cumplen con la regla del octeto (8 e⁻ cada uno).
+
+P: ¿Cuál es la estructura de Lewis de N₂O?
+O: Lewis del N2O; cómo se hace el N2O; estructura de N2O; ejercicio 10.12b
+R: Electrones: N = 5 × 2 = 10, O = 6 × 1 = 6 = 16 e⁻. Átomo central: N. Enlaces: N≡N, N–O. Pares solitarios: N con 1 par solitario, O con 3 pares solitarios. Cargas formales: N 1+, O 1−. Tiene 2 estructuras de resonancia. N: sí cumple con la regla del octeto (tiene 8 e⁻ a su alrededor). Forma: lineal (180°).
+
+P: ¿Cuál es la estructura de Lewis de HNO₂?
+O: Lewis del HNO2; cómo se hace el HNO2; estructura de HNO2; ejercicio 10.73a
+R: Electrones: H = 1 × 1 = 1, N = 5 × 1 = 5, O = 6 × 2 = 12 = 18 e⁻. Enlaces: H–O, O–N, N=O. Pares solitarios: 2 O con 2 pares solitarios cada uno, N con 1 par solitario. Cargas formales: todas 0. Sí: O y N cumplen con la regla del octeto (8 e⁻ cada uno).
+
+P: ¿Cuál es la estructura de Lewis de CH₃CHO?
+O: Lewis del CH3CHO; cómo se hace el CH3CHO; estructura de CH3CHO; ejercicio 10.73b
+R: Electrones: C = 4 × 2 = 8, H = 1 × 4 = 4, O = 6 × 1 = 6 = 18 e⁻. Enlaces: 4 × C–H, C–C, C=O. Pares solitarios: O con 2 pares solitarios. Cargas formales: todas 0. Sí: C cumplen con la regla del octeto (8 e⁻ cada uno).
+
+P: ¿Cuál es la estructura de Lewis de PH₄⁺?
+O: Lewis del PH4+; cómo se hace el PH4+; estructura de PH4+; ejercicio 10.73c
+R: Electrones: P = 5 × 1 = 5, H = 1 × 4 = 4; se resta 1 e⁻ por la carga = 8 e⁻. Átomo central: P. Enlaces: 4 × P–H. Cargas formales: P 1+. P: sí cumple con la regla del octeto (tiene 8 e⁻ a su alrededor). Forma: tetraédrica (109°).
+
+P: ¿Cuál es la estructura de Lewis de SO₃²⁻?
+O: Lewis del SO3-; cómo se hace el SO3-; estructura de SO3-; ejercicio 10.73d
+R: Electrones: S = 6 × 1 = 6, O = 6 × 3 = 18; se suman 2 e⁻ por la carga = 26 e⁻. Átomo central: S. Enlaces: S=O, 2 × S–O. Pares solitarios: S con 1 par solitario, O con 2 pares solitarios, 2 O con 3 pares solitarios cada uno. Cargas formales: O 1−, O 1−. Tiene 3 estructuras de resonancia. (También vale la que cumple el octeto, con solo enlaces sencillos.) S: no cumple, tiene 10 e⁻ (excepción: más de un octeto). Pasa con átomos del periodo 3 en adelante, como P, S, Cl, Br, I y Xe. Forma: piramidal trigonal (109° (aprox. 107°)).
+
+P: ¿Cuál es la estructura de Lewis de COCl₂?
+O: Lewis del COCl2; cómo se hace el COCl2; estructura de COCl2; ejercicio 10.74a
+R: Electrones: C = 4 × 1 = 4, O = 6 × 1 = 6, Cl = 7 × 2 = 14 = 24 e⁻. Átomo central: C. Enlaces: C=O, 2 × C–Cl. Pares solitarios: O con 2 pares solitarios, 2 Cl con 3 pares solitarios cada uno. Cargas formales: todas 0. C: sí cumple con la regla del octeto (tiene 8 e⁻ a su alrededor). Forma: planar trigonal (120°).
+
+P: ¿Cuál es la estructura de Lewis de BrO₂⁻?
+O: Lewis del BrO2-; cómo se hace el BrO2-; estructura de BrO2-; ejercicio 10.74c
+R: Electrones: Br = 7 × 1 = 7, O = 6 × 2 = 12; se suma 1 e⁻ por la carga = 20 e⁻. Átomo central: Br. Enlaces: Br=O, Br–O. Pares solitarios: Br con 2 pares solitarios, O con 2 pares solitarios, O con 3 pares solitarios. Cargas formales: O 1−. Tiene 2 estructuras de resonancia. (También vale la que cumple el octeto, con solo enlaces sencillos.) Br: no cumple, tiene 10 e⁻ (excepción: más de un octeto). Pasa con átomos del periodo 3 en adelante, como P, S, Cl, Br, I y Xe. Forma: angular (109° (aprox. 105°)).
+
+P: ¿Cuál es la estructura de Lewis de SeCl₂?
+O: Lewis del SeCl2; cómo se hace el SeCl2; estructura de SeCl2; ejercicio 10.74d
+R: Electrones: Se = 6 × 1 = 6, Cl = 7 × 2 = 14 = 20 e⁻. Átomo central: Se. Enlaces: 2 × Se–Cl. Pares solitarios: Se con 2 pares solitarios, 2 Cl con 3 pares solitarios cada uno. Cargas formales: todas 0. Se: sí cumple con la regla del octeto (tiene 8 e⁻ a su alrededor). Forma: angular (109° (aprox. 105°)).
+
+P: ¿Cuál es la estructura de Lewis de BF₄⁻?
+O: Lewis del BF4-; cómo se hace el BF4-; estructura de BF4-; ejercicio 10.75a
+R: Electrones: B = 3 × 1 = 3, F = 7 × 4 = 28; se suma 1 e⁻ por la carga = 32 e⁻. Átomo central: B. Enlaces: 4 × B–F. Pares solitarios: 4 F con 3 pares solitarios cada uno. Cargas formales: B 1−. B: sí cumple con la regla del octeto (tiene 8 e⁻ a su alrededor). Forma: tetraédrica (109°).
+
+P: ¿Cuál es la estructura de Lewis de Cl₂O?
+O: Lewis del Cl2O; cómo se hace el Cl2O; estructura de Cl2O; ejercicio 10.75b
+R: Electrones: Cl = 7 × 2 = 14, O = 6 × 1 = 6 = 20 e⁻. Átomo central: O. Enlaces: 2 × O–Cl. Pares solitarios: O con 2 pares solitarios, 2 Cl con 3 pares solitarios cada uno. Cargas formales: todas 0. O: sí cumple con la regla del octeto (tiene 8 e⁻ a su alrededor). Forma: angular (109° (aprox. 105°)).
+
+P: ¿Cuál es la estructura de Lewis de H₂NOH?
+O: Lewis del H2NOH; cómo se hace el H2NOH; estructura de H2NOH; ejercicio 10.75c
+R: Electrones: H = 1 × 3 = 3, N = 5 × 1 = 5, O = 6 × 1 = 6 = 14 e⁻. Enlaces: 2 × N–H, N–O, O–H. Pares solitarios: N con 1 par solitario, O con 2 pares solitarios. Cargas formales: todas 0. Sí: N y O cumplen con la regla del octeto (8 e⁻ cada uno).
+
+P: ¿Cuál es la estructura de Lewis de H₂CCCl₂?
+O: Lewis del H2CCCl2; cómo se hace el H2CCCl2; estructura de H2CCCl2; ejercicio 10.75d
+R: Electrones: H = 1 × 2 = 2, C = 4 × 2 = 8, Cl = 7 × 2 = 14 = 24 e⁻. Enlaces: 2 × C–H, C=C, 2 × C–Cl. Pares solitarios: 2 Cl con 3 pares solitarios cada uno. Cargas formales: todas 0. Sí: C cumplen con la regla del octeto (8 e⁻ cada uno).
+
+P: ¿Cuál es la estructura de Lewis de H₃COCH₃?
+O: Lewis del H3COCH3; cómo se hace el H3COCH3; estructura de H3COCH3; ejercicio 10.76a
+R: Electrones: H = 1 × 6 = 6, C = 4 × 2 = 8, O = 6 × 1 = 6 = 20 e⁻. Enlaces: H–C, 5 × C–H, C–O, O–C. Pares solitarios: O con 2 pares solitarios. Cargas formales: todas 0. Sí: C y O cumplen con la regla del octeto (8 e⁻ cada uno).
+
+P: ¿Cuál es la estructura de Lewis de IO₃⁻?
+O: Lewis del IO3-; cómo se hace el IO3-; estructura de IO3-; ejercicio 10.76c
+R: Electrones: I = 7 × 1 = 7, O = 6 × 3 = 18; se suma 1 e⁻ por la carga = 26 e⁻. Átomo central: I. Enlaces: 2 × I=O, I–O. Pares solitarios: I con 1 par solitario, 2 O con 2 pares solitarios cada uno, O con 3 pares solitarios. Cargas formales: O 1−. Tiene 3 estructuras de resonancia. (También vale la que cumple el octeto, con solo enlaces sencillos.) I: no cumple, tiene 12 e⁻ (excepción: más de un octeto). Pasa con átomos del periodo 3 en adelante, como P, S, Cl, Br, I y Xe. Forma: piramidal trigonal (109° (aprox. 107°)).
+
+P: ¿Cuál es la estructura de Lewis de BrO⁻?
+O: Lewis del BrO-; cómo se hace el BrO-; estructura de BrO-; ejercicio 10.76d
+R: Electrones: Br = 7 × 1 = 7, O = 6 × 1 = 6; se suma 1 e⁻ por la carga = 14 e⁻. Enlaces: Br–O. Pares solitarios: Br con 3 pares solitarios, O con 3 pares solitarios. Cargas formales: O 1−. Br: sí cumple con la regla del octeto (tiene 8 e⁻ a su alrededor).
+
+P: ¿Cuál es la estructura de Lewis de N₃⁻?
+O: Lewis del N3-; cómo se hace el N3-; estructura de N3-; ejercicio 10.77a
+R: Electrones: N = 5 × 3 = 15; se suma 1 e⁻ por la carga = 16 e⁻. Átomo central: N. Enlaces: 2 × N=N. Pares solitarios: 2 N con 2 pares solitarios cada uno. Cargas formales: N 1−, N 1+, N 1−. Tiene 3 estructuras de resonancia. N: sí cumple con la regla del octeto (tiene 8 e⁻ a su alrededor). Forma: lineal (180°).
+
+P: ¿Cuál es la estructura de Lewis de NO₂⁺?
+O: Lewis del NO2+; cómo se hace el NO2+; estructura de NO2+; ejercicio 10.77b
+R: Electrones: N = 5 × 1 = 5, O = 6 × 2 = 12; se resta 1 e⁻ por la carga = 16 e⁻. Átomo central: N. Enlaces: 2 × N=O. Pares solitarios: 2 O con 2 pares solitarios cada uno. Cargas formales: N 1+. N: sí cumple con la regla del octeto (tiene 8 e⁻ a su alrededor). Forma: lineal (180°).
+
+P: ¿Cuál es la estructura de Lewis de HCO₂⁻?
+O: Lewis del HCO2-; cómo se hace el HCO2-; estructura de HCO2-; ejercicio 10.77c
+R: Electrones: H = 1 × 1 = 1, C = 4 × 1 = 4, O = 6 × 2 = 12; se suma 1 e⁻ por la carga = 18 e⁻. Átomo central: C. Enlaces: C–H, C–O, C=O. Pares solitarios: O con 3 pares solitarios, O con 2 pares solitarios. Cargas formales: O 1−. Tiene 2 estructuras de resonancia. C: sí cumple con la regla del octeto (tiene 8 e⁻ a su alrededor). Forma: planar trigonal (120°).
+
+P: ¿Cuál es la estructura de Lewis de NO₃⁻?
+O: Lewis del NO3-; cómo se hace el NO3-; estructura de NO3-; ejercicio 10.78a
+R: Electrones: N = 5 × 1 = 5, O = 6 × 3 = 18; se suma 1 e⁻ por la carga = 24 e⁻. Átomo central: N. Enlaces: 2 × N–O, N=O. Pares solitarios: 2 O con 3 pares solitarios cada uno, O con 2 pares solitarios. Cargas formales: N 1+, O 1−, O 1−. Tiene 3 estructuras de resonancia. N: sí cumple con la regla del octeto (tiene 8 e⁻ a su alrededor). Forma: planar trigonal (120°).
+
+P: ¿Cuál es la estructura de Lewis de CO₃²⁻?
+O: Lewis del CO3-; cómo se hace el CO3-; estructura de CO3-; ejercicio 10.78b
+R: Electrones: C = 4 × 1 = 4, O = 6 × 3 = 18; se suman 2 e⁻ por la carga = 24 e⁻. Átomo central: C. Enlaces: 2 × C–O, C=O. Pares solitarios: 2 O con 3 pares solitarios cada uno, O con 2 pares solitarios. Cargas formales: O 1−, O 1−. Tiene 3 estructuras de resonancia. C: sí cumple con la regla del octeto (tiene 8 e⁻ a su alrededor). Forma: planar trigonal (120°).
+
+P: ¿Cuál es la estructura de Lewis de SCN⁻?
+O: Lewis del SCN-; cómo se hace el SCN-; estructura de SCN-; ejercicio 10.78c
+R: Electrones: S = 6 × 1 = 6, C = 4 × 1 = 4, N = 5 × 1 = 5; se suma 1 e⁻ por la carga = 16 e⁻. Átomo central: C. Enlaces: C=S, C=N. Pares solitarios: S con 2 pares solitarios, N con 2 pares solitarios. Cargas formales: N 1−. Tiene 2 estructuras de resonancia. C: sí cumple con la regla del octeto (tiene 8 e⁻ a su alrededor). Forma: lineal (180°).
+
+P: ¿Cuál es la estructura de Lewis de NF₃?
+O: Lewis del NF3; cómo se hace el NF3; estructura de NF3; ejercicio 10.87a
+R: Electrones: N = 5 × 1 = 5, F = 7 × 3 = 21 = 26 e⁻. Átomo central: N. Enlaces: 3 × N–F. Pares solitarios: N con 1 par solitario, 3 F con 3 pares solitarios cada uno. Cargas formales: todas 0. N: sí cumple con la regla del octeto (tiene 8 e⁻ a su alrededor). Forma: piramidal trigonal (109° (aprox. 107°)).
+
+P: ¿Cuál es la estructura de Lewis de SiBr₄?
+O: Lewis del SiBr4; cómo se hace el SiBr4; estructura de SiBr4; ejercicio 10.87b
+R: Electrones: Si = 4 × 1 = 4, Br = 7 × 4 = 28 = 32 e⁻. Átomo central: Si. Enlaces: 4 × Si–Br. Pares solitarios: 4 Br con 3 pares solitarios cada uno. Cargas formales: todas 0. Si: sí cumple con la regla del octeto (tiene 8 e⁻ a su alrededor). Forma: tetraédrica (109°).
+
+P: ¿Cuál es la estructura de Lewis de CSe₂?
+O: Lewis del CSe2; cómo se hace el CSe2; estructura de CSe2; ejercicio 10.87c
+R: Electrones: C = 4 × 1 = 4, Se = 6 × 2 = 12 = 16 e⁻. Átomo central: C. Enlaces: 2 × C=Se. Pares solitarios: 2 Se con 2 pares solitarios cada uno. Cargas formales: todas 0. C: sí cumple con la regla del octeto (tiene 8 e⁻ a su alrededor). Forma: lineal (180°).
+
+P: ¿Cuál es la estructura de Lewis de PCl₄⁺?
+O: Lewis del PCl4+; cómo se hace el PCl4+; estructura de PCl4+; ejercicio 10.88a
+R: Electrones: P = 5 × 1 = 5, Cl = 7 × 4 = 28; se resta 1 e⁻ por la carga = 32 e⁻. Átomo central: P. Enlaces: 4 × P–Cl. Pares solitarios: 4 Cl con 3 pares solitarios cada uno. Cargas formales: P 1+. P: sí cumple con la regla del octeto (tiene 8 e⁻ a su alrededor). Forma: tetraédrica (109°).
+
+P: ¿Cuál es la estructura de Lewis de O₂²⁻?
+O: Lewis del O2-; cómo se hace el O2-; estructura de O2-; ejercicio 10.88b
+R: Electrones: O = 6 × 2 = 12; se suman 2 e⁻ por la carga = 14 e⁻. Enlaces: O–O. Pares solitarios: 2 O con 3 pares solitarios cada uno. Cargas formales: O 1−, O 1−. O: sí cumple con la regla del octeto (tiene 8 e⁻ a su alrededor).
+
+P: ¿Cuál es la estructura de Lewis de CBr₄?
+O: Lewis del CBr4; cómo se hace el CBr4; estructura de CBr4; ejercicio 10.89c
+R: Electrones: C = 4 × 1 = 4, Br = 7 × 4 = 28 = 32 e⁻. Átomo central: C. Enlaces: 4 × C–Br. Pares solitarios: 4 Br con 3 pares solitarios cada uno. Cargas formales: todas 0. C: sí cumple con la regla del octeto (tiene 8 e⁻ a su alrededor). Forma: tetraédrica (109°).
+
+P: ¿Cuál es la estructura de Lewis de PO₃³⁻?
+O: Lewis del PO3-; cómo se hace el PO3-; estructura de PO3-; ejercicio 10.89d
+R: Electrones: P = 5 × 1 = 5, O = 6 × 3 = 18; se suman 3 e⁻ por la carga = 26 e⁻. Átomo central: P. Enlaces: 3 × P–O. Pares solitarios: P con 1 par solitario, 3 O con 3 pares solitarios cada uno. Cargas formales: O 1−, O 1−, O 1−. P: sí cumple con la regla del octeto (tiene 8 e⁻ a su alrededor). Forma: piramidal trigonal (109° (aprox. 107°)).
+
+P: ¿Cuál es la estructura de Lewis de PH₃?
+O: Lewis del PH3; cómo se hace el PH3; estructura de PH3; ejercicio 10.90a
+R: Electrones: P = 5 × 1 = 5, H = 1 × 3 = 3 = 8 e⁻. Átomo central: P. Enlaces: 3 × P–H. Pares solitarios: P con 1 par solitario. Cargas formales: todas 0. P: sí cumple con la regla del octeto (tiene 8 e⁻ a su alrededor). Forma: piramidal trigonal (109° (aprox. 107°)).
