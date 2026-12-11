@@ -8,7 +8,7 @@ App de estudio de química sobre las tendencias de la tabla periódica (capítul
 - **Práctica**: se responde tocando (elegir elemento, ordenar, aumenta/disminuye, verdadero/falso, esferas). Rondas de 8, 12 o 20 preguntas, mezcladas (un tercio del libro y de clase, el resto nuevas), solo del libro o solo nuevas. Cada respuesta trae explicación, datos y el patrón. Al lado (o abajo en el celular) hay una tabla periódica de consulta con grupos y periodos. Pista, repetir las que fallé y repaso de errores guardado en el dispositivo.
 - **Fondo**: átomos de elementos reales, muy suaves, dibujados con su tamaño real, un anillo por nivel de energía y sus electrones de valencia girando. Tocar un átomo le arranca un electrón (ionización); tocar el fondo vacío hace crecer un átomo nuevo. Destello verde al acertar y rojo al fallar. Se apaga con el botón "Fondo".
 
-- **Colores**: fondo verde menta en modo claro y botón para cambiar a modo oscuro (se recuerda en el dispositivo).
+- **Colores**: abre en modo oscuro; con el botón se cambia al modo claro (fondo verde menta) y se recuerda en el dispositivo.
 
 ## Ejercicios incluidos
 Páginas 147–148: 5.51 a 5.74 · páginas 152–153: 5.83, 5.84, 5.99 a 5.108 y 5.113 a 5.116 · página 287: 10.23, 10.24, 10.27 y 10.28. Más los ejemplos de la PPT y de la hoja de afinidad electrónica.

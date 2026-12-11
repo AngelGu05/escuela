@@ -328,6 +328,7 @@ footer { max-width: 1240px; margin: 0 auto; padding: 0 16px 32px; color: var(--m
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } .el:hover { transform: none; } }
 </style>
 
+<script>try { const t = localStorage.getItem('tendencias-tema'); document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark'; } catch (e) { document.documentElement.dataset.theme = 'dark'; }</script>
 <canvas id="bgfx" aria-hidden="true"></canvas>
 <canvas id="fxtop" aria-hidden="true"></canvas>
 <div class="page">

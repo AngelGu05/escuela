@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121315" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0f1715">
 <title>Tendencias periódicas</title>
 <meta name="claude:search" content="App de estudio de química sobre las tendencias de la tabla periódica: electrones de valencia, radio atómico, energía de ionización, afinidad electrónica, electronegatividad y carácter metálico. Tiene una tabla periódica interactiva que se colorea según cada tendencia, teoría explicada por partes con una comparación final, tarjetas para memorizar y práctica con ejercicios que se corrigen con explicación. Parecida a un cuaderno de repaso o una guía interactiva de química.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -335,6 +334,7 @@ footer { max-width: 1240px; margin: 0 auto; padding: 0 16px 32px; color: var(--m
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } .el:hover { transform: none; } }
 </style>
 
+<script>try { const t = localStorage.getItem('tendencias-tema'); document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark'; } catch (e) { document.documentElement.dataset.theme = 'dark'; }</script>
 <!-- Vercel Web Analytics (se activa en el panel del proyecto) -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -1731,7 +1731,7 @@ const FX = (() => {
   const isDark = () => { const d = document.documentElement.dataset.theme; return d ? d === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
   const paintTheme = () => { const d = isDark(); thb.querySelector('.lbl').textContent = d ? 'Claro' : 'Oscuro'; thb.setAttribute('aria-label', d ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
     thb.querySelector('svg').innerHTML = d ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>' : '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>'; };
-  try { const sv = localStorage.getItem('tendencias-tema'); if (sv === 'dark' || sv === 'light') document.documentElement.dataset.theme = sv; } catch (e) { }
+  try { const sv = localStorage.getItem('tendencias-tema'); document.documentElement.dataset.theme = sv === 'light' ? 'light' : 'dark'; } catch (e) { document.documentElement.dataset.theme = 'dark'; }
   thb.addEventListener('click', () => { const nt = isDark() ? 'light' : 'dark'; document.documentElement.dataset.theme = nt; try { localStorage.setItem('tendencias-tema', nt); } catch (e) { } paintTheme(); });
   paintTheme();
   const fxb = document.getElementById('fxToggle');

@@ -15,8 +15,7 @@ def page(analytics):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121315" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0f1715">
 {title}
 ''' + rest.replace('\n<canvas id="bgfx"', '\n' + va + '</head>\n<body>\n<canvas id="bgfx"', 1) + '\n</body>\n</html>\n'
 (root / 'index.html').write_text(page(True))

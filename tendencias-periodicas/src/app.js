@@ -559,7 +559,7 @@
   const isDark = () => { const d = document.documentElement.dataset.theme; return d ? d === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
   const paintTheme = () => { const d = isDark(); thb.querySelector('.lbl').textContent = d ? 'Claro' : 'Oscuro'; thb.setAttribute('aria-label', d ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
     thb.querySelector('svg').innerHTML = d ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>' : '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>'; };
-  try { const sv = localStorage.getItem('tendencias-tema'); if (sv === 'dark' || sv === 'light') document.documentElement.dataset.theme = sv; } catch (e) { }
+  try { const sv = localStorage.getItem('tendencias-tema'); document.documentElement.dataset.theme = sv === 'light' ? 'light' : 'dark'; } catch (e) { document.documentElement.dataset.theme = 'dark'; }
   thb.addEventListener('click', () => { const nt = isDark() ? 'light' : 'dark'; document.documentElement.dataset.theme = nt; try { localStorage.setItem('tendencias-tema', nt); } catch (e) { } paintTheme(); });
   paintTheme();
   const fxb = document.getElementById('fxToggle');
