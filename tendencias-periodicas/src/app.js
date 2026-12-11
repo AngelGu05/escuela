@@ -28,6 +28,7 @@
     return (v - a) / (b - a);
   }
   function tileStyle(e, t) {
+    if (t === 'all') { const c = TIPO_C[e.tipo]; return e.sint ? { st: '', hot: false } : { st: `background:color-mix(in oklab, ${cv(c[0])} ${c[1]}%, var(--tile0))`, hot: false }; }
     const p = level(e, t);
     if (p == null) return { st: '', hot: false, none: true };
     const pc = Math.round(10 + p * 90);
@@ -51,6 +52,7 @@
     const y = yN ? `<div class="pt-y n"><span>en el grupo: igual</span></div>` : `<div class="pt-y ${yUp ? 'd' : 'u'}">${yUp ? '<span>aumenta</span><span class="ar"></span>' : '<span class="ar"></span><span>aumenta</span>'}</div>`;
     return { x, y };
   }
+  const TIPO_C = { metal: ['radio', 34], metaloide: ['valencia', 45], 'no metal': ['en', 40], 'gas noble': ['ea', 36] };
   function ptable(t, sel, sel2) {
     const cells = [];
     const pos = {};
@@ -68,10 +70,22 @@
         cells.push(`<button class="el${s.hot ? ' hot' : ''}${e.s === sel ? ' sel' : ''}${e.s === sel2 ? ' sel2' : ''}" data-s="${e.s}" style="${s.st}" aria-label="${e.name}"><small>${e.z}</small>${e.s}<em>${short(e, t)}</em></button>`);
       }
     }
+    if (t === 'all') {
+      const right = ['ei', 'ea', 'en', 'valencia'], left = ['radio', 'metal'];
+      const tops = [...right, ...left].map(k => T[k].periodo === 'aumenta'
+        ? `<div class="pt-x r" style="color:${cv(k)}"><span class="ar"></span><span>${LBL[k]} aumenta</span></div>`
+        : `<div class="pt-x l" style="color:${cv(k)}"><span>${LBL[k]} aumenta</span><span class="ar"></span></div>`).join('');
+      const sides = ['radio', 'metal', 'ei', 'ea', 'en'].map(k => T[k].grupo === 'aumenta'
+        ? `<div class="pt-y d" style="color:${cv(k)}"><span>${LBL[k]} aumenta</span><span class="ar"></span></div>`
+        : `<div class="pt-y u" style="color:${cv(k)}"><span class="ar"></span><span>${LBL[k]} aumenta</span></div>`).join('') +
+        `<div class="pt-y n" style="color:${cv('valencia')}"><span>Valencia: igual en el grupo</span><span class="dash"></span></div>`;
+      return `<div class="pt-wrap"><div class="pt-frame all"><div class="tops">${tops}</div><div class="sides">${sides}</div><div class="pt">${cells.join('')}</div></div></div>`;
+    }
     const a = arrows(t);
     return `<div class="pt-wrap"><div class="pt-frame">${a.x}${a.y}<div class="pt">${cells.join('')}</div></div></div>`;
   }
   function legend(t) {
+    if (t === 'all') return `<div class="legend">${Object.entries(TIPO_C).map(([n, c]) => `<span class="sw"><i style="background:color-mix(in oklab, ${cv(c[0])} ${c[1]}%, var(--tile0))"></i>${n}</span>`).join('')}<span>· cada flecha apunta hacia donde AUMENTA la propiedad de su color</span></div>`;
     if (t === 'metal') return `<div class="legend">${[['metal', .9], ['metaloide', .5], ['no metal', .22], ['gas noble', .08]].map(([n, p]) => `<span class="sw"><i style="background:color-mix(in oklab, ${cv(t)} ${Math.round(10 + p * 90)}%, var(--tile0))"></i>${n}</span>`).join('')}<span>· M = metal, Md = metaloide, NM = no metal</span></div>`;
     const u = { radio: 'pm (aprox.)', ei: 'kJ/mol', ea: 'kJ/mol liberados', en: 'escala de Pauling', valencia: 'electrones' }[t];
     return `<div class="legend"><span>menor</span><span class="bar"></span><span>mayor</span><span>· ${u}${t === 'valencia' ? ' (solo grupos A)' : ''}${t === 'en' ? ' (gases nobles sin valor)' : ''}</span></div>`;
@@ -90,7 +104,7 @@
   }
 
   /* ---------- inicio: tabla interactiva ---------- */
-  const ui = { trend: 'radio', sel: 'Na', sel2: null, mode: 'ver' };
+  const ui = { trend: 'all', sel: 'Na', sel2: null, mode: 'ver' };
   function fmtProp(t, e) { return ENGINE.fmtVal(t, e); }
   function detail(e) {
     const tipoTxt = e.tipo + (e.sint ? ' (sintético)' : '');
@@ -100,7 +114,7 @@
     }).join('');
     const cfg = ENGINE.config(e.z), cfgA = ENGINE.config(e.z, { real: false });
     return `<div class="detail">
-      <div class="big-el"><div class="big-tile" style="background:${cv(ui.trend)}"><small>${e.z}</small><b>${e.s}</b><span>${e.group ? 'grupo ' + e.group : e.fam}</span></div>
+      <div class="big-el"><div class="big-tile" style="background:${ui.trend === 'all' ? 'var(--ink)' : cv(ui.trend)};color:var(--bg)"><small>${e.z}</small><b>${e.s}</b><span>${e.group ? 'grupo ' + e.group : e.fam}</span></div>
         <div class="stack" style="gap:4px"><h2>${e.name}</h2><p class="muted">${e.fam ? e.fam[0].toUpperCase() + e.fam.slice(1) : ''} · periodo ${e.period}</p></div></div>
       <dl class="kv">
         <dt>Configuración</dt><dd>${cfg}${cfg !== cfgA ? ` <span class="muted small">(excepción; por el orden de llenado sería ${cfgA})</span>` : ''}</dd>
@@ -147,7 +161,7 @@
       <div class="hero">
         <div class="hero-h"><div class="stack" style="gap:8px"><h1>Tendencias periódicas</h1><p>Elige una tendencia: la tabla se colorea y las flechas dicen hacia dónde aumenta. Toca un elemento para ver sus datos o compara dos.</p></div>
           <div class="seg" role="group" aria-label="Modo"><button data-mode="ver" aria-pressed="${ui.mode === 'ver'}">Ver elemento</button><button data-mode="cmp" aria-pressed="${ui.mode === 'cmp'}">Comparar dos</button></div></div>
-        <div class="chips" role="group" aria-label="Tendencia">${TR.map(t => `<button class="chip" style="--k:${cv(t)}" data-trend="${t}" aria-pressed="${ui.trend === t}"><i></i>${LBL[t]}</button>`).join('')}</div>
+        <div class="chips" role="group" aria-label="Tendencia"><button class="chip" style="--k:var(--ink)" data-trend="all" aria-pressed="${ui.trend === 'all'}"><i></i>Todas juntas</button>${TR.map(t => `<button class="chip" style="--k:${cv(t)}" data-trend="${t}" aria-pressed="${ui.trend === t}"><i></i>${LBL[t]}</button>`).join('')}</div>
         ${ptable(ui.trend, ui.sel, ui.mode === 'cmp' ? ui.sel2 : null)}
         <p class="swipe">Desliza la tabla de lado para ver todas las columnas.</p>
         ${legend(ui.trend)}
@@ -155,7 +169,8 @@
       <div class="grid2">
         <div class="card">${ui.mode === 'cmp' ? compare(a, b) : detail(a)}</div>
         <div class="stack" style="gap:16px">
-          <div class="card tint stack"><h3>${LBL[ui.trend]}</h3><p>${PATTERN[ui.trend]}</p><a class="btn" href="#teoria-${ui.trend}">Leer la explicación</a></div>
+          ${ui.trend === 'all' ? `<div class="card stack"><h3>Qué significa cada flecha</h3><div class="allnote">${TR.map(t => `<p style="--k:${cv(t)}"><b>${LBL[t]}:</b> ${PATTERN[t].split(': ').slice(1).join(': ')}</p>`).join('')}</div><a class="btn" href="#teoria-comparar">Ver la comparación completa</a></div>` :
+          `<div class="card tint stack"><h3>${LBL[ui.trend]}</h3><p>${PATTERN[ui.trend]}</p><a class="btn" href="#teoria-${ui.trend}">Leer la explicación</a></div>`}
           ${progressCard()}
         </div>
       </div>
@@ -397,12 +412,31 @@
 
   /* ---------- práctica ---------- */
   const TOPICS = ['valencia', 'radio', 'ei', 'ea', 'en', 'metal', 'mix'];
-  const pr = { topics: ['radio'], n: 12, origin: 'mix', qs: [], i: 0, ans: null, sel: [], results: [], hint: false, running: false };
+  const pr = { ref: null, refOpen: matchMedia('(min-width: 1100px)').matches, topics: ['radio'], n: 12, origin: 'mix', qs: [], i: 0, ans: null, sel: [], results: [], hint: false, running: false };
+  const BLOCK_C = { s: ['radio', 22], p: ['en', 24], d: ['valencia', 26], f: ['ea', 22] };
+  function refTable() {
+    const pos = {}; for (const e of EL) if (e.row <= 7) pos[e.row + '-' + e.gc] = e;
+    let h = '<span class="h"></span>' + Array.from({ length: 18 }, (_, i) => `<span class="h" title="${ENGINE.FAMILY_AB[i + 1]}">${i + 1}</span>`).join('');
+    for (let r = 1; r <= 7; r++) {
+      h += `<span class="h">${r}</span>`;
+      for (let c = 1; c <= 18; c++) {
+        const e = pos[r + '-' + c];
+        if (!e) { h += (r >= 6 && c === 3) ? `<span class="h" title="${r === 6 ? '57–71' : '89–103'}">*</span>` : '<span class="g"></span>'; continue; }
+        const b = BLOCK_C[e.bloque];
+        h += `<button data-ref="${e.s}" class="${pr.ref === e.s ? 'on' : ''}" style="background:color-mix(in oklab, ${cv(b[0])} ${b[1]}%, var(--tile0))" aria-label="${e.name}">${e.s}</button>`;
+      }
+    }
+    const e = pr.ref ? BY[pr.ref] : null;
+    const cap = e ? `<b>${e.s} · ${e.name}</b> · Z = ${e.z} · ${e.group ? 'grupo ' + ENGINE.famLabel(e.group) : e.fam} · periodo ${e.period}` : 'Toca un elemento para ver su nombre, número atómico, grupo y periodo. Arriba están los grupos (1–18) y a la izquierda los periodos (1–7).';
+    return `<details class="ref" ${pr.refOpen ? 'open' : ''}><summary>Tabla periódica</summary><div class="ref-wrap"><div class="rt">${h}</div></div>
+      <p class="ref-cap">${cap}</p><div class="ref-key">${Object.entries(BLOCK_C).map(([k, b]) => `<span><i style="background:color-mix(in oklab, ${cv(b[0])} ${b[1] + 20}%, var(--tile0))"></i>bloque ${k}</span>`).join('')}<span>* lantánidos y actínidos</span></div></details>`;
+  }
+  const withRef = inner => `<section class="view prac-lay"><div class="prac-main">${inner}</div><aside class="prac-ref">${refTable()}</aside></section>`;
   function prSetup() {
     setC(pr.topics.length === 1 ? pr.topics[0] : 'mix');
     const nw = Object.keys(store.wrong).length;
     const nb = ENGINE.BOOK.filter(q => pr.topics.includes(q.topic)).length;
-    app.innerHTML = `<section class="view"><div class="stack" style="gap:8px"><h1>Práctica</h1><p class="muted">Responde tocando. Cada pregunta se corrige con la explicación y el patrón que se aplica.</p></div>
+    app.innerHTML = withRef(`<div class="stack" style="gap:8px"><h1>Práctica</h1><p class="muted">Responde tocando. Cada pregunta se corrige con la explicación y el patrón que se aplica.</p></div>
       <div class="card setup">
         <div><span class="field-l">Temas</span><div class="chips" style="flex-wrap:wrap">${TOPICS.map(t => `<button class="chip" style="--k:${cv(t)}" data-topic="${t}" aria-pressed="${pr.topics.includes(t)}"><i></i>${LBL[t]}</button>`).join('')}</div></div>
         <div class="row" style="gap:24px;align-items:flex-start">
@@ -412,8 +446,7 @@
         <p class="small muted">${pr.origin === 'mix' ? 'Más o menos un tercio sale de tu libro y de los ejemplos de clase; el resto son ejercicios nuevos del mismo tipo.' : pr.origin === 'libro' ? `Hay ${nb} ejercicios del libro y de clase en ${pr.topics.length > 1 ? 'estos temas' : 'este tema'}.` : 'Ejercicios nuevos cada vez, con elementos reales de la tabla.'}</p>
         <div class="row"><button class="btn c" data-go ${pr.topics.length ? '' : 'disabled'}>Empezar</button>${nw ? `<button class="btn" data-review>Repasar mis errores (${nw})</button>` : ''}</div>
       </div>
-      <div class="card stack"><h3>Los ejercicios de tu práctica</h3><p class="small">Página 147 y 148: 5.51 a 5.74 · Página 152 y 153: 5.83, 5.84, 5.99 a 5.108 y 5.113 a 5.116 · Página 287: 10.23, 10.24, 10.27 y 10.28. Más ${ENGINE.BOOK.filter(q => q.src === 'clase').length} ejemplos de clase.</p></div>
-    </section>`;
+      <div class="card stack"><h3>Los ejercicios de tu práctica</h3><p class="small">Página 147 y 148: 5.51 a 5.74 · Página 152 y 153: 5.83, 5.84, 5.99 a 5.108 y 5.113 a 5.116 · Página 287: 10.23, 10.24, 10.27 y 10.28. Más ${ENGINE.BOOK.filter(q => q.src === 'clase').length} ejemplos de clase.</p></div>`);
   }
   function startRound(list) {
     pr.qs = list; pr.i = 0; pr.results = []; pr.ans = null; pr.sel = []; pr.hint = false; pr.running = true;
@@ -454,7 +487,7 @@
       fb = `<div class="fbk${ok ? '' : ' no'}" aria-live="polite"><h3>${ok ? '¡Correcto!' : 'La respuesta es: ' + ansTxt}</h3><p>${q.explain}</p>${q.note ? `<p><b>Nota:</b> ${q.note}</p>` : ''}${q.data ? `<p class="dat">Datos: ${q.data}</p>` : ''}${q.pattern ? `<p class="pat"><b>Patrón:</b> ${q.pattern}</p>` : ''}</div>
         <div class="row"><button class="btn primary" data-next>${pr.i + 1 < pr.qs.length ? 'Siguiente' : 'Ver resultados'}</button></div>`;
     }
-    app.innerHTML = `<section class="view"><div class="card q-card">
+    app.innerHTML = withRef(`<div class="card q-card">
       <div class="q-top"><span class="tag c">${LBL[q.topic]}</span><span class="tag">${src}</span><span class="small muted">${pr.i + 1} de ${pr.qs.length}</span></div>
       <div class="pbar"><i style="width:${pr.i / pr.qs.length * 100}%"></i></div>
       <p class="q-text">${q.prompt}</p>
@@ -462,7 +495,7 @@
       ${body}
       ${!answered ? (pr.hint ? `<p class="hint"><b>Pista:</b> ${q.hint}</p>` : `<div><button class="btn" data-hint>Pista</button></div>`) : ''}
       ${fb}
-    </div><div class="row"><button class="btn" data-quit>Salir de la ronda</button></div></section>`;
+    </div><div class="row"><button class="btn" data-quit>Salir de la ronda</button></div>`);
   }
   const isOk = (q, a) => q.kind === 'order' ? a.join() === q.answer.join() : String(a) === String(q.answer);
   function answer(a, el) {
@@ -491,6 +524,7 @@
     if (e.target.closest('[data-review]')) { const raws = Object.values(store.wrong).slice(0, 20); startRound(raws.sort(() => Math.random() - .5).map(ENGINE.build)); return; }
     if (route.v !== 'practica') return;
     const t = e.target;
+    const rf = t.closest('[data-ref]'); if (rf) { pr.ref = rf.dataset.ref; const cap = app.querySelector('.ref-cap'); app.querySelectorAll('.rt .on').forEach(x => x.classList.remove('on')); rf.classList.add('on'); const el = BY[pr.ref]; cap.innerHTML = `<b>${el.s} · ${el.name}</b> · Z = ${el.z} · ${el.group ? 'grupo ' + ENGINE.famLabel(el.group) : el.fam} · periodo ${el.period}`; return; }
     const tp = t.closest('[data-topic]');
     if (tp) { const k = tp.dataset.topic; pr.topics = pr.topics.includes(k) ? pr.topics.filter(x => x !== k) : pr.topics.concat(k); prSetup(); return; }
     if (t.closest('[data-n]')) { pr.n = +t.closest('[data-n]').dataset.n; prSetup(); return; }
@@ -509,7 +543,7 @@
 
   /* ---------- rutas ---------- */
   const route = { v: 'inicio' };
-  function setC(t) { document.body.style.setProperty('--c', t === 'mix' ? 'var(--c-mix)' : cv(t)); FX.setTrend(t); }
+  function setC(t) { document.body.style.setProperty('--c', t === 'mix' || t === 'all' ? 'var(--c-mix)' : cv(t)); FX.setTrend(t); }
   function go() {
     const h = (location.hash || '#inicio').slice(1);
     const [v, sub] = h.split(/-(.+)/);
@@ -521,6 +555,14 @@
     else viewPractica();
   }
   addEventListener('hashchange', () => { go(); scrollTo(0, 0); });
+  app.addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('ref')) pr.refOpen = e.target.open; }, true);
+  const thb = document.getElementById('themeToggle');
+  const isDark = () => { const d = document.documentElement.dataset.theme; return d ? d === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
+  const paintTheme = () => { const d = isDark(); thb.querySelector('.lbl').textContent = d ? 'Claro' : 'Oscuro'; thb.setAttribute('aria-label', d ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+    thb.querySelector('svg').innerHTML = d ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>' : '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>'; };
+  try { const sv = localStorage.getItem('tendencias-tema'); if (sv === 'dark' || sv === 'light') document.documentElement.dataset.theme = sv; } catch (e) { }
+  thb.addEventListener('click', () => { const nt = isDark() ? 'light' : 'dark'; document.documentElement.dataset.theme = nt; try { localStorage.setItem('tendencias-tema', nt); } catch (e) { } paintTheme(); });
+  paintTheme();
   const fxb = document.getElementById('fxToggle');
   fxb.setAttribute('aria-pressed', String(FX.on));
   fxb.addEventListener('click', () => { const v = fxb.getAttribute('aria-pressed') !== 'true'; fxb.setAttribute('aria-pressed', String(v)); FX.setOn(v); });

@@ -7,18 +7,18 @@
 /* VOICE everyday: una app de repaso clara y animada, para usar en el celular
    IDEA la tabla periódica de pared del laboratorio, convertida en mapa de calor de cada tendencia
    PICTURE la tabla interactiva coloreada por la tendencia elegida, con sus flechas de "aumenta"
-   COLOUR blanco puro / carbón de noche; un color propio por tendencia (azul radio, rojo ionización, violeta afinidad, verde azulado electronegatividad, cobre metálico, ocre valencia)
+   COLOUR verde menta claro (tarjetas blancas encima) / verde carbón de noche, con botón para cambiar; un color propio por tendencia (azul radio, rojo ionización, violeta afinidad, verde azulado electronegatividad, cobre metálico, ocre valencia)
    TYPE Archivo ancho y pesado para títulos y símbolos + Inter para el texto
    LAYOUT barra arriba en compu y abajo en el celular; la tabla ocupa todo el ancho y debajo van la ficha del elemento y el progreso */
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#ffffff, #121315);
-  --surface: light-dark(#ffffff, #1a1c1f);
-  --surface-2: light-dark(#f3f4f6, #222428);
+  --bg: light-dark(#d9f2ea, #0f1715);
+  --surface: light-dark(#ffffff, #18201e);
+  --surface-2: light-dark(#eaf6f1, #212b28);
   --ink: light-dark(#101114, #eceef1);
-  --muted: light-dark(#5b616b, #a1a7b1);
-  --line: light-dark(#e2e4e8, #30333a);
-  --tile0: light-dark(#f1f2f4, #24262a);
+  --muted: light-dark(#4c5a56, #a1aeaa);
+  --line: light-dark(#bfe0d4, #2e3a37);
+  --tile0: light-dark(#f3faf7, #232d2a);
   --good: light-dark(#1d7f43, #5fd28c);
   --good-soft: light-dark(#e3f5ea, #15301f);
   --bad: light-dark(#c3292e, #ff7b77);
@@ -83,6 +83,8 @@ sub, sup { line-height: 0; }
   .nav a[aria-current=page] svg { color: var(--c); }
   body { padding-bottom: calc(var(--navh) + env(safe-area-inset-bottom, 0px)); }
   .fxbtn .lbl { display: none; }
+  .top-in { gap: 8px; }
+  .brand { margin-right: auto; }
 }
 
 main { max-width: 1240px; margin: 0 auto; padding: 24px max(16px, env(safe-area-inset-left, 0px)) 64px max(16px, env(safe-area-inset-right, 0px)); }
@@ -142,6 +144,15 @@ main { max-width: 1240px; margin: 0 auto; padding: 24px max(16px, env(safe-area-
 .pt-y.u .ar::after { top: -6px; border-bottom-color: currentColor; border-top: 0; }
 .pt-y span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
 .pt-x.n, .pt-y.n { color: var(--muted); }
+.pt-frame.all { grid-template-columns: auto minmax(0, 1fr); min-width: 820px; }
+.pt-frame.all .tops { grid-column: 2; display: grid; gap: 4px; }
+.pt-frame.all .tops .pt-x { font-size: 13px; grid-column: auto; }
+.pt-frame.all .sides { grid-column: 1; grid-row: 2; display: flex; gap: 6px; }
+.pt-frame.all .sides .pt-y { font-size: 13px; padding-top: 2px; }
+.pt-frame.all .sides .pt-y .ar { height: 40%; }
+.pt-y.n .dash { width: 0; height: 40%; border-left: 3px dashed currentColor; }
+.allnote { display: grid; gap: 6px; font-size: 15px; }
+.allnote b { color: var(--k); }
 .legend { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
 .legend .bar { width: 160px; height: 12px; border-radius: 6px; background: linear-gradient(90deg, var(--tile0), var(--c)); border: 1px solid var(--line); }
 .legend .sw { display: inline-flex; align-items: center; gap: 6px; }
@@ -297,6 +308,21 @@ td.t { font-weight: 700; color: var(--k); white-space: nowrap; }
 .res { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; padding: 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); font-size: 15px; }
 .res .k { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 700; background: var(--good); }
 .res.no .k { background: var(--bad); }
+.prac-lay { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (min-width: 1100px) { .prac-lay { grid-template-columns: minmax(0, 1fr) minmax(0, 520px); } .prac-ref { position: sticky; top: 84px; } }
+.prac-main { display: grid; gap: 20px; }
+.ref { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; }
+.ref summary { cursor: pointer; font-weight: 700; font-family: var(--f-d); font-stretch: 110%; font-size: 18px; min-height: 32px; display: flex; align-items: center; }
+.ref-wrap { overflow-x: auto; margin-top: 10px; }
+.rt { display: grid; grid-template-columns: 18px repeat(18, minmax(0, 1fr)); gap: 2px; min-width: 470px; }
+.rt span, .rt button { aspect-ratio: 1; display: grid; place-items: center; font-size: 13px; line-height: 1; border-radius: 3px; border: 0; padding: 0; }
+.rt .h { font-size: 12px; color: var(--muted); font-weight: 600; aspect-ratio: auto; padding: 2px 0; }
+.rt button { font-family: var(--f-d); font-weight: 700; color: var(--ink); }
+.rt button.on { outline: 2px solid var(--ink); }
+.rt .g { visibility: hidden; }
+.ref-cap { font-size: 15px; margin-top: 10px; min-height: 2.6em; }
+.ref-key { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; color: var(--muted); margin-top: 6px; }
+.ref-key i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 4px; }
 .field-l { font-weight: 600; margin-bottom: 8px; display: block; }
 footer { max-width: 1240px; margin: 0 auto; padding: 0 16px 32px; color: var(--muted); font-size: 14px; position: relative; z-index: 1; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } .el:hover { transform: none; } }
@@ -314,6 +340,7 @@ footer { max-width: 1240px; margin: 0 auto; padding: 0 16px 32px; color: var(--m
       <a href="#tarjetas" data-v="tarjetas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>Tarjetas</a>
       <a href="#practica" data-v="practica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>Práctica</a>
     </nav>
+    <button class="fxbtn" id="themeToggle" aria-label="Cambiar a modo oscuro" title="Modo claro u oscuro"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="lbl">Oscuro</span></button>
     <button class="fxbtn" id="fxToggle" aria-pressed="true" title="Encender o apagar el fondo animado"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="10"/><circle cx="18" cy="12" r="1.2" fill="currentColor"/></svg><span class="lbl">Fondo</span></button>
   </div>
 </header>
