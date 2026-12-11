@@ -1,0 +1,438 @@
+P: ¿Qué es una tendencia periódica?
+O: qué son las tendencias periódicas; qué significa tendencia en la tabla periódica; propiedades periódicas
+R: Es la forma en que una propiedad de los elementos aumenta o disminuye de manera ordenada al moverte por la tabla periódica: a lo largo de un periodo (de izquierda a derecha) o a lo largo de un grupo (de arriba hacia abajo). Las que estudiamos son: electrones de valencia, radio atómico, energía de ionización, afinidad electrónica, electronegatividad y carácter metálico.
+
+P: ¿Qué es un periodo?
+O: qué son los periodos; filas de la tabla periódica; qué es una fila
+R: Un periodo es una fila horizontal de la tabla periódica. Hay 7. El número del periodo te dice cuántos niveles de energía (capas) tiene el átomo. Por ejemplo, el Na está en el periodo 3, así que tiene 3 niveles.
+
+P: ¿Qué es un grupo o familia?
+O: qué son los grupos; columnas de la tabla periódica; qué es una familia de elementos
+R: Un grupo (o familia) es una columna vertical de la tabla. Hay 18. Los elementos de un mismo grupo tienen la misma cantidad de electrones de valencia, por eso se parecen químicamente. Por ejemplo, Li, Na y K están en el grupo 1 y los tres tienen 1 electrón de valencia.
+
+P: ¿Qué diferencia hay entre la numeración 1–18 y la de A y B?
+O: grupo 1A; grupo 7A; numeración de grupos; qué significa la A en los grupos
+R: Son dos formas de numerar las mismas columnas. En la numeración 1–18 se cuentan todas las columnas. En la de A y B, los grupos A son los representativos: 1A = 1, 2A = 2, 3A = 13, 4A = 14, 5A = 15, 6A = 16, 7A = 17 y 8A = 18. Los grupos B son los metales de transición (del 3 al 12).
+
+P: ¿Cuáles son los elementos representativos?
+O: qué son los elementos representativos; elementos de los grupos A
+R: Son los elementos de los grupos 1, 2 y del 13 al 18 (los grupos A). En ellos el último electrón entra en un subnivel s o p, por eso también se llaman bloques s y p. Con ellos es más fácil ver las tendencias.
+
+P: ¿Qué son los metales de transición?
+O: elementos de transición; grupos B; bloque d
+R: Son los elementos de los grupos 3 al 12 (los grupos B). Su último electrón entra en un subnivel d. Todos son metales, como Fe, Cu, Ag, Au y Zn.
+
+P: ¿Qué son los lantánidos y actínidos?
+O: transición interna; bloque f; las dos filas de abajo de la tabla
+R: Son las dos filas que se ponen aparte, abajo de la tabla. Su último electrón entra en un subnivel f, por eso se llaman elementos de transición interna. Los lantánidos van después del La (periodo 6) y los actínidos después del Ac (periodo 7).
+
+P: ¿Qué son los bloques s, p, d y f?
+O: bloque s; bloque p; bloque d; bloque f; bloques de la tabla periódica
+R: Son zonas de la tabla según el subnivel donde entra el último electrón. Bloque s: grupos 1 y 2. Bloque p: grupos 13 al 18. Bloque d: metales de transición (3 al 12). Bloque f: lantánidos y actínidos.
+
+P: ¿Cuáles son los metales alcalinos?
+O: grupo 1; grupo 1A; alcalinos
+R: Son los elementos del grupo 1 (1A) menos el hidrógeno: Li, Na, K, Rb, Cs y Fr. Tienen 1 electrón de valencia, lo pierden muy fácil y son los más reactivos de los metales.
+
+P: ¿Cuáles son los metales alcalinotérreos?
+O: grupo 2; grupo 2A; alcalinotérreos
+R: Son los elementos del grupo 2 (2A): Be, Mg, Ca, Sr, Ba y Ra. Tienen 2 electrones de valencia y forman iones 2+.
+
+P: ¿Cuáles son los halógenos?
+O: grupo 17; grupo 7A; halógenos
+R: Son los elementos del grupo 17 (7A): F, Cl, Br, I y At. Tienen 7 electrones de valencia, así que les falta solo 1 para completar 8. Por eso atraen electrones con mucha fuerza y forman iones 1−.
+
+P: ¿Cuáles son los gases nobles?
+O: grupo 18; grupo 8A; gases inertes
+R: Son los elementos del grupo 18 (8A): He, Ne, Ar, Kr, Xe y Rn. Tienen su último nivel lleno (8 electrones, o 2 en el caso del He), por eso casi no reaccionan.
+
+P: ¿Cuáles son los calcógenos?
+O: grupo 16; grupo 6A; anfígenos
+R: Son los elementos del grupo 16 (6A): O, S, Se, Te y Po. Tienen 6 electrones de valencia y tienden a ganar 2 electrones.
+
+P: ¿Qué son los electrones de valencia?
+O: qué es la valencia; electrones del último nivel; electrones externos
+R: Son los electrones del nivel de energía más alto (el más lejano del núcleo). Son los que participan en las reacciones y en los enlaces. Para contarlos solo se suman los electrones s y p de ese último nivel.
+
+P: ¿Cómo cuento los electrones de valencia con la configuración electrónica?
+O: cómo saco los electrones de valencia; contar electrones de valencia; electrones de valencia con configuración
+R: 1. Escribe la configuración electrónica.
+2. Busca el número de nivel más alto (el número grande que va antes de la letra).
+3. Suma solo los electrones s y p de ese nivel.
+Ejemplo: S = 1s² 2s² 2p⁶ 3s² 3p⁴. El nivel más alto es 3 → 3s² + 3p⁴ = 6 electrones de valencia.
+
+P: ¿Cómo sé los electrones de valencia solo con el grupo?
+O: electrones de valencia y grupo; relación grupo y valencia
+R: En los elementos representativos el número de electrones de valencia es igual al número del grupo A. Grupo 1A → 1, 2A → 2, 3A → 3, 4A → 4, 5A → 5, 6A → 6, 7A → 7, 8A → 8 (el He tiene 2). En la numeración 1–18, para los grupos 13 al 18 le restas 10: grupo 15 → 5.
+
+P: ¿Cuál es la tendencia de los electrones de valencia?
+O: cómo cambian los electrones de valencia en la tabla; valencia en un periodo; valencia en un grupo
+R: En un periodo (de izquierda a derecha) los electrones de valencia aumentan de 1 a 8 en los elementos representativos. En un grupo (de arriba hacia abajo) se quedan iguales; por eso los elementos de una misma familia se parecen.
+
+P: ¿Por qué los electrones d no cuentan como de valencia?
+O: electrones de valencia del hierro; los d cuentan; valencia de metales de transición
+R: Porque los electrones d que se llenan están en un nivel más bajo que el último. Por ejemplo, Fe = [Ar] 4s² 3d⁶: el nivel más alto es 4 y en el nivel 4 solo hay 4s², así que se cuentan 2 electrones de valencia. El 3d es del nivel 3.
+
+P: ¿Cuántos electrones de valencia tienen los gases nobles?
+O: valencia del neón; valencia del helio; electrones de valencia del argón
+R: Tienen 8 (su último nivel s² p⁶ está lleno), excepto el helio, que tiene 2 (1s²) porque su único nivel solo admite 2 electrones.
+
+P: ¿Qué es la configuración electrónica?
+O: cómo se escribe la configuración electrónica; qué significa 1s2 2s2
+R: Es la forma de escribir cómo están repartidos los electrones de un átomo en niveles y subniveles. Por ejemplo, 1s² 2s² 2p³ (nitrógeno) significa: 2 electrones en 1s, 2 en 2s y 3 en 2p. El número grande es el nivel, la letra es el subnivel y el exponente es cuántos electrones hay.
+
+P: ¿En qué orden se llenan los subniveles?
+O: orden de llenado; regla de las diagonales; principio de Aufbau; diagrama de Moeller
+R: Se llenan de menor a mayor energía (principio de Aufbau), siguiendo las diagonales:
+1s, 2s, 2p, 3s, 3p, 4s, 3d, 4p, 5s, 4d, 5p, 6s, 4f, 5d, 6p, 7s, 5f, 6d, 7p.
+Ojo: el 4s se llena antes que el 3d.
+
+P: ¿Cuántos electrones caben en cada subnivel?
+O: capacidad de s p d f; máximo de electrones en un subnivel
+R: s: 2, p: 6, d: 10 y f: 14.
+
+P: ¿Qué significa [Ne] o [Ar] en la configuración?
+O: configuración abreviada; configuración con gas noble; kernel
+R: Es una forma corta de escribir la configuración. [Ne] reemplaza todos los electrones del neón (1s² 2s² 2p⁶). Por ejemplo, Na = [Ne] 3s¹. Se usa el gas noble que está justo antes del elemento.
+
+P: ¿Cómo sé el periodo de un elemento con su configuración?
+O: periodo con la configuración; cómo saco el periodo
+R: El periodo es el número del nivel más alto que aparece en la configuración. Ejemplo: [Ar] 4s² 3d¹⁰ 4p⁵ tiene como nivel más alto el 4, así que está en el periodo 4 (es el bromo).
+
+P: ¿Cómo sé el grupo con la configuración?
+O: grupo con la configuración; cómo saco el grupo
+R: En los elementos representativos, cuenta los electrones s y p del último nivel: ese número es el grupo A. Ejemplo: …3s² 3p⁵ → 7 electrones → grupo 7A (17). Si termina en d, es un metal de transición; si termina en f, es un lantánido o actínido.
+
+P: ¿Por qué el cobre y el cromo tienen una configuración rara?
+O: excepciones de configuración; configuración del cromo; configuración del cobre; 4s1 3d5
+R: Porque los subniveles d llenos (d¹⁰) o a la mitad (d⁵) son más estables. Por eso el Cr queda [Ar] 4s¹ 3d⁵ en lugar de 4s² 3d⁴, y el Cu queda [Ar] 4s¹ 3d¹⁰ en lugar de 4s² 3d⁹. Pasa lo mismo con Mo, Ag y Au.
+
+P: ¿Qué es la carga nuclear efectiva?
+O: carga efectiva; Zef; qué tanto atrae el núcleo
+R: Es la carga positiva que realmente "siente" un electrón de valencia. Es menor que la carga total del núcleo, porque los electrones internos lo tapan (apantallan). En un periodo, la carga nuclear efectiva aumenta de izquierda a derecha, y eso explica casi todas las tendencias del periodo.
+
+P: ¿Qué es el apantallamiento?
+O: efecto pantalla; electrones internos tapan; blindaje
+R: Es cuando los electrones de los niveles internos "tapan" parte de la atracción del núcleo sobre los electrones de valencia. Mientras más niveles internos hay, más apantallamiento y menos fuerte se siente el núcleo.
+
+P: ¿Por qué las tendencias cambian al bajar en un grupo?
+O: qué pasa al bajar en un grupo; por qué cambia hacia abajo
+R: Porque al bajar, cada elemento tiene un nivel de energía más. Los electrones de valencia quedan más lejos del núcleo y más apantallados, así que el núcleo los atrae menos. Por eso el átomo es más grande y suelta electrones más fácil.
+
+P: ¿Por qué las tendencias cambian a lo largo de un periodo?
+O: qué pasa de izquierda a derecha; por qué cambia en el periodo
+R: En un periodo todos los elementos tienen la misma cantidad de niveles, pero hacia la derecha el núcleo tiene más protones. La carga nuclear efectiva aumenta y el núcleo jala más fuerte a los electrones. Por eso el átomo se hace más pequeño y le cuesta más perder electrones.
+
+P: ¿Qué es el radio atómico?
+O: qué es el radio; tamaño del átomo; definición de radio atómico
+R: Es una medida del tamaño del átomo: la distancia desde el núcleo hasta los electrones más externos. Se mide en picómetros (pm) o en angstroms (Å).
+
+P: ¿Cuál es la tendencia del radio atómico?
+O: cómo cambia el radio atómico; radio en un grupo; radio en un periodo; tendencia del tamaño
+R: El radio atómico aumenta al bajar en un grupo y disminuye de izquierda a derecha en un periodo. O sea, los átomos más grandes están abajo a la izquierda (como el Cs y el Fr) y los más pequeños arriba a la derecha (como el He y el F).
+
+P: ¿Por qué el radio atómico aumenta al bajar en un grupo?
+O: por qué los átomos son más grandes hacia abajo; radio aumenta hacia abajo
+R: Porque cada elemento de abajo tiene un nivel de energía más. Los electrones de valencia quedan en una capa más lejana del núcleo, así que el átomo es más grande.
+
+P: ¿Por qué el radio atómico disminuye a lo largo de un periodo?
+O: por qué los átomos son más pequeños a la derecha; radio disminuye en el periodo
+R: Porque hacia la derecha el núcleo tiene más protones, pero los electrones siguen entrando en el mismo nivel. La carga nuclear efectiva aumenta y el núcleo jala más fuerte a los electrones, así que el átomo se encoge.
+
+P: ¿Cuál es el átomo más grande de la tabla?
+O: elemento con mayor radio; átomo más grande
+R: Siguiendo la tendencia, los más grandes están abajo a la izquierda: el francio (Fr) y el cesio (Cs). Entre los elementos comunes, el Cs es el que se usa como el más grande.
+
+P: ¿Cuál es el átomo más pequeño de la tabla?
+O: elemento con menor radio; átomo más pequeño
+R: El helio (He), que está arriba a la derecha. Si no se cuentan los gases nobles, el flúor (F) es el más pequeño.
+
+P: ¿Cómo comparo el radio de dos elementos?
+O: cuál es más grande; cuál tiene mayor radio; comparar radios
+R: 1. Ubica los dos elementos en la tabla.
+2. Si están en el mismo grupo, el de más abajo es más grande.
+3. Si están en el mismo periodo, el de más a la izquierda es más grande.
+4. Si no comparten ni grupo ni periodo, el que esté más abajo y más a la izquierda es más grande.
+Ejemplo: K > Na (mismo grupo, K está más abajo).
+
+P: ¿Cómo ordeno varios elementos por radio atómico?
+O: ordenar por tamaño; ordenar de menor a mayor radio
+R: Ubícalos en la tabla y piensa en la flecha: el radio crece hacia abajo y hacia la izquierda. Ejemplo de menor a mayor: F < O < N < C (todos en el periodo 2, de derecha a izquierda). Otro: Li < Na < K < Rb (grupo 1, de arriba hacia abajo).
+
+P: ¿Qué es un ion?
+O: qué son los iones; catión y anión; átomo con carga
+R: Es un átomo que ganó o perdió electrones y por eso tiene carga. Si pierde electrones queda positivo y se llama catión (como Na⁺). Si gana electrones queda negativo y se llama anión (como Cl⁻).
+
+P: ¿Un catión es más grande o más pequeño que su átomo?
+O: radio de un catión; Na+ es más pequeño que Na; radio iónico de cationes
+R: Es más pequeño. Al perder electrones, a veces pierde todo su último nivel, y los electrones que quedan son atraídos con más fuerza por el mismo núcleo. Ejemplo: Na⁺ es más pequeño que Na.
+
+P: ¿Un anión es más grande o más pequeño que su átomo?
+O: radio de un anión; Cl- es más grande que Cl; radio iónico de aniones
+R: Es más grande. Al ganar electrones hay más repulsión entre ellos y el mismo núcleo tiene que sostener más electrones, así que la nube se expande. Ejemplo: Cl⁻ es más grande que Cl.
+
+P: ¿Qué es la energía de ionización?
+O: qué es la EI; definición de energía de ionización; potencial de ionización
+R: Es la energía necesaria para quitarle un electrón a un átomo en estado gaseoso. Mientras más alta sea, más difícil es quitarle el electrón. Se mide en kJ/mol.
+
+P: ¿Cuál es la tendencia de la energía de ionización?
+O: cómo cambia la energía de ionización; EI en un grupo; EI en un periodo
+R: La energía de ionización disminuye al bajar en un grupo y aumenta de izquierda a derecha en un periodo. Es la tendencia contraria a la del radio: los átomos pequeños tienen la EI más alta.
+
+P: ¿Por qué la energía de ionización disminuye al bajar en un grupo?
+O: por qué es más fácil quitar electrones hacia abajo; EI baja en el grupo
+R: Porque los electrones de valencia están más lejos del núcleo y más apantallados. El núcleo los atrae menos, así que cuesta menos energía quitarlos.
+
+P: ¿Por qué la energía de ionización aumenta en un periodo?
+O: por qué cuesta más quitar electrones a la derecha; EI sube en el periodo
+R: Porque hacia la derecha aumenta la carga nuclear efectiva y el átomo es más pequeño. El núcleo jala más fuerte a los electrones, así que se necesita más energía para quitar uno.
+
+P: ¿Qué elemento tiene la mayor energía de ionización?
+O: elemento con mayor EI; más difícil de quitar un electrón
+R: El helio (He), arriba a la derecha. Si no cuentas los gases nobles, el flúor (F) es el que tiene la mayor energía de ionización.
+
+P: ¿Qué elemento tiene la menor energía de ionización?
+O: elemento con menor EI; más fácil de quitar un electrón
+R: Los de abajo a la izquierda: el cesio (Cs) y el francio (Fr). Pierden su único electrón de valencia muy fácilmente.
+
+P: ¿Por qué los gases nobles tienen una energía de ionización tan alta?
+O: EI de los gases nobles; por qué cuesta ionizar el neón
+R: Porque tienen su último nivel completamente lleno, que es muy estable, y además son los más pequeños de su periodo. Quitarles un electrón rompe esa estabilidad, así que cuesta mucha energía.
+
+P: ¿Qué son la primera, segunda y tercera energía de ionización?
+O: segunda energía de ionización; EI2; EI sucesivas; ionizaciones sucesivas
+R: La primera (EI₁) es la energía para quitar el primer electrón; la segunda (EI₂), para quitar el segundo al ion que ya es 1+; y así sucesivamente. Siempre EI₁ < EI₂ < EI₃, porque cada vez quedan menos electrones para el mismo núcleo y se atraen más.
+
+P: ¿Por qué hay un salto enorme entre una energía de ionización y la siguiente?
+O: salto en la energía de ionización; por qué la segunda EI del sodio es tan grande
+R: El salto aparece cuando ya se quitaron todos los electrones de valencia y se empieza a quitar uno de un nivel interno, que está mucho más cerca del núcleo. Ejemplo: el Na tiene 1 electrón de valencia, así que su EI₂ es muchísimo mayor que su EI₁.
+
+P: ¿Cómo sé el grupo de un elemento con sus energías de ionización?
+O: identificar grupo con energías de ionización; cuántos electrones de valencia según EI
+R: Busca dónde está el salto grande. El número de energías de ionización que hay antes del salto es igual a sus electrones de valencia. Ejemplo: si el salto está entre EI₂ y EI₃, tiene 2 electrones de valencia y es del grupo 2A.
+
+P: ¿La energía de ionización tiene excepciones?
+O: excepciones de la energía de ionización; berilio y boro; nitrógeno y oxígeno
+R: Sí, hay pequeñas excepciones en los datos reales. Por ejemplo, el Be tiene más EI que el B, y el N tiene más que el O, por la estabilidad de sus subniveles llenos o a la mitad. Pero en los ejercicios se usa la tendencia general: en un periodo, la EI aumenta hacia la derecha.
+
+P: ¿Qué es la afinidad electrónica?
+O: qué es la AE; definición de afinidad electrónica; afinidad por los electrones
+R: Es la energía que se libera (o se absorbe) cuando un átomo en estado gaseoso gana un electrón. Si el átomo libera mucha energía, quiere decir que "le gusta" recibir ese electrón.
+
+P: ¿Por qué la afinidad electrónica es negativa?
+O: signo de la afinidad electrónica; afinidad electrónica negativa; qué significa el signo menos
+R: Porque cuando el átomo gana el electrón libera energía, y la energía que sale se escribe con signo negativo. Mientras más negativo es el valor, más energía libera y más fácil gana el electrón. Ejemplo: el Cl (−349 kJ/mol) gana electrones más fácil que el Na (−53 kJ/mol).
+
+P: ¿Cuál es la tendencia de la afinidad electrónica?
+O: cómo cambia la afinidad electrónica; afinidad en un grupo; afinidad en un periodo
+R: En general, la afinidad electrónica es mayor (más negativa) hacia la derecha en un periodo y hacia arriba en un grupo. O sea, los no metales de arriba a la derecha, como los halógenos, son los que más energía liberan al ganar un electrón.
+
+P: ¿Por qué los halógenos tienen afinidad electrónica tan grande?
+O: afinidad de los halógenos; por qué el cloro gana electrones fácil
+R: Porque tienen 7 electrones de valencia y con 1 más completan 8, igual que un gas noble. Ganar ese electrón los deja muy estables, así que liberan mucha energía al recibirlo.
+
+P: ¿Por qué el cloro tiene más afinidad electrónica que el flúor?
+O: flúor y cloro afinidad; excepción del flúor; quién tiene mayor afinidad electrónica
+R: Es una excepción. El flúor es tan pequeño que sus electrones ya están muy apretados, y el electrón que llega siente mucha repulsión. En el cloro hay más espacio, así que libera más energía. Por eso el Cl es el elemento con la afinidad electrónica más grande.
+
+P: ¿Los gases nobles tienen afinidad electrónica?
+O: afinidad electrónica de los gases nobles; el neón gana electrones
+R: No liberan energía al ganar un electrón. Su último nivel ya está lleno, así que el electrón nuevo tendría que ir a un nivel más alto y lejano. Por eso se dice que su afinidad es positiva o que no liberan energía.
+
+P: ¿Qué otros elementos no liberan energía al ganar un electrón?
+O: afinidad del berilio; afinidad del magnesio; afinidad del nitrógeno; afinidad electrónica positiva
+R: Los del grupo 2A (Be, Mg…), porque su subnivel s ya está lleno, y el nitrógeno, porque su subnivel p está justo a la mitad (p³), que es estable. Igual que los gases nobles, casi no aceptan un electrón extra.
+
+P: ¿Qué diferencia hay entre energía de ionización y afinidad electrónica?
+O: diferencia entre EI y AE; ionización vs afinidad
+R: La energía de ionización es la energía para QUITAR un electrón (siempre hay que dar energía). La afinidad electrónica es la energía que se LIBERA al GANAR un electrón. Los metales tienen EI baja (pierden electrones fácil) y los no metales tienen afinidad grande (ganan electrones fácil).
+
+P: ¿Qué es la electronegatividad?
+O: qué es la EN; definición de electronegatividad
+R: Es la capacidad de un átomo para atraer hacia sí los electrones de un enlace químico. No tiene unidades: se mide con una escala, la de Pauling, que va de 0.7 (Cs) a 4.0 (F).
+
+P: ¿Cuál es la tendencia de la electronegatividad?
+O: cómo cambia la electronegatividad; electronegatividad en un grupo; electronegatividad en un periodo
+R: La electronegatividad aumenta de izquierda a derecha en un periodo y disminuye al bajar en un grupo. El más electronegativo está arriba a la derecha (F) y el menos, abajo a la izquierda (Cs y Fr).
+
+P: ¿Cuál es el elemento más electronegativo?
+O: mayor electronegatividad; el flúor es el más electronegativo
+R: El flúor (F), con 4.0 en la escala de Pauling. Le siguen el oxígeno (3.5) y el cloro y el nitrógeno (3.0).
+
+P: ¿Cuál es el elemento menos electronegativo?
+O: menor electronegatividad
+R: El cesio (Cs) y el francio (Fr), con 0.7 en la escala de Pauling. Están abajo a la izquierda.
+
+P: ¿Por qué los gases nobles no tienen electronegatividad?
+O: electronegatividad de los gases nobles; el neón no tiene electronegatividad
+R: Porque la electronegatividad mide qué tanto atrae un átomo los electrones de un enlace, y los gases nobles casi no forman enlaces. Por eso en la tabla no se les pone valor.
+
+P: ¿Qué es la escala de Pauling?
+O: escala de electronegatividad; Pauling
+R: Es la escala más usada para medir la electronegatividad. No tiene unidades. Algunos valores: F 4.0, O 3.5, Cl 3.0, N 3.0, Br 2.8, C 2.5, S 2.5, H 2.1, P 2.1, Na 0.9, K 0.8, Cs 0.7.
+
+P: ¿Qué diferencia hay entre electronegatividad y afinidad electrónica?
+O: electronegatividad vs afinidad; diferencia entre EN y AE
+R: La afinidad electrónica es una energía que se mide en un átomo solo, en estado gaseoso, cuando gana un electrón. La electronegatividad es la fuerza con la que un átomo atrae los electrones que comparte en un enlace con otro átomo. Las dos aumentan hacia arriba a la derecha.
+
+P: ¿Para qué sirve la electronegatividad?
+O: diferencia de electronegatividad; tipo de enlace; enlace iónico o covalente
+R: Sirve para saber cómo se reparten los electrones en un enlace. Si la diferencia de electronegatividad es grande (como Na y Cl), el enlace es iónico. Si es pequeña, es covalente: polar si hay algo de diferencia (H y Cl) y no polar si es igual o casi igual (Cl y Cl).
+
+P: ¿Qué es el carácter metálico?
+O: qué significa carácter metálico; qué tan metálico es un elemento
+R: Es qué tanto se comporta un elemento como metal, o sea, qué tan fácil pierde electrones. Un elemento con mucho carácter metálico pierde electrones con facilidad, conduce bien el calor y la electricidad y forma cationes.
+
+P: ¿Cuál es la tendencia del carácter metálico?
+O: cómo cambia el carácter metálico; carácter metálico en un grupo; carácter metálico en un periodo
+R: El carácter metálico aumenta al bajar en un grupo y disminuye de izquierda a derecha en un periodo. Va igual que el radio y al contrario de la energía de ionización y la electronegatividad. El más metálico está abajo a la izquierda (Cs, Fr).
+
+P: ¿Por qué el carácter metálico aumenta hacia abajo?
+O: por qué los de abajo son más metálicos
+R: Porque al bajar, los átomos son más grandes y sus electrones de valencia están más lejos del núcleo. Es más fácil perderlos, y perder electrones es justo lo que hacen los metales.
+
+P: ¿Cuál es el elemento con mayor carácter metálico?
+O: el más metálico; mayor carácter metálico
+R: El francio (Fr) y el cesio (Cs), abajo a la izquierda. Entre los elementos comunes se usa el Cs.
+
+P: ¿Cuál es el elemento con menor carácter metálico?
+O: menor carácter metálico; el menos metálico; mayor carácter no metálico
+R: El flúor (F), arriba a la derecha. Es el que menos pierde electrones y el que más los atrae. Los gases nobles no se toman en cuenta en esta comparación.
+
+P: ¿Qué es el carácter no metálico?
+O: carácter no metálico; tendencia de los no metales
+R: Es lo contrario del carácter metálico: qué tanto tiende un elemento a ganar electrones. Aumenta hacia la derecha y hacia arriba. El elemento con mayor carácter no metálico es el flúor.
+
+P: ¿Cómo distingo metales, no metales y metaloides en la tabla?
+O: dónde están los metales; línea en escalera; metaloides; semimetales
+R: Hay una línea en forma de escalera que va del B al At. A la izquierda de la escalera están los metales (la mayoría de la tabla). A la derecha están los no metales (más el H, que va arriba a la izquierda). Pegados a la escalera están los metaloides: B, Si, Ge, As, Sb y Te.
+
+P: ¿Qué características tienen los metales?
+O: propiedades de los metales; cómo son los metales
+R: Son brillantes, buenos conductores del calor y la electricidad, se pueden estirar en hilos (dúctiles) y hacer láminas (maleables). Son sólidos a temperatura ambiente, menos el mercurio. Tienden a perder electrones y formar cationes.
+
+P: ¿Qué características tienen los no metales?
+O: propiedades de los no metales; cómo son los no metales
+R: No tienen brillo, conducen mal el calor y la electricidad y, si son sólidos, son quebradizos. Pueden ser gases (O, N, Cl), líquidos (Br) o sólidos (C, S, P). Tienden a ganar electrones y formar aniones.
+
+P: ¿Qué son los metaloides?
+O: semimetales; qué es un metaloide
+R: Son elementos con propiedades intermedias entre metales y no metales, como el silicio, que conduce la electricidad solo en ciertas condiciones (por eso se usa en los chips). Son B, Si, Ge, As, Sb y Te, y están junto a la línea en escalera.
+
+P: ¿Qué tendencias van en la misma dirección?
+O: tendencias que aumentan igual; qué tendencias se parecen; tendencias iguales
+R: Hay dos equipos:
+• Radio atómico y carácter metálico: aumentan hacia abajo y hacia la izquierda.
+• Energía de ionización, afinidad electrónica y electronegatividad: aumentan hacia arriba y hacia la derecha.
+Los electrones de valencia solo cambian en el periodo (aumentan hacia la derecha).
+
+P: ¿Por qué el radio y la energía de ionización son contrarios?
+O: relación entre radio y energía de ionización; átomo grande EI pequeña
+R: Porque en un átomo grande los electrones de valencia están lejos del núcleo y él los atrae poco, así que es fácil quitarlos (EI baja). En un átomo pequeño los electrones están cerca y bien sujetos, así que cuesta más quitarlos (EI alta).
+
+P: ¿Cuál es el truco para recordar todas las tendencias?
+O: cómo me aprendo las tendencias; truco para las tendencias; resumen de tendencias
+R: Piensa en el flúor (arriba a la derecha) y en el cesio (abajo a la izquierda).
+• El flúor gana en todo lo de "atraer electrones": mayor energía de ionización, electronegatividad y (casi) afinidad. Es el más pequeño de los que forman compuestos.
+• El cesio gana en "ser grande y metálico": mayor radio y mayor carácter metálico.
+
+P: ¿Qué hago si dos elementos no están en el mismo grupo ni en el mismo periodo?
+O: comparar elementos en diagonal; elementos que no están en el mismo grupo ni periodo
+R: Fíjate si uno está a la vez más abajo y más a la izquierda que el otro: entonces las dos tendencias empujan hacia el mismo lado y sí se puede comparar. Ejemplo: el K es más grande que el S. Si uno está más abajo pero más a la derecha, las tendencias chocan; en esos casos se miran los valores de la tabla.
+
+P: ¿Cómo comparo la electronegatividad de dos elementos?
+O: cuál es más electronegativo; comparar electronegatividad
+R: 1. Ubícalos en la tabla.
+2. Mismo periodo: el de más a la derecha es más electronegativo.
+3. Mismo grupo: el de más arriba es más electronegativo.
+Ejemplo: O > S (mismo grupo, el O está arriba). Cl > Na (mismo periodo, el Cl está a la derecha).
+
+P: ¿Cómo comparo la energía de ionización de dos elementos?
+O: cuál tiene mayor energía de ionización; comparar EI
+R: 1. Ubícalos en la tabla.
+2. Mismo periodo: el de más a la derecha tiene mayor EI.
+3. Mismo grupo: el de más arriba tiene mayor EI.
+Ejemplo: Mg > Ca (mismo grupo, el Mg está arriba). P > Na (mismo periodo, el P está a la derecha).
+
+P: ¿Cómo comparo el carácter metálico de dos elementos?
+O: cuál es más metálico; comparar carácter metálico
+R: 1. Ubícalos en la tabla.
+2. Mismo grupo: el de más abajo es más metálico.
+3. Mismo periodo: el de más a la izquierda es más metálico.
+Ejemplo: Ba > Mg (mismo grupo, el Ba está abajo). Na > Al (mismo periodo, el Na está a la izquierda).
+
+P: ¿Cómo ordeno de menor a mayor electronegatividad?
+O: ordenar por electronegatividad; ordenar de menor a mayor EN
+R: Pon primero los que están más abajo y a la izquierda y al final los de arriba a la derecha. Ejemplo: Cs < Na < C < O < F. Si tienes la tabla con valores de Pauling, solo ordena los números: Cs 0.7, Na 0.9, C 2.5, O 3.5, F 4.0.
+
+P: ¿Cómo ordeno de menor a mayor energía de ionización?
+O: ordenar por energía de ionización; ordenar EI
+R: Igual que la electronegatividad: primero los de abajo a la izquierda y al final los de arriba a la derecha. Ejemplo en el grupo 1: Cs < Rb < K < Na < Li. Ejemplo en el periodo 3: Na < Mg < Al < Si < P < S < Cl < Ar (tendencia general).
+
+P: ¿Por qué el sodio forma Na⁺ y no Na⁻?
+O: por qué los metales forman cationes; sodio pierde un electrón
+R: Porque el sodio tiene 1 electrón de valencia y una energía de ionización baja, así que es mucho más fácil perder ese electrón que ganar 7. Al perderlo queda con la configuración del neón, que es estable.
+
+P: ¿Por qué el cloro forma Cl⁻?
+O: por qué los no metales forman aniones; cloro gana un electrón
+R: Porque el cloro tiene 7 electrones de valencia y una afinidad electrónica muy grande. Le conviene ganar 1 electrón para tener 8, igual que el argón.
+
+P: ¿Qué es la regla del octeto?
+O: octeto; tener 8 electrones; por qué quieren 8 electrones
+R: Es la idea de que los átomos tienden a ganar, perder o compartir electrones hasta quedar con 8 electrones en su último nivel, como los gases nobles, porque así son más estables. El H y el He son la excepción: les basta con 2.
+
+P: ¿Qué carga forman los elementos de cada grupo?
+O: carga de los iones por grupo; qué ion forma cada grupo
+R: Grupo 1A → 1+ (Na⁺). Grupo 2A → 2+ (Mg²⁺). Grupo 3A → 3+ (Al³⁺). Grupo 5A → 3− (N³⁻). Grupo 6A → 2− (O²⁻). Grupo 7A → 1− (Cl⁻). Los gases nobles no forman iones.
+
+P: ¿Qué son las especies isoelectrónicas?
+O: isoelectrónicos; iones con los mismos electrones
+R: Son átomos o iones que tienen la misma cantidad de electrones. Por ejemplo, O²⁻, F⁻, Ne, Na⁺ y Mg²⁺ tienen 10 electrones cada uno. Entre ellos, el que tiene más protones es el más pequeño, porque jala más fuerte a los mismos 10 electrones: Mg²⁺ < Na⁺ < Ne < F⁻ < O²⁻.
+
+P: ¿Qué es la reactividad y cómo cambia en la tabla?
+O: reactividad de los metales; reactividad de los no metales; quién reacciona más
+R: Es qué tan fácil reacciona un elemento. En los metales, la reactividad aumenta hacia abajo, porque pierden electrones más fácil (el Cs reacciona más que el Li). En los no metales aumenta hacia arriba, porque ganan electrones más fácil (el F reacciona más que el I).
+
+P: ¿Por qué los elementos del mismo grupo se parecen?
+O: propiedades parecidas en un grupo; por qué una familia se parece
+R: Porque tienen la misma cantidad de electrones de valencia y una configuración final parecida (por ejemplo, todos los del grupo 1 terminan en s¹). Como son los electrones de valencia los que reaccionan, se comportan de forma parecida.
+
+P: ¿Dónde va el hidrógeno?
+O: el hidrógeno es metal; grupo del hidrógeno
+R: Se pone en el grupo 1 porque tiene 1 electrón de valencia (1s¹), pero no es un metal alcalino: es un no metal gaseoso. Puede perder su electrón (H⁺) o ganar uno (H⁻).
+
+P: ¿En qué unidades se miden las propiedades periódicas?
+O: unidades del radio; unidades de energía de ionización; picómetros; kJ/mol
+R: Radio atómico: picómetros (pm) o angstroms (Å); 1 Å = 100 pm. Energía de ionización y afinidad electrónica: kJ/mol. Electronegatividad: no tiene unidades (escala de Pauling).
+
+P: ¿Qué es un picómetro?
+O: pm; cuánto mide un picómetro; angstrom
+R: Es una unidad muy pequeña de longitud: 1 pm = 10⁻¹² m (una billonésima de metro). Se usa para medir átomos. Por ejemplo, el radio del Na mide unos 190 pm.
+
+P: ¿Cómo se organiza la tabla periódica?
+O: orden de la tabla periódica; por qué están en ese orden; número atómico
+R: Los elementos están ordenados por número atómico (cantidad de protones), de menor a mayor. Se acomodan en filas (periodos) y columnas (grupos) de modo que los elementos con propiedades parecidas quedan en la misma columna.
+
+P: ¿Qué es el número atómico?
+O: Z; número de protones
+R: Es el número de protones que tiene el núcleo del átomo. Se representa con Z. En un átomo neutro también es igual al número de electrones. Por ejemplo, el C tiene Z = 6: 6 protones y 6 electrones.
+
+P: ¿Cómo uso la tabla interactiva de la página?
+O: tabla interactiva; cómo funciona la tabla; ver tendencias en la tabla
+R: En Inicio toca una tendencia arriba de la tabla y los colores te muestran cómo cambia: más intenso es mayor. Con "Todas juntas" ves todas las flechas a la vez. Si tocas un elemento ves su configuración y sus electrones de valencia. En el modo comparar puedes tocar dos elementos para ver cuál gana.
+
+P: ¿Cómo funciona la práctica de la página?
+O: cómo practico; ejercicios de la página; cómo funcionan los ejercicios
+R: En Práctica eliges las tendencias y cuántas preguntas quieres. Puedes escoger ejercicios de tu práctica, nuevos o mezclados. Contestas tocando botones y al final ves cuáles fallaste. Las que fallas se guardan para repasarlas después. A un lado tienes una tabla periódica para consultar.
+
+P: ¿Qué tendencia sigue el tamaño de los iones en un grupo?
+O: radio iónico en un grupo; tamaño de iones hacia abajo
+R: Igual que los átomos: al bajar en un grupo, los iones con la misma carga son más grandes, porque tienen más niveles. Ejemplo: Li⁺ < Na⁺ < K⁺, y F⁻ < Cl⁻ < Br⁻.
+
+P: ¿Cuál es más grande, el Mg o el Mg²⁺?
+O: comparar átomo e ion; magnesio y su ion
+R: El Mg es más grande. Al perder sus 2 electrones de valencia, el Mg²⁺ pierde todo su tercer nivel y queda solo con 2 niveles, así que es mucho más pequeño.
+
+P: ¿Qué es una tabla periódica de tendencias con flechas?
+O: flechas de las tendencias; qué significan las flechas
+R: Es una forma de resumir las tendencias: cada flecha apunta hacia donde la propiedad AUMENTA. Por ejemplo, la flecha del radio apunta hacia abajo y hacia la izquierda, y la de la electronegatividad hacia arriba y hacia la derecha.

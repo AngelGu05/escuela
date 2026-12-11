@@ -19,6 +19,7 @@ Páginas 147–148: 5.51 a 5.74 · páginas 152–153: 5.83, 5.84, 5.99 a 5.108 
 - `src/app.js`: vistas e interacción.
 - `src/shell.html`: estilos y estructura.
 - `build.py`: junta todo en `index.html` (la página que publica Vercel).
+- `preguntas-ebullo.txt`: 104 preguntas y respuestas para que Ebullo responda dudas de esta lección en el portal escolar (formato P:/O:/R:, se pegan en Admin → lección → Preguntas → pegar en bloque).
 - `pruebas/verificar.js`: comprueba que el motor da la respuesta de la clave en cada ejercicio y muestra ejercicios generados.
 
 ## Compilar y probar
