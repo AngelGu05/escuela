@@ -1,0 +1,1655 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121315" media="(prefers-color-scheme: dark)">
+<title>Tendencias periódicas</title>
+<meta name="claude:search" content="App de estudio de química sobre las tendencias de la tabla periódica: electrones de valencia, radio atómico, energía de ionización, afinidad electrónica, electronegatividad y carácter metálico. Tiene una tabla periódica interactiva que se colorea según cada tendencia, teoría explicada por partes con una comparación final, tarjetas para memorizar y práctica con ejercicios del libro y generados que se corrigen con explicación. Parecida a un cuaderno de repaso o una guía interactiva de química.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE everyday: una app de repaso clara y animada, para usar en el celular
+   IDEA la tabla periódica de pared del laboratorio, convertida en mapa de calor de cada tendencia
+   PICTURE la tabla interactiva coloreada por la tendencia elegida, con sus flechas de "aumenta"
+   COLOUR blanco puro / carbón de noche; un color propio por tendencia (azul radio, rojo ionización, violeta afinidad, verde azulado electronegatividad, cobre metálico, ocre valencia)
+   TYPE Archivo ancho y pesado para títulos y símbolos + Inter para el texto
+   LAYOUT barra arriba en compu y abajo en el celular; la tabla ocupa todo el ancho y debajo van la ficha del elemento y el progreso */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #121315);
+  --surface: light-dark(#ffffff, #1a1c1f);
+  --surface-2: light-dark(#f3f4f6, #222428);
+  --ink: light-dark(#101114, #eceef1);
+  --muted: light-dark(#5b616b, #a1a7b1);
+  --line: light-dark(#e2e4e8, #30333a);
+  --tile0: light-dark(#f1f2f4, #24262a);
+  --good: light-dark(#1d7f43, #5fd28c);
+  --good-soft: light-dark(#e3f5ea, #15301f);
+  --bad: light-dark(#c3292e, #ff7b77);
+  --bad-soft: light-dark(#fde7e6, #3a1b1b);
+  --c-valencia: light-dark(#b07a00, #f1c04d);
+  --c-radio: light-dark(#1f5fd6, #6ea2ff);
+  --c-ei: light-dark(#d23a3f, #ff7a72);
+  --c-ea: light-dark(#7442c8, #b08cff);
+  --c-en: light-dark(#0b8a7c, #3fd0bd);
+  --c-metal: light-dark(#b25e1f, #f0a165);
+  --c-mix: light-dark(#101114, #eceef1);
+  --c: var(--c-radio);
+  --fx-op: light-dark(.55, .5);
+  --f-d: 'Archivo', 'Arial Narrow', system-ui, sans-serif;
+  --f-b: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --r: 12px;
+  --navh: 64px;
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--f-b); overflow-x: clip; }
+h1, h2, h3, h4 { font-family: var(--f-d); font-stretch: 112%; line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(32px, 5vw, 50px); font-weight: 800; }
+h2 { font-size: clamp(24px, 3.2vw, 32px); font-weight: 800; }
+h3 { font-size: 19px; font-weight: 700; }
+p { margin: 0; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--c); outline-offset: 2px; }
+.muted { color: var(--muted); }
+.small { font-size: 14px; }
+sub, sup { line-height: 0; }
+[hidden] { display: none !important; }
+
+/* fondo */
+#bgfx, #fxtop { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#bgfx { z-index: 0; }
+#fxtop { z-index: 60; }
+.page { position: relative; z-index: 1; }
+
+/* barra superior y navegación */
+.top { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top, 0px); }
+.top-in { max-width: 1240px; margin: 0 auto; display: flex; align-items: center; gap: 16px; padding: 10px max(16px, env(safe-area-inset-left, 0px)) 10px max(16px, env(safe-area-inset-right, 0px)); }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-family: var(--f-d); font-stretch: 115%; font-weight: 800; font-size: 18px; }
+.mark { width: 36px; height: 36px; border-radius: 8px; display: grid; place-items: center; position: relative; color: #fff; font-size: 15px;
+  background: conic-gradient(from 225deg, var(--c-radio), var(--c-metal), var(--c-valencia), var(--c-en), var(--c-ea), var(--c-ei), var(--c-radio)); }
+.mark::before { content: ""; position: absolute; inset: 3px; border-radius: 6px; background: var(--ink); }
+.mark span { position: relative; color: var(--bg); }
+.nav { display: flex; gap: 4px; margin-left: auto; }
+.nav a { display: flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; text-decoration: none; color: var(--muted); font-weight: 600; font-size: 15px; min-height: 44px; }
+.nav a:hover { color: var(--ink); background: var(--surface-2); }
+.nav a[aria-current=page] { color: var(--bg); background: var(--ink); }
+.nav svg { width: 20px; height: 20px; flex: none; }
+.fxbtn { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; min-height: 40px; padding: 6px 12px; font-size: 14px; color: var(--muted); display: flex; gap: 6px; align-items: center; }
+.fxbtn[aria-pressed=true] { color: var(--ink); }
+@media (max-width: 760px) {
+  .top { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--bg); }
+  .nav { position: fixed; left: 0; right: 0; bottom: 0; margin: 0; z-index: 50; background: var(--surface); border-top: 1px solid var(--line); justify-content: space-around; gap: 0; padding: 4px 4px calc(4px + env(safe-area-inset-bottom, 0px)); }
+  .nav a { flex-direction: column; gap: 2px; font-size: 12px; padding: 6px 4px; border-radius: 10px; flex: 1; justify-content: center; min-height: 54px; }
+  .nav a[aria-current=page] { background: var(--surface-2); color: var(--ink); }
+  .nav a[aria-current=page] svg { color: var(--c); }
+  body { padding-bottom: calc(var(--navh) + env(safe-area-inset-bottom, 0px)); }
+  .fxbtn .lbl { display: none; }
+}
+
+main { max-width: 1240px; margin: 0 auto; padding: 24px max(16px, env(safe-area-inset-left, 0px)) 64px max(16px, env(safe-area-inset-right, 0px)); }
+.view { display: grid; gap: 28px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 20px; }
+.card.tint { background: color-mix(in srgb, var(--c) 7%, var(--surface)); border-color: color-mix(in srgb, var(--c) 30%, var(--line)); }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 860px) { .grid3 { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 680px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
+.stack { display: grid; gap: 12px; align-content: start; }
+.stack > .btn, .card > .btn { justify-self: start; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-weight: 600; text-decoration: none; color: var(--ink); }
+.btn:hover { border-color: var(--ink); }
+.btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn.c { background: var(--c); color: #fff; border-color: var(--c); }
+:root[data-theme=dark] .btn.c { color: #111; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .btn.c { color: #111; } }
+.btn:disabled { opacity: .45; cursor: default; }
+.chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 6px; scrollbar-width: thin; }
+.chip { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-weight: 600; font-size: 15px; white-space: nowrap; }
+.chip i { width: 12px; height: 12px; border-radius: 3px; background: var(--k, var(--ink)); flex: none; }
+.chip[aria-pressed=true] { background: var(--k, var(--ink)); border-color: var(--k, var(--ink)); color: #fff; }
+.chip[aria-pressed=true] i { background: #fff; }
+:root[data-theme=dark] .chip[aria-pressed=true] { color: #111; }
+:root[data-theme=dark] .chip[aria-pressed=true] i { background: #111; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .chip[aria-pressed=true] { color: #111; } :root:not([data-theme=light]) .chip[aria-pressed=true] i { background: #111; } }
+.tag { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--surface-2); color: var(--muted); }
+.tag.c { background: color-mix(in srgb, var(--c) 14%, var(--surface)); color: var(--c); }
+
+/* tabla periódica */
+.pt-wrap { overflow-x: auto; padding-bottom: 6px; }
+.pt-frame { display: grid; grid-template-columns: 28px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 6px; min-width: 640px; }
+.pt { display: grid; grid-template-columns: repeat(18, minmax(0, 1fr)); gap: 3px; }
+.el { position: relative; aspect-ratio: 1 / .92; border-radius: 6px; border: 0; padding: 0; background: var(--tile0); color: var(--ink); display: grid; place-items: center; font-family: var(--f-d); font-weight: 700; font-stretch: 105%; font-size: clamp(12px, 1.25vw, 17px); line-height: 1; transition: transform .12s; }
+.el small { position: absolute; top: 3px; left: 4px; font: 600 10px/1 var(--f-b); opacity: .7; }
+.el em { position: absolute; bottom: 3px; left: 0; right: 0; text-align: center; font: 600 10px/1 var(--f-b); font-style: normal; opacity: .85; }
+.el.hot { color: #fff; }
+.el:hover { transform: scale(1.08); z-index: 2; }
+.el.sel { outline: 3px solid var(--ink); outline-offset: 1px; z-index: 3; }
+.el.sel2 { outline: 3px dashed var(--ink); outline-offset: 1px; z-index: 3; }
+.el.dim { opacity: .35; }
+.el.gap { visibility: hidden; }
+.el.fslot { font-size: 11px; font-family: var(--f-b); color: var(--muted); }
+@media (max-width: 1000px) { .el small, .el em { display: none; } }
+.pt-x, .pt-y { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--c); }
+.pt-x { grid-column: 2; justify-content: center; }
+.pt-x .ar { flex: 1; height: 3px; background: currentColor; border-radius: 2px; position: relative; }
+.pt-x .ar::after { content: ""; position: absolute; top: -5px; border: 6.5px solid transparent; }
+.pt-x.r .ar::after { right: -6px; border-left-color: currentColor; border-right: 0; }
+.pt-x.l .ar::after { left: -6px; border-right-color: currentColor; border-left: 0; }
+.pt-y { grid-column: 1; grid-row: 2; flex-direction: column; justify-content: flex-start; padding-top: 4px; }
+.pt-y .ar { width: 3px; height: 56%; background: currentColor; border-radius: 2px; position: relative; }
+.pt-y .ar::after { content: ""; position: absolute; left: -5px; border: 6.5px solid transparent; }
+.pt-y.d .ar::after { bottom: -6px; border-top-color: currentColor; border-bottom: 0; }
+.pt-y.u .ar::after { top: -6px; border-bottom-color: currentColor; border-top: 0; }
+.pt-y span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
+.pt-x.n, .pt-y.n { color: var(--muted); }
+.legend { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
+.legend .bar { width: 160px; height: 12px; border-radius: 6px; background: linear-gradient(90deg, var(--tile0), var(--c)); border: 1px solid var(--line); }
+.legend .sw { display: inline-flex; align-items: center; gap: 6px; }
+.legend .sw i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+.swipe { display: none; font-size: 13px; color: var(--muted); }
+@media (max-width: 700px) { .swipe { display: block; } }
+
+/* mini mapa (teoría) */
+.mini { display: grid; grid-template-columns: repeat(18, minmax(0, 1fr)); gap: 2px; }
+.mini i { aspect-ratio: 1; border-radius: 2px; background: var(--tile0); }
+.mini i.gap { visibility: hidden; }
+.mapbox { display: grid; grid-template-columns: 22px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 4px; }
+
+/* hero */
+.hero { display: grid; gap: 16px; }
+.hero-h { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; }
+.hero-h p { max-width: 60ch; color: var(--muted); }
+.detail { display: grid; gap: 14px; }
+.big-el { display: flex; gap: 16px; align-items: center; }
+.big-tile { width: 96px; height: 104px; border-radius: 12px; background: var(--c); color: #fff; display: grid; place-items: center; position: relative; flex: none; }
+.big-tile b { font-family: var(--f-d); font-stretch: 112%; font-size: 40px; font-weight: 800; line-height: 1; }
+.big-tile small { position: absolute; top: 6px; left: 8px; font-size: 13px; font-weight: 600; }
+.big-tile span { position: absolute; bottom: 6px; left: 0; right: 0; text-align: center; font-size: 12px; font-weight: 600; }
+.props { display: grid; gap: 8px; }
+.prop { display: grid; grid-template-columns: 9.5em minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: 15px; }
+.prop .m { height: 10px; border-radius: 5px; background: var(--surface-2); overflow: hidden; }
+.prop .m i { display: block; height: 100%; border-radius: 5px; background: var(--k); }
+.prop b { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
+.kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 14px; font-size: 15px; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.cmp-row { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 15px; }
+.cmp-row b { color: var(--k); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--surface); }
+.seg button { border: 0; background: none; padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 14px; min-height: 38px; color: var(--muted); }
+.seg button[aria-pressed=true] { background: var(--ink); color: var(--bg); }
+
+/* progreso */
+.prog { display: grid; gap: 10px; }
+.prog-r { display: grid; grid-template-columns: 9em minmax(0, 1fr) 3.5em; gap: 10px; align-items: center; font-size: 15px; }
+.prog-r .m { height: 10px; border-radius: 5px; background: var(--surface-2); overflow: hidden; }
+.prog-r .m i { display: block; height: 100%; background: var(--k); }
+.prog-r b { text-align: right; font-variant-numeric: tabular-nums; }
+.go { display: grid; gap: 6px; text-decoration: none; color: var(--ink); padding: 18px; border-radius: var(--r); border: 1px solid var(--line); background: var(--surface); }
+.go:hover { border-color: var(--ink); }
+.go h3 { display: flex; align-items: center; gap: 10px; }
+.go svg { width: 24px; height: 24px; color: var(--k); }
+
+/* teoría */
+.th-head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px; align-items: center; padding: 24px; border-radius: 16px; background: color-mix(in srgb, var(--c) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--c) 28%, var(--line)); }
+.th-head h2 { color: var(--c); }
+.th-head .def { font-size: 18px; margin-top: 10px; }
+@media (max-width: 760px) { .th-head { grid-template-columns: minmax(0, 1fr); padding: 18px; } }
+.rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 560px) { .rules { grid-template-columns: minmax(0, 1fr); } }
+.rule { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 12px; align-items: start; padding: 16px; border-radius: var(--r); background: var(--surface); border: 1px solid var(--line); }
+.rule .ic { width: 52px; height: 52px; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 14%, var(--surface)); color: var(--c); font-size: 28px; font-weight: 800; }
+.rule h3 { font-size: 17px; }
+.rule .v { font-family: var(--f-d); font-stretch: 112%; font-weight: 800; color: var(--c); font-size: 20px; }
+.bars { display: grid; gap: 6px; }
+.bar-r { display: grid; grid-template-columns: 3.2em minmax(0, 1fr) 5.5em; gap: 10px; align-items: center; font-size: 15px; }
+.bar-r .s { font-family: var(--f-d); font-weight: 800; font-stretch: 110%; }
+.bar-r .m { height: 18px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.bar-r .m i { display: block; height: 100%; background: var(--c); border-radius: 4px; }
+.bar-r b { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; font-size: 14px; }
+.note { padding: 14px 16px; border-radius: var(--r); background: var(--surface-2); font-size: 15px; }
+.note b { color: var(--c); }
+ul.clean { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 10px; }
+ol.steps li { counter-increment: s; position: relative; padding-left: 46px; min-height: 34px; padding-top: 4px; }
+ol.steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: #fff; font-weight: 700; }
+.ex { display: grid; gap: 8px; padding: 14px; border-radius: var(--r); border: 1px solid var(--line); background: var(--surface); }
+.ex .q { font-weight: 600; }
+.ex .fb { font-size: 15px; }
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 14px; color: var(--muted); font-weight: 600; background: var(--surface-2); }
+tr:last-child td { border-bottom: 0; }
+td.t { font-weight: 700; color: var(--k); white-space: nowrap; }
+.dir { font-weight: 700; white-space: nowrap; }
+.up { color: var(--good); }
+@media (max-width: 640px) {
+  table.stk thead { display: none; }
+  table.stk tr { display: grid; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  table.stk tr:last-child { border-bottom: 0; }
+  table.stk td { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 8px; border: 0; padding: 3px 0; }
+  table.stk td::before { content: attr(data-l); color: var(--muted); font-weight: 500; font-size: 14px; }
+  table.stk td.t { display: block; font-size: 17px; }
+  table.stk td.t::before { display: none; }
+}
+.mm-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 1000px) { .mm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.corner { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 560px) { .corner { grid-template-columns: minmax(0, 1fr); } }
+.corner .card h3 { margin-bottom: 8px; }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill { font-size: 14px; font-weight: 600; padding: 4px 10px; border-radius: 999px; color: #fff; background: var(--k); }
+:root[data-theme=dark] .pill { color: #111; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .pill { color: #111; } }
+
+/* tarjetas */
+.fc-stage { display: grid; place-items: center; gap: 16px; }
+.fc { width: min(560px, 100%); min-height: 260px; border-radius: 18px; border: 1px solid var(--line); background: var(--surface); padding: 28px; display: grid; align-content: center; gap: 12px; text-align: center; position: relative; box-shadow: 0 1px 0 var(--line), 0 10px 0 -4px color-mix(in srgb, var(--c) 20%, transparent); }
+.fc .side { font-size: 13px; color: var(--muted); font-weight: 600; }
+.fc .front { font-family: var(--f-d); font-stretch: 110%; font-weight: 800; font-size: clamp(22px, 3.6vw, 30px); line-height: 1.15; text-wrap: balance; }
+.fc .back { font-size: 18px; text-wrap: pretty; }
+.fc .back b { color: var(--c); }
+.fc .corner-k { position: absolute; top: 14px; left: 16px; }
+.fc-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.fc-mini { padding: 14px; border-radius: var(--r); border: 1px solid var(--line); background: var(--surface); display: grid; gap: 6px; }
+.fc-mini b { font-family: var(--f-d); font-stretch: 108%; }
+
+/* práctica */
+.setup { display: grid; gap: 18px; }
+.q-card { display: grid; gap: 16px; }
+.q-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center; }
+.pbar { height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.pbar i { display: block; height: 100%; background: var(--c); transition: width .3s; }
+.q-text { font-size: clamp(19px, 2.4vw, 23px); font-weight: 600; line-height: 1.35; text-wrap: pretty; }
+.cfgs { display: flex; flex-wrap: wrap; gap: 8px; }
+.cfgs span { font-weight: 600; padding: 6px 12px; border-radius: 8px; background: var(--surface-2); }
+.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.opts.els { grid-template-columns: repeat(auto-fit, minmax(110px, 140px)); }
+.opts.nums { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+@media (max-width: 480px) { .opts.nums { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.opts.text { grid-template-columns: minmax(0, 1fr); }
+.opt { min-height: 54px; padding: 12px 16px; border-radius: 12px; border: 2px solid var(--line); background: var(--surface); text-align: left; font-weight: 600; font-size: 16px; }
+.opt:hover:not(:disabled) { border-color: var(--ink); }
+.opt:disabled { cursor: default; }
+.opt.ok { border-color: var(--good); background: var(--good-soft); }
+.opt.no { border-color: var(--bad); background: var(--bad-soft); }
+.opts.nums .opt { text-align: center; font-size: 20px; font-family: var(--f-d); }
+.opt.etile { display: grid; place-items: center; gap: 2px; text-align: center; aspect-ratio: 1 / .95; padding: 10px; }
+.opt.etile b { font-family: var(--f-d); font-stretch: 112%; font-size: 38px; font-weight: 800; line-height: 1; }
+.opt.etile span { font-size: 14px; font-weight: 500; color: var(--muted); }
+.slots { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.slot { width: 86px; height: 86px; border-radius: 12px; border: 2px dashed var(--line); display: grid; place-items: center; font-family: var(--f-d); font-weight: 800; font-size: 30px; background: var(--surface); position: relative; }
+.slot small { position: absolute; top: 4px; left: 7px; font: 600 12px var(--f-b); color: var(--muted); }
+.slot.f { border-style: solid; border-color: var(--c); }
+.slot.ok { border-color: var(--good); background: var(--good-soft); }
+.slot.no { border-color: var(--bad); background: var(--bad-soft); }
+.sep { font-size: 22px; color: var(--muted); font-weight: 700; }
+.spheres { width: 100%; max-width: 560px; height: 170px; }
+.fbk { display: grid; gap: 10px; padding: 18px; border-radius: var(--r); border: 2px solid var(--good); background: var(--good-soft); }
+.fbk.no { border-color: var(--bad); background: var(--bad-soft); }
+.fbk h3 { font-size: 20px; }
+.fbk .pat { font-size: 15px; padding-top: 8px; border-top: 1px solid color-mix(in srgb, var(--ink) 15%, transparent); }
+.fbk .dat { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.hint { padding: 12px 14px; border-radius: var(--r); background: var(--surface-2); font-size: 15px; }
+.score { font-family: var(--f-d); font-stretch: 115%; font-weight: 800; font-size: clamp(56px, 10vw, 88px); line-height: 1; color: var(--c); }
+.res-list { display: grid; gap: 8px; }
+.res { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; padding: 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); font-size: 15px; }
+.res .k { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 700; background: var(--good); }
+.res.no .k { background: var(--bad); }
+.field-l { font-weight: 600; margin-bottom: 8px; display: block; }
+footer { max-width: 1240px; margin: 0 auto; padding: 0 16px 32px; color: var(--muted); font-size: 14px; position: relative; z-index: 1; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } .el:hover { transform: none; } }
+</style>
+
+<!-- Vercel Web Analytics (se activa en el panel del proyecto) -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<canvas id="bgfx" aria-hidden="true"></canvas>
+<canvas id="fxtop" aria-hidden="true"></canvas>
+<div class="page">
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#inicio"><span class="mark"><span>Tp</span></span>Tendencias periódicas</a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#inicio" data-v="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="16" y="3" width="5" height="5" rx="1"/><rect x="3" y="10" width="5" height="5" rx="1"/><rect x="10" y="10" width="5" height="5" rx="1"/><rect x="16" y="10" width="5" height="5" rx="1"/><path d="M6 19h12"/></svg>Tabla</a>
+      <a href="#teoria" data-v="teoria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7M8 11h7"/></svg>Teoría</a>
+      <a href="#tarjetas" data-v="tarjetas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>Tarjetas</a>
+      <a href="#practica" data-v="practica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>Práctica</a>
+    </nav>
+    <button class="fxbtn" id="fxToggle" aria-pressed="true" title="Encender o apagar el fondo animado"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M14 6h7M3 18h7"/></svg><span class="lbl">Fondo</span></button>
+  </div>
+</header>
+<main id="app"></main>
+<footer>Basado en las páginas 143–153 y 283–287 del libro, la PPT de clase y la hoja de afinidad electrónica. Valores de radio atómico aproximados; electronegatividad con la escala del libro.</footer>
+</div>
+<script>
+/* ===== Motor: datos de los elementos, reglas de las tendencias, ejercicios del libro y generador ===== */
+const ENGINE = (() => {
+  const SYM = 'H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og'.split(' ');
+  const NAME = 'Hidrógeno Helio Litio Berilio Boro Carbono Nitrógeno Oxígeno Flúor Neón Sodio Magnesio Aluminio Silicio Fósforo Azufre Cloro Argón Potasio Calcio Escandio Titanio Vanadio Cromo Manganeso Hierro Cobalto Níquel Cobre Zinc Galio Germanio Arsénico Selenio Bromo Kriptón Rubidio Estroncio Itrio Circonio Niobio Molibdeno Tecnecio Rutenio Rodio Paladio Plata Cadmio Indio Estaño Antimonio Telurio Yodo Xenón Cesio Bario Lantano Cerio Praseodimio Neodimio Prometio Samario Europio Gadolinio Terbio Disprosio Holmio Erbio Tulio Iterbio Lutecio Hafnio Tantalio Wolframio Renio Osmio Iridio Platino Oro Mercurio Talio Plomo Bismuto Polonio Astato Radón Francio Radio Actinio Torio Protactinio Uranio Neptunio Plutonio Americio Curio Berkelio Californio Einstenio Fermio Mendelevio Nobelio Lawrencio Rutherfordio Dubnio Seaborgio Bohrio Hasio Meitnerio Darmstatio Roentgenio Copernicio Nihonio Flerovio Moscovio Livermorio Teneso Oganesón'.split(' ');
+
+  // Radio atómico calculado (pm, aprox.). null = sin dato confiable.
+  const RAD = { H: 53, He: 31, Li: 167, Be: 112, B: 87, C: 67, N: 56, O: 48, F: 42, Ne: 38, Na: 190, Mg: 145, Al: 118, Si: 111, P: 98, S: 88, Cl: 79, Ar: 71,
+    K: 243, Ca: 194, Sc: 184, Ti: 176, V: 171, Cr: 166, Mn: 161, Fe: 156, Co: 152, Ni: 149, Cu: 145, Zn: 142, Ga: 136, Ge: 125, As: 114, Se: 103, Br: 94, Kr: 88,
+    Rb: 265, Sr: 219, Y: 212, Zr: 206, Nb: 198, Mo: 190, Tc: 183, Ru: 178, Rh: 173, Pd: 169, Ag: 165, Cd: 161, In: 156, Sn: 145, Sb: 133, Te: 123, I: 115, Xe: 108,
+    Cs: 298, Ba: 253, Hf: 208, Ta: 200, W: 193, Re: 188, Os: 185, Ir: 180, Pt: 177, Au: 174, Hg: 171, Tl: 156, Pb: 154, Bi: 143, Po: 135, At: 127, Rn: 120 };
+  // Primera energía de ionización (kJ/mol)
+  const EI = { H: 1312, He: 2372, Li: 520, Be: 900, B: 801, C: 1086, N: 1402, O: 1314, F: 1681, Ne: 2081, Na: 496, Mg: 738, Al: 578, Si: 787, P: 1012, S: 1000, Cl: 1251, Ar: 1521,
+    K: 419, Ca: 590, Sc: 633, Ti: 659, V: 651, Cr: 653, Mn: 717, Fe: 762, Co: 760, Ni: 737, Cu: 745, Zn: 906, Ga: 579, Ge: 762, As: 947, Se: 941, Br: 1140, Kr: 1351,
+    Rb: 403, Sr: 550, Y: 600, Zr: 640, Nb: 652, Mo: 684, Tc: 702, Ru: 710, Rh: 720, Pd: 804, Ag: 731, Cd: 868, In: 558, Sn: 709, Sb: 834, Te: 869, I: 1008, Xe: 1170,
+    Cs: 376, Ba: 503, La: 538, Ce: 534, Pr: 527, Nd: 533, Pm: 540, Sm: 545, Eu: 547, Gd: 593, Tb: 566, Dy: 573, Ho: 581, Er: 589, Tm: 597, Yb: 603, Lu: 524,
+    Hf: 659, Ta: 761, W: 770, Re: 760, Os: 840, Ir: 880, Pt: 870, Au: 890, Hg: 1007, Tl: 589, Pb: 716, Bi: 703, Po: 812, At: 899, Rn: 1037,
+    Fr: 393, Ra: 509, Ac: 499, Th: 587, Pa: 568, U: 598 };
+  // Electronegatividad (escala de Pauling, valores del libro con un decimal). Gases nobles: sin valor.
+  const EN = { H: 2.1, Li: 1.0, Be: 1.5, B: 2.0, C: 2.5, N: 3.0, O: 3.5, F: 4.0, Na: 0.9, Mg: 1.2, Al: 1.5, Si: 1.8, P: 2.1, S: 2.5, Cl: 3.0,
+    K: 0.8, Ca: 1.0, Sc: 1.3, Ti: 1.5, V: 1.6, Cr: 1.6, Mn: 1.5, Fe: 1.8, Co: 1.8, Ni: 1.8, Cu: 1.9, Zn: 1.6, Ga: 1.6, Ge: 1.8, As: 2.0, Se: 2.4, Br: 2.8,
+    Rb: 0.8, Sr: 1.0, Y: 1.2, Zr: 1.4, Nb: 1.6, Mo: 1.8, Tc: 1.9, Ru: 2.2, Rh: 2.2, Pd: 2.2, Ag: 1.9, Cd: 1.7, In: 1.7, Sn: 1.8, Sb: 1.9, Te: 2.1, I: 2.5,
+    Cs: 0.7, Ba: 0.9, La: 1.1, Hf: 1.3, Ta: 1.5, W: 1.7, Re: 1.9, Os: 2.2, Ir: 2.2, Pt: 2.2, Au: 2.4, Hg: 1.9, Tl: 1.8, Pb: 1.9, Bi: 1.9, Po: 2.0, At: 2.2, Fr: 0.7, Ra: 0.9 };
+  // Afinidad electrónica: energía que se LIBERA al ganar un electrón (kJ/mol). 0 = casi nula o no la libera (valor positivo).
+  const EA = { H: 73, He: 0, Li: 60, Be: 0, B: 27, C: 122, N: 0, O: 141, F: 328, Ne: 0, Na: 53, Mg: 0, Al: 42, Si: 134, P: 72, S: 200, Cl: 349, Ar: 0,
+    K: 48, Ca: 2, Sc: 18, Ti: 8, V: 51, Cr: 65, Mn: 0, Fe: 15, Co: 64, Ni: 112, Cu: 119, Zn: 0, Ga: 41, Ge: 119, As: 78, Se: 195, Br: 325, Kr: 0,
+    Rb: 47, Sr: 5, Y: 30, Zr: 41, Nb: 86, Mo: 72, Ru: 101, Rh: 110, Pd: 54, Ag: 126, Cd: 0, In: 37, Sn: 107, Sb: 101, Te: 190, I: 295, Xe: 0,
+    Cs: 46, Ba: 14, Ta: 31, W: 79, Os: 104, Ir: 151, Pt: 205, Au: 223, Hg: 0, Pb: 35, Bi: 91, At: 233, Rn: 0 };
+
+  const METALOIDES = ['B', 'Si', 'Ge', 'As', 'Sb', 'Te', 'Po', 'At'];
+  const NO_METALES = ['H', 'C', 'N', 'O', 'F', 'P', 'S', 'Cl', 'Se', 'Br', 'I'];
+  const GASES = ['He', 'Ne', 'Ar', 'Kr', 'Xe', 'Rn'];
+
+  function placeOf(z) {
+    if (z === 1) return [1, 1];
+    if (z === 2) return [1, 18];
+    const starts = [[3, 2], [11, 3], [19, 4], [37, 5], [55, 6], [87, 7], [119, 8]];
+    let p = 2, s = 3;
+    for (let i = 0; i < starts.length - 1; i++) if (z >= starts[i][0] && z < starts[i + 1][0]) { s = starts[i][0]; p = starts[i][1]; }
+    const k = z - s;
+    if (p <= 3) return [p, k < 2 ? k + 1 : k + 11];
+    if (p <= 5) return [p, k + 1];
+    // periodos 6 y 7: s (2), f (15, del La/Ac al Lu/Lr), d (Hf/Rf...), p
+    if (k < 2) return [p, k + 1];
+    if (k < 17) return [p, null];
+    return [p, k - 13];
+  }
+
+  // Orden de llenado (Aufbau) y capacidad
+  const ORDER = ['1s', '2s', '2p', '3s', '3p', '4s', '3d', '4p', '5s', '4d', '5p', '6s', '4f', '5d', '6p', '7s', '5f', '6d', '7p'];
+  const CAP = { s: 2, p: 6, d: 10, f: 14 };
+  const EXC = { 24: { '4s': 1, '3d': 5 }, 29: { '4s': 1, '3d': 10 }, 41: { '5s': 1, '4d': 4 }, 42: { '5s': 1, '4d': 5 }, 44: { '5s': 1, '4d': 7 }, 45: { '5s': 1, '4d': 8 },
+    46: { '5s': 0, '4d': 10 }, 47: { '5s': 1, '4d': 10 }, 57: { '4f': 0, '5d': 1 }, 58: { '4f': 1, '5d': 1 }, 64: { '4f': 7, '5d': 1 }, 78: { '6s': 1, '5d': 9 }, 79: { '6s': 1, '5d': 10 },
+    89: { '5f': 0, '6d': 1 }, 90: { '5f': 0, '6d': 2 }, 91: { '5f': 2, '6d': 1 }, 92: { '5f': 3, '6d': 1 }, 93: { '5f': 4, '6d': 1 }, 96: { '5f': 7, '6d': 1 } };
+  const NOBLE = [[86, 'Rn'], [54, 'Xe'], [36, 'Kr'], [18, 'Ar'], [10, 'Ne'], [2, 'He']];
+  const SUP = { 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
+  const sup = n => String(n).split('').map(c => SUP[c]).join('');
+  function filling(z, real) {
+    const occ = {}; let left = z;
+    for (const sh of ORDER) { if (left <= 0) break; const n = Math.min(CAP[sh[1]], left); occ[sh] = n; left -= n; }
+    if (real && EXC[z]) Object.assign(occ, EXC[z]);
+    return occ;
+  }
+  function config(z, opts = {}) {
+    const occ = filling(z, opts.real !== false);
+    let core = null;
+    if (opts.short !== false) for (const [nz, s] of NOBLE) if (nz < z) { core = [nz, s]; break; }
+    const coreOcc = core ? filling(core[0], false) : {};
+    const parts = [];
+    for (const sh of ORDER) { const n = occ[sh] || 0; if (!n) continue; if (core && coreOcc[sh] === n) continue; parts.push(sh + sup(n)); }
+    return (core ? '[' + core[1] + ']' : '') + parts.join('');
+  }
+
+  const FAMILY_AB = { 1: '1A', 2: '2A', 3: '3B', 4: '4B', 5: '5B', 6: '6B', 7: '7B', 8: '8B', 9: '8B', 10: '8B', 11: '1B', 12: '2B', 13: '3A', 14: '4A', 15: '5A', 16: '6A', 17: '7A', 18: '8A' };
+  const famLabel = g => FAMILY_AB[g] + ' (' + g + ')';
+  const GROUP_NAME = { 1: 'metales alcalinos', 2: 'metales alcalinotérreos', 13: 'familia del boro', 14: 'familia del carbono', 15: 'familia del nitrógeno', 16: 'familia del oxígeno', 17: 'halógenos', 18: 'gases nobles' };
+
+  const EL = [];
+  const BY = {};
+  for (let z = 1; z <= 118; z++) {
+    const s = SYM[z - 1];
+    const [period, group] = placeOf(z);
+    let tipo = 'metal';
+    if (METALOIDES.includes(s)) tipo = 'metaloide';
+    else if (NO_METALES.includes(s)) tipo = 'no metal';
+    else if (GASES.includes(s)) tipo = 'gas noble';
+    let bloque = 's';
+    if (group === null) bloque = 'f'; else if (group >= 3 && group <= 12) bloque = 'd'; else if (group >= 13) bloque = 'p';
+    if (z === 2) bloque = 's';
+    const rep = group !== null && (group <= 2 || group >= 13);
+    let fam = '';
+    if (group === null) fam = period === 6 ? 'lantánidos' : 'actínidos';
+    else if (rep) fam = GROUP_NAME[group] || '';
+    else fam = 'metales de transición';
+    if (z === 1) fam = 'no metal (va arriba del grupo 1)';
+    let val = null;
+    if (rep) val = group <= 2 ? group : group - 10;
+    if (z === 2) val = 2;
+    const e = { z, s, name: NAME[z - 1], period, group, tipo, bloque, rep, fam, val,
+      rad: RAD[s] ?? null, ei: EI[s] ?? null, en: EN[s] ?? null, ea: EA[s] ?? null, sint: z >= 99 };
+    e.col = group !== null ? group : null;
+    EL.push(e); BY[s] = e;
+  }
+  // posición en la tabla dibujada (fila, columna): f en filas 9 y 10
+  for (const e of EL) {
+    if (e.group !== null) { e.row = e.period; e.gc = e.group; }
+    else { e.row = e.period === 6 ? 9 : 10; e.gc = 3 + (e.z - (e.period === 6 ? 57 : 89)); }
+  }
+
+  /* ===== Tendencias ===== */
+  const T = {
+    valencia: { key: 'val', name: 'Electrones de valencia', short: 'Valencia', unit: '', grupo: 'permanece', periodo: 'aumenta' },
+    radio: { key: 'rad', name: 'Radio atómico', short: 'Radio', unit: 'pm', grupo: 'aumenta', periodo: 'disminuye', up: 'abajo-izquierda' },
+    ei: { key: 'ei', name: 'Energía de ionización', short: 'Ionización', unit: 'kJ/mol', grupo: 'disminuye', periodo: 'aumenta', up: 'arriba-derecha' },
+    ea: { key: 'ea', name: 'Afinidad electrónica', short: 'Afinidad', unit: 'kJ/mol', grupo: 'disminuye', periodo: 'aumenta', up: 'arriba-derecha' },
+    en: { key: 'en', name: 'Electronegatividad', short: 'Electroneg.', unit: '', grupo: 'disminuye', periodo: 'aumenta', up: 'arriba-derecha' },
+    metal: { key: 'metal', name: 'Carácter metálico', short: 'Metálico', unit: '', grupo: 'aumenta', periodo: 'disminuye', up: 'abajo-izquierda' }
+  };
+  const WORD = { radio: 'radio atómico', ei: 'energía de ionización', ea: 'afinidad electrónica', en: 'electronegatividad', metal: 'carácter metálico', valencia: 'número de electrones de valencia' };
+  const ART = { radio: 'el radio atómico', ei: 'la energía de ionización', ea: 'la afinidad electrónica', en: 'la electronegatividad', metal: 'el carácter metálico', valencia: 'el número de electrones de valencia' };
+  const cap = x => x[0].toUpperCase() + x.slice(1);
+  const sign = x => x > 0 ? 1 : x < 0 ? -1 : 0;
+
+  // valor "real" para comparar (metálico: menor EI = más metálico)
+  function val(t, e) {
+    if (t === 'radio') return e.rad;
+    if (t === 'ei') return e.ei;
+    if (t === 'en') return e.tipo === 'gas noble' ? null : e.en;
+    if (t === 'ea') return e.ea;
+    if (t === 'metal') return e.ei == null ? null : -e.ei;
+    if (t === 'valencia') return e.val;
+    return null;
+  }
+  // +1 si a tiene más de la propiedad que b según la TENDENCIA, -1 si menos, 0 si no se puede decir solo con la tabla
+  function trendCmp(t, a, b) {
+    if (a === b || a.col == null || b.col == null) return 0;
+    if (t === 'valencia') return a.rep && b.rep ? sign(a.val - b.val) : 0;
+    if (t === 'en' && (a.tipo === 'gas noble' || b.tipo === 'gas noble')) return 0;
+    if (t === 'ea') {
+      const ga = a.tipo === 'gas noble', gb = b.tipo === 'gas noble';
+      if (ga && !gb) return -1; if (gb && !ga) return 1;
+    }
+    const down = sign(a.period - b.period);
+    const right = sign(a.col - b.col);
+    // radio y metálico crecen hacia abajo y a la izquierda
+    const s = (t === 'radio' || t === 'metal') ? 1 : -1;
+    const v1 = s * down, v2 = -s * right;
+    if (v1 && v2 && v1 !== v2) return 0;
+    return v1 || v2;
+  }
+  // ¿coinciden la tendencia y los datos reales? (para generar solo ejercicios sin trampas)
+  function agrees(t, a, b) {
+    const c = trendCmp(t, a, b); if (!c) return false;
+    const va = val(t, a), vb = val(t, b);
+    if (va == null || vb == null || va === vb) return false;
+    return sign(va - vb) === c;
+  }
+  // ganador de un par: por tendencia; si la tendencia no decide, por datos
+  function winner(t, list, mode) {
+    // mode 'mayor' | 'menor'
+    let best = list[0], how = 'tendencia';
+    for (const e of list.slice(1)) {
+      let c = trendCmp(t, e, best);
+      if (!c) { const ve = val(t, e), vb = val(t, best); if (ve != null && vb != null && ve !== vb) { c = sign(ve - vb); how = 'datos'; } }
+      if ((mode === 'mayor' && c > 0) || (mode === 'menor' && c < 0)) best = e;
+    }
+    return { e: best, how };
+  }
+  function ordered(t, list, dir) {
+    // dir 'creciente' | 'decreciente'
+    const arr = list.slice();
+    arr.sort((a, b) => {
+      let c = trendCmp(t, a, b);
+      if (!c) { const va = val(t, a), vb = val(t, b); if (va != null && vb != null) c = sign(va - vb); }
+      return dir === 'creciente' ? c : -c;
+    });
+    return arr;
+  }
+  function dirIn(t, where) { return T[t][where]; }
+
+  /* ===== Explicaciones ===== */
+  const fmtVal = (t, e) => {
+    if (t === 'radio') return e.rad != null ? e.rad + ' pm' : 'sin dato';
+    if (t === 'ei') return e.ei != null ? e.ei + ' kJ/mol' : 'sin dato';
+    if (t === 'en') return e.tipo === 'gas noble' ? 'no tiene' : e.en != null ? e.en.toFixed(1).replace('.', ',') : 'sin dato';
+    if (t === 'ea') return e.ea == null ? 'sin dato' : e.ea === 0 ? '≈ 0 (no libera)' : '−' + e.ea + ' kJ/mol';
+    if (t === 'metal') return e.tipo;
+    if (t === 'valencia') return e.val != null ? String(e.val) : '—';
+    return '';
+  };
+  const where = e => (e.col != null ? 'grupo ' + e.col + (FAMILY_AB[e.col] ? ' (' + FAMILY_AB[e.col] + ')' : '') : e.fam) + ', periodo ' + e.period;
+  const CAUSE = {
+    radio: { grupo: 'tiene más niveles de energía, así que sus electrones de valencia quedan más lejos del núcleo', periodo: 'tiene más protones en el mismo nivel, que jalan más a los electrones y encogen el átomo' },
+    ei: { grupo: 'sus electrones de valencia están más lejos del núcleo y cuesta menos arrancarlos', periodo: 'tiene más protones atrayendo a los electrones del mismo nivel, y cuesta más arrancarlos' },
+    ea: { grupo: 'un electrón nuevo queda más lejos del núcleo y lo atrae menos', periodo: 'tiene más protones y le falta menos para completar su nivel, así que acepta electrones con más facilidad' },
+    en: { grupo: 'sus electrones están más lejos del núcleo, así que atrae menos a los electrones compartidos', periodo: 'tiene más protones y atrae con más fuerza a los electrones compartidos' },
+    metal: { grupo: 'sus electrones de valencia están más lejos y los pierde con más facilidad', periodo: 'tiene más protones que retienen a sus electrones de valencia, y le cuesta más perderlos' }
+  };
+  function explainPair(t, a, b) {
+    // explica por qué a > b en t (según la tendencia)
+    const w = WORD[t];
+    const sameG = a.col === b.col, sameP = a.period === b.period;
+    let txt = '';
+    if (sameG) {
+      const low = a.period > b.period ? a : b;
+      txt = `${a.s} y ${b.s} están en el mismo grupo, el ${a.col} (${FAMILY_AB[a.col]}). ${low.s} está más abajo (periodo ${low.period}): ${CAUSE[t].grupo}. `;
+      txt += `En un grupo, ${ART[t]} ${T[t].grupo} hacia abajo.`;
+    } else if (sameP) {
+      const r = a.col > b.col ? a : b;
+      txt = `${a.s} y ${b.s} están en el periodo ${a.period}. ${r.s} está más a la derecha (Z = ${r.z}): ${CAUSE[t].periodo}. `;
+      txt += `En un periodo, ${ART[t]} ${T[t].periodo} de izquierda a derecha.`;
+    } else {
+      const low = a.period > b.period ? a : b, high = low === a ? b : a;
+      const lr = a.col < b.col ? a : b;
+      txt = `${a.s} (${where(a)}) y ${b.s} (${where(b)}) no están en la misma fila ni columna. `;
+      if (trendCmp(t, a, b)) txt += low === lr ? `${low.s} está más abajo y más a la izquierda que ${high.s}: las dos reglas apuntan al mismo lado. ${low.s} gana en radio y carácter metálico; ${high.s} gana en energía de ionización, afinidad y electronegatividad.` : `Las dos reglas apuntan al mismo lado.`;
+      else txt += `Las reglas se contradicen (uno está más abajo, el otro más a la izquierda). Bajar varios periodos pesa más que moverse pocas columnas; los datos lo confirman.`;
+    }
+    return txt;
+  }
+  function dataLine(t, list) {
+    if (t === 'metal') return list.map(e => `${e.s}: ${e.tipo}, EI ${e.ei ?? '—'} kJ/mol`).join(' · ');
+    return list.map(e => `${e.s}: ${fmtVal(t, e)}`).join(' · ');
+  }
+  const PATTERN = {
+    radio: 'Radio: crece hacia abajo ↓ y hacia la izquierda ←. El más grande está abajo a la izquierda (Fr, Cs).',
+    ei: 'Energía de ionización: crece hacia arriba ↑ y hacia la derecha →. La mayor está arriba a la derecha (He, Ne, F).',
+    ea: 'Afinidad electrónica: crece hacia arriba ↑ y hacia la derecha → (sin contar gases nobles). Los halógenos son los que más aceptan electrones.',
+    en: 'Electronegatividad: crece hacia arriba ↑ y hacia la derecha →. El flúor (4,0) es el más electronegativo; el cesio (0,7) el menos.',
+    metal: 'Carácter metálico: crece hacia abajo ↓ y hacia la izquierda ←. Va al revés que la energía de ionización.',
+    valencia: 'Electrones de valencia (grupos A): el número de la familia. Igual en todo el grupo; aumenta de 1 a 8 en el periodo.'
+  };
+
+  /* ===== Utilidades ===== */
+  let seed = Date.now() % 2147483647;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const pick = a => a[Math.floor(rnd() * a.length)];
+  const shuffle = a => { const r = a.slice(); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+  const E = s => BY[s];
+
+  // elementos representativos para generar (sin H; hasta el periodo 6)
+  const REP = EL.filter(e => e.rep && e.z > 2 && e.period <= 6);
+  const REP_HE = EL.filter(e => e.rep && e.period <= 6);
+
+  /* ===== Ejercicios del libro y de clase ===== */
+  // tipos: pick (elegir elemento), order (ordenar), dir (aumenta/disminuye/permanece), num (número), mc (opción), tf (verdadero/falso), sphere (esferas)
+  const BOOK = [];
+  const add = o => { BOOK.push(Object.assign({ src: 'libro' }, o)); };
+  const P147 = 'Libro, pág. 147', P148 = 'Libro, pág. 148', P152 = 'Libro, pág. 152', P153 = 'Libro, pág. 153', P287 = 'Libro, pág. 287';
+
+  add({ id: '5.51', ref: P147, topic: 'valencia', type: 'mc', q: '¿Qué indican los números de familia del 1A al 8A acerca de la configuración electrónica de esos elementos?',
+    opts: ['El número de electrones de valencia (los de los orbitales s y p del último nivel)', 'El número de niveles de energía que tiene el átomo', 'El número total de electrones del átomo', 'El número de protones del núcleo'], ans: 0,
+    exp: 'El número de la familia A dice cuántos electrones de valencia hay. Por ejemplo, la familia 3A tiene 3 (ns²np¹). El número de niveles lo dice el periodo, no la familia.' });
+  add({ id: '5.52', ref: P147, topic: 'valencia', type: 'mc', q: '¿En qué se parecen y en qué se diferencian los electrones de valencia de los elementos de una misma familia?',
+    opts: ['Tienen el mismo número de electrones de valencia, pero en un nivel de energía distinto', 'Están en el mismo nivel de energía, pero tienen distinto número de electrones de valencia', 'Son iguales en todo: mismo número y mismo nivel', 'No se parecen en nada'], ans: 0,
+    exp: 'En una familia todos tienen la misma configuración de valencia (por ejemplo ns² en la 2A), por eso se comportan parecido. Lo que cambia es el nivel n: Be usa 2s², Mg 3s², Ca 4s².' });
+  [['a', '2s²', 2], ['b', '3s²3p³', 15], ['c', '4s²3d⁵', 7], ['d', '5s²4d¹⁰5p⁴', 16]].forEach(([l, c, g]) => add({ id: '5.53' + l, ref: P147, topic: 'valencia', type: 'fam', cfg: c, ans: g, q: `Escribe el número de familia (A/B y 1 a 18) del elemento con configuración externa ${c}.` }));
+  [['a', '4s²3d¹⁰4p⁵', 17], ['b', '4s¹', 1], ['c', '4s²3d⁸', 10], ['d', '5s²4d¹⁰5p²', 14]].forEach(([l, c, g]) => add({ id: '5.54' + l, ref: P147, topic: 'valencia', type: 'fam', cfg: c, ans: g, q: `Escribe el número de familia (A/B y 1 a 18) del elemento con configuración externa ${c}.` }));
+  const VC = ['ns¹', 'ns²', 'ns²np¹', 'ns²np²', 'ns²np³', 'ns²np⁴', 'ns²np⁵', 'ns²np⁶'];
+  [['5.55a', 'metales alcalinos', 1], ['5.55b', 'familia 4A (14)', 14], ['5.55c', 'familia 7A (17)', 17], ['5.55d', 'familia 5A (15)', 15],
+   ['5.56a', 'halógenos', 17], ['5.56b', 'familia 6A (16)', 16], ['5.56c', 'familia 13', 13], ['5.56d', 'metales alcalinotérreos', 2]].forEach(([id, n, g]) =>
+    add({ id, ref: P147, topic: 'valencia', type: 'vcfg', grp: g, q: `Configuración electrónica de valencia de los ${n}:` }));
+  [['5.57a', 'el aluminio', 'Al'], ['5.57b', 'la familia 5A (15)', 'N'], ['5.57c', 'el bario', 'Ba'], ['5.57d', 'el F, Cl, Br y I', 'F'],
+   ['5.58a', 'el Li, Na, K, Rb y Cs', 'Li'], ['5.58b', 'el Se', 'Se'], ['5.58c', 'el C, Si, Ge, Sn y Pb', 'C'], ['5.58d', 'la familia 8A (18)', 'Ne']].forEach(([id, n, s]) =>
+    add({ id, ref: P147, topic: 'valencia', type: 'num', el: s, q: `¿Cuántos electrones de valencia tiene ${n}?` + (id === '5.58d' ? ' (todos menos el helio)' : '') }));
+
+  const pk = (id, ref, t, mode, syms, ans, extra) => add(Object.assign({ id, ref, topic: t, type: 'pick', trend: t, mode, opts: syms, ans }, extra || {}));
+  [['a', 'Na', 'Cl', 'Na'], ['b', 'Na', 'Rb', 'Rb'], ['c', 'Na', 'Mg', 'Na'], ['d', 'Rb', 'I', 'Rb']].forEach(([l, x, y, a]) => pk('5.59' + l, P147, 'radio', 'mayor', [x, y], a, { q: `Selecciona el átomo más grande: ${x} o ${y}.` }));
+  [['a', 'S', 'Ar', 'S'], ['b', 'S', 'O', 'S'], ['c', 'S', 'K', 'K'], ['d', 'S', 'Mg', 'Mg']].forEach(([l, x, y, a]) => pk('5.60' + l, P147, 'radio', 'mayor', [x, y], a, { q: `Selecciona el átomo más grande: ${x} o ${y}.` }));
+  const od = (id, ref, t, dir, syms, ans, extra) => add(Object.assign({ id, ref, topic: t, type: 'order', trend: t, dir, items: syms, ans }, extra || {}));
+  [['5.61a', ['Al', 'Si', 'Mg'], ['Mg', 'Al', 'Si']], ['5.61b', ['Cl', 'I', 'Br'], ['I', 'Br', 'Cl']], ['5.61c', ['Sb', 'Sr', 'I'], ['Sr', 'Sb', 'I']], ['5.61d', ['P', 'Si', 'Na'], ['Na', 'Si', 'P']],
+   ['5.62a', ['Cl', 'S', 'P'], ['P', 'S', 'Cl']], ['5.62b', ['Ge', 'Si', 'C'], ['Ge', 'Si', 'C']], ['5.62c', ['Ba', 'Ca', 'Sr'], ['Ba', 'Sr', 'Ca']], ['5.62d', ['S', 'O', 'Se'], ['Se', 'S', 'O']]].forEach(([id, it, a]) =>
+    od(id, P148, 'radio', 'decreciente', it, a, { q: 'Ordena por tamaño atómico decreciente (del más grande al más pequeño): ' + it.join(', ') + '.' }));
+  [['a', 'Br', 'I', 'Br'], ['b', 'Mg', 'Sr', 'Mg'], ['c', 'Si', 'P', 'P'], ['d', 'I', 'Xe', 'Xe']].forEach(([l, x, y, a]) => pk('5.63' + l, P148, 'ei', 'mayor', [x, y], a, { q: `¿Cuál tiene mayor energía de ionización: ${x} o ${y}?` }));
+  [['a', 'O', 'Ne', 'Ne'], ['b', 'K', 'Br', 'Br'], ['c', 'Ca', 'Ba', 'Ca'], ['d', 'N', 'Ne', 'Ne']].forEach(([l, x, y, a]) => pk('5.64' + l, P148, 'ei', 'mayor', [x, y], a, { q: `¿Cuál tiene mayor energía de ionización: ${x} o ${y}?` }));
+  [['5.65a', ['F', 'Cl', 'Br'], ['Br', 'Cl', 'F']], ['5.65b', ['Na', 'Cl', 'Al'], ['Na', 'Al', 'Cl']], ['5.65c', ['Na', 'K', 'Cs'], ['Cs', 'K', 'Na']], ['5.65d', ['As', 'Ca', 'Br'], ['Ca', 'As', 'Br']],
+   ['5.66a', ['O', 'N', 'C'], ['C', 'N', 'O'], 'Ojo: en los datos reales el N (1402) tiene un poco más que el O (1314) porque su subnivel 2p está semilleno. En el examen usa la tendencia general, como aquí.'],
+   ['5.66b', ['S', 'P', 'Cl'], ['P', 'S', 'Cl'], 'Ojo: en los datos reales el P (1012) tiene un poco más que el S (1000) porque su subnivel 3p está semilleno. En el examen usa la tendencia general, como aquí.'],
+   ['5.66c', ['P', 'As', 'N'], ['As', 'P', 'N']], ['5.66d', ['Al', 'Si', 'P'], ['Al', 'Si', 'P']]].forEach(([id, it, a, note]) =>
+    od(id, P148, 'ei', 'creciente', it, a, { q: 'Ordena por energía de ionización creciente (de menor a mayor): ' + it.join(', ') + '.', note }));
+  od('5.67', P148, 'metal', 'decreciente', ['Br', 'Ge', 'Ca', 'Ga'], ['Ca', 'Ga', 'Ge', 'Br'], { q: 'Ordena por carácter metálico decreciente (del más metálico al menos): Br, Ge, Ca, Ga.' });
+  od('5.68', P148, 'metal', 'creciente', ['Na', 'P', 'Al', 'Ar'], ['Ar', 'P', 'Al', 'Na'], { q: 'Ordena por carácter metálico creciente (del menos metálico al más): Na, P, Al, Ar.' });
+  const BL = ['menor · más', 'mayor · menos', 'menor · menos', 'mayor · más'];
+  add({ id: '5.69', ref: P148, topic: 'mix', type: 'mc', q: 'Completa: El Sr tiene una ____ energía de ionización y es ____ metálico que el Sb.', opts: BL, ans: 0, chk: ['Sr', 'Sb'],
+    exp: 'Sr y Sb están en el periodo 5. El Sr está a la izquierda (grupo 2): tiene menos protones, retiene menos sus electrones, así que tiene MENOR energía de ionización y es MÁS metálico.' });
+  add({ id: '5.70', ref: P148, topic: 'mix', type: 'mc', q: 'Completa: El N tiene una ____ energía de ionización y es ____ metálico que el As.', opts: BL, ans: 1, chk: ['N', 'As'],
+    exp: 'N y As están en el grupo 15. El N está arriba (periodo 2): sus electrones están más cerca del núcleo, cuesta más arrancarlos, así que tiene MAYOR energía de ionización y es MENOS metálico.' });
+  [['a', 'ei', 'La energía de ionización'], ['b', 'radio', 'El tamaño atómico'], ['c', 'metal', 'El carácter metálico'], ['d', 'valencia', 'El número de electrones de valencia']].forEach(([l, t, n]) =>
+    add({ id: '5.71' + l, ref: P148, topic: t === 'valencia' ? 'valencia' : t, type: 'dir', trend: t, where: 'grupo', q: `Al descender por la familia 6A (16): ${n} ____.` }));
+  [['a', 'ei', 'la energía de ionización'], ['b', 'radio', 'el tamaño atómico'], ['c', 'metal', 'el carácter metálico'], ['d', 'valencia', 'el número de electrones de valencia']].forEach(([l, t, n]) =>
+    add({ id: '5.72' + l, ref: P148, topic: t === 'valencia' ? 'valencia' : t, type: 'dir', trend: t, where: 'periodo', q: `De izquierda a derecha a lo largo del periodo 3, ${n} ____.` }));
+  const TFP = [['a', 'radio', 'radio atómico'], ['b', 'ei', 'energía de ionización'], ['c', 'z', 'número de protones'], ['d', 'metal', 'carácter metálico'], ['e', 'valencia', 'número de electrones de valencia']];
+  TFP.forEach(([l, t, n]) => add({ id: '5.73' + l, ref: P148, topic: t === 'z' ? 'mix' : t, type: 'tf', trend: t, a: 'N', b: 'Li', q: `Un átomo de N comparado con un átomo de Li tiene mayor ${n}.` }));
+  TFP.forEach(([l, t, n]) => add({ id: '5.74' + l, ref: P148, topic: t === 'z' ? 'mix' : t, type: 'tf', trend: t, a: 'C', b: 'Sn', q: `Un átomo de C comparado con un átomo de Sn tiene mayor ${n}.` }));
+
+  // esferas (tamaños relativos dibujados como en el libro)
+  const SPH83 = [['A', .62], ['B', .9], ['C', .74], ['D', .44]], SPH84 = [['A', .52], ['B', .92], ['C', .4], ['D', .7]];
+  [['Li', 'D'], ['Na', 'A'], ['K', 'C'], ['Rb', 'B']].forEach(([s, a], i) => add({ id: '5.83' + 'abcd'[i], ref: P152, topic: 'radio', type: 'sphere', spheres: SPH83, set: ['Li', 'Na', 'K', 'Rb'], el: s, ans: a, color: 'blue',
+    q: `Empareja las esferas A–D con los átomos de Li, Na, K y Rb. ¿Qué esfera es el ${s}?` }));
+  [['K', 'B'], ['Ge', 'A'], ['Ca', 'D'], ['Kr', 'C']].forEach(([s, a], i) => add({ id: '5.84' + 'abcd'[i], ref: P152, topic: 'radio', type: 'sphere', spheres: SPH84, set: ['K', 'Ge', 'Ca', 'Kr'], el: s, ans: a, color: 'red',
+    q: `Empareja las esferas A–D con los átomos de K, Ge, Ca y Kr. ¿Qué esfera es el ${s}?` }));
+
+  // identificar un elemento
+  const idc = (id, ref, topic, q, opts, ans, check, exp) => add({ id, ref, topic, type: 'pick', opts, ans, q, check, exp });
+  idc('5.99a', P153, 'valencia', 'Nombra el elemento: 1s²2s²2p⁶3s²3p³', ['P', 'S', 'Si', 'N'], 'P', { cfg: '1s²2s²2p⁶3s²3p³' }, 'Suma los electrones: 2+2+6+2+3 = 15 → Z = 15, fósforo. Termina en 3p³: periodo 3, familia 5A.');
+  idc('5.99b', P153, 'radio', 'Nombra el metal alcalino con el tamaño atómico más pequeño.', ['Li', 'Na', 'K', 'Cs'], 'Li', { sup: ['radio', 'menor', ['Li', 'Na', 'K', 'Rb', 'Cs']] }, 'En el grupo 1 el radio aumenta hacia abajo, así que el más pequeño es el de arriba: el litio (el H no es un metal alcalino).');
+  idc('5.99c', P153, 'valencia', 'Nombra el elemento: [Kr]5s²4d¹⁰', ['Cd', 'Zn', 'Sn', 'Pd'], 'Cd', { cfg: '[Kr]5s²4d¹⁰' }, 'Después del Kr (36) hay 2 + 10 = 12 electrones → Z = 48, cadmio. Periodo 5, termina el bloque d (grupo 12).');
+  idc('5.99d', P153, 'ei', 'Nombra el elemento de la familia 5A (15) con la mayor energía de ionización.', ['N', 'P', 'As', 'Bi'], 'N', { sup: ['ei', 'mayor', ['N', 'P', 'As', 'Sb', 'Bi']] }, 'En un grupo la energía de ionización disminuye hacia abajo, así que la mayor es la del de arriba: el nitrógeno.');
+  idc('5.99e', P153, 'radio', 'Nombra el elemento del periodo 3 con el mayor radio atómico.', ['Na', 'Cl', 'Ar', 'Mg'], 'Na', { sup: ['radio', 'mayor', ['Na', 'Mg', 'Al', 'Si', 'P', 'S', 'Cl', 'Ar']] }, 'En un periodo el radio disminuye hacia la derecha, así que el más grande es el primero: el sodio.');
+  idc('5.100a', P153, 'valencia', 'Nombra el elemento: 1s²2s²2p⁶3s²3p⁶4s¹3d⁵', ['Cr', 'Mn', 'V', 'Fe'], 'Cr', { cfg: '1s²2s²2p⁶3s²3p⁶4s¹3d⁵' }, 'Suma: 18 + 1 + 5 = 24 → cromo. El Cr es una excepción: pasa un electrón del 4s al 3d para quedar con 3d⁵ (semilleno, más estable).');
+  idc('5.100b', P153, 'valencia', 'Nombra el elemento: [Xe]6s²4f¹⁴5d¹⁰6p⁵', ['At', 'I', 'Rn', 'Po'], 'At', { cfg: '[Xe]6s²4f¹⁴5d¹⁰6p⁵' }, 'Después del Xe (54): 2 + 14 + 10 + 5 = 31 → Z = 85, astato. Termina en 6p⁵: halógeno del periodo 6.');
+  idc('5.100c', P153, 'ei', 'Nombra el halógeno con la mayor energía de ionización.', ['F', 'Cl', 'Br', 'I'], 'F', { sup: ['ei', 'mayor', ['F', 'Cl', 'Br', 'I']] }, 'En el grupo 17 la energía de ionización disminuye hacia abajo: la mayor es la del flúor, el de arriba.');
+  idc('5.100d', P153, 'ei', 'Nombra el elemento de la familia 2A (2) con la menor energía de ionización.', ['Be', 'Mg', 'Ba', 'Ra'], 'Ra', { sup: ['ei', 'menor', ['Be', 'Mg', 'Ca', 'Sr', 'Ba', 'Ra']] }, 'En un grupo la energía de ionización disminuye hacia abajo: la menor es la del último, el radio (Ra).');
+  idc('5.100e', P153, 'radio', 'Nombra el elemento del periodo 4 con el tamaño atómico más pequeño.', ['K', 'Ca', 'Br', 'Kr'], 'Kr', { sup: ['radio', 'menor', ['K', 'Ca', 'Ga', 'Ge', 'As', 'Se', 'Br', 'Kr']] }, 'En un periodo el radio disminuye hacia la derecha: el más pequeño es el último, el kriptón.');
+  add({ id: '5.101', ref: P153, topic: 'ei', type: 'mc', q: '¿Por qué la energía de ionización del Ca es mayor que la del K pero menor que la del Mg?',
+    opts: ['El Ca tiene más protones que el K en el mismo nivel (los atrae más), pero sus electrones de valencia están en un nivel más alejado que los del Mg', 'El Ca tiene más niveles que el K y menos protones que el Mg', 'El Ca tiene más electrones de valencia que el K y que el Mg', 'El Ca es un no metal y el K y el Mg son metales'], ans: 0,
+    exp: 'Ca y K están en el periodo 4: el Ca, más a la derecha, tiene un protón más y retiene mejor sus electrones. Ca y Mg están en el grupo 2: el Ca está más abajo, sus electrones de valencia (4s) están más lejos que los del Mg (3s) y cuesta menos arrancarlos.' });
+  add({ id: '5.102', ref: P153, topic: 'ei', type: 'mc', q: '¿Por qué la energía de ionización del Br es menor que la del Cl pero mayor que la del Se?',
+    opts: ['Los electrones de valencia del Br están en un nivel más alejado que los del Cl, pero el Br tiene más protones que el Se en el mismo nivel', 'El Br tiene menos protones que el Cl y que el Se', 'El Br tiene más electrones de valencia que el Cl', 'El Br es un metal'], ans: 0,
+    exp: 'Br y Cl están en el grupo 17: el Br está más abajo (nivel 4), sus electrones están más lejos y cuesta menos arrancarlos. Br y Se están en el periodo 4: el Br, más a la derecha, tiene un protón más y los retiene con más fuerza.' });
+  [['a', 'As', 'Sb', 'Sb'], ['b', 'Sn', 'Sb', 'Sn'], ['c', 'Cl', 'P', 'P'], ['d', 'O', 'P', 'P']].forEach(([l, x, y, a]) => pk('5.103' + l, P153, 'metal', 'mayor', [x, y], a, { q: `Selecciona el elemento más metálico: ${x} o ${y}.` }));
+  [['a', 'Sn', 'As', 'Sn'], ['b', 'Cl', 'I', 'I'], ['c', 'Ca', 'Ba', 'Ba'], ['d', 'Ba', 'Hg', 'Ba']].forEach(([l, x, y, a]) => pk('5.104' + l, P153, 'metal', 'mayor', [x, y], a, { q: `Selecciona el elemento más metálico: ${x} o ${y}.` }));
+  const S105 = ['Na', 'P', 'Cl', 'F'];
+  idc('5.105a', P153, 'metal', 'De Na, P, Cl y F, ¿cuál es un metal?', S105, 'Na', { tipo: 'metal' }, 'El sodio está a la izquierda (grupo 1): es un metal. P, Cl y F son no metales.');
+  idc('5.105b', P153, 'valencia', 'De Na, P, Cl y F, ¿cuál está en la familia 5A (15)?', S105, 'P', { grp: 15 }, 'El fósforo está en la familia 5A (15): tiene 5 electrones de valencia (3s²3p³).');
+  idc('5.105c', P153, 'ei', 'De Na, P, Cl y F, ¿cuál tiene la mayor energía de ionización?', S105, 'F', { sup: ['ei', 'mayor', S105] }, 'La energía de ionización crece hacia arriba y a la derecha. El flúor está arriba a la derecha (periodo 2, grupo 17).');
+  idc('5.105d', P153, 'ei', 'De Na, P, Cl y F, ¿cuál pierde un electrón más fácilmente?', S105, 'Na', { sup: ['ei', 'menor', S105] }, 'Perder un electrón fácil = menor energía de ionización. El sodio está abajo y a la izquierda de los demás.');
+  idc('5.105e', P153, 'valencia', 'De Na, P, Cl y F, ¿cuál está en la familia 7A (17), periodo 3?', S105, 'Cl', { grp: 17, per: 3 }, 'El cloro: grupo 17 (halógenos) y periodo 3 (3s²3p⁵).');
+  const S106 = ['K', 'Ca', 'Br', 'Kr'];
+  idc('5.106a', P153, 'valencia', 'De K, Ca, Br y Kr, ¿cuál es un halógeno?', S106, 'Br', { grp: 17 }, 'Los halógenos son la familia 7A (17). El bromo está ahí.');
+  idc('5.106b', P153, 'radio', 'De K, Ca, Br y Kr, ¿cuál tiene el tamaño atómico más pequeño?', S106, 'Kr', { sup: ['radio', 'menor', S106] }, 'Los cuatro están en el periodo 4. El radio disminuye hacia la derecha: el más pequeño es el kriptón, el último.');
+  idc('5.106c', P153, 'ei', 'De K, Ca, Br y Kr, ¿cuál tiene la energía de ionización más baja?', S106, 'K', { sup: ['ei', 'menor', S106] }, 'En el periodo 4 la energía de ionización aumenta hacia la derecha: la más baja es la del potasio, el primero.');
+  idc('5.106d', P153, 'ei', 'De K, Ca, Br y Kr, ¿cuál requiere la mayor cantidad de energía para retirar un electrón?', S106, 'Kr', { sup: ['ei', 'mayor', S106] }, 'Más energía para retirar un electrón = mayor energía de ionización. El kriptón (gas noble, configuración estable) es el último del periodo.');
+  idc('5.106e', P153, 'valencia', 'De K, Ca, Br y Kr, ¿cuál está en la familia 2A (2), periodo 4?', S106, 'Ca', { grp: 2, per: 4 }, 'El calcio: familia 2A y periodo 4 ([Ar]4s²).');
+
+  const XYZ = (id, cfgs, syms, topic, q, mode, ans, exp) => add({ id, ref: P153, topic, type: 'xyz', cfgs, syms, q, mode, ans, exp });
+  const C107 = ['[Ar]4s²', '[Ne]3s²3p⁴', '[Ar]4s²3d¹⁰4p⁴'], S107 = ['Ca', 'S', 'Se'];
+  const C108 = ['[Ar]4s²3d⁵', '[Ar]4s²3d¹⁰4p¹', '[Ar]4s²3d¹⁰4p⁶'], S108 = ['Mn', 'Ga', 'Kr'];
+  ['X', 'Y', 'Z'].forEach((L, i) => {
+    const tipo = s => BY[s].tipo === 'gas noble' ? 'no metal' : BY[s].tipo;
+    add({ id: '5.107a' + L, ref: P153, topic: 'metal', type: 'mc', cfgs: C107, q: `Con X = [Ar]4s², Y = [Ne]3s²3p⁴, Z = [Ar]4s²3d¹⁰4p⁴: ¿${L} es metal, no metal o metaloide?`, opts: ['metal', 'no metal', 'metaloide'], ans: ['metal', 'no metal', 'metaloide'].indexOf(tipo(S107[i])),
+      exp: `${L} = ${C107[i]} es el ${BY[S107[i]].name} (${S107[i]}), grupo ${BY[S107[i]].group}: ${tipo(S107[i])}.`, chkTipo: S107[i] });
+    add({ id: '5.108a' + L, ref: P153, topic: 'metal', type: 'mc', cfgs: C108, q: `Con X = [Ar]4s²3d⁵, Y = [Ar]4s²3d¹⁰4p¹, Z = [Ar]4s²3d¹⁰4p⁶: ¿${L} es metal, no metal o metaloide?`, opts: ['metal', 'no metal', 'metaloide'], ans: ['metal', 'no metal', 'metaloide'].indexOf(tipo(S108[i])),
+      exp: `${L} = ${C108[i]} es el ${BY[S108[i]].name} (${S108[i]}): ${tipo(S108[i])}${S108[i] === 'Kr' ? ' (gas noble)' : ''}.`, chkTipo: S108[i] });
+  });
+  XYZ('5.107b', C107, S107, 'radio', '¿Qué elemento tiene el mayor tamaño atómico?', ['radio', 'mayor'], 'X', 'X es Ca (periodo 4, grupo 2), Y es S (periodo 3, grupo 16) y Z es Se (periodo 4, grupo 16). El Ca está abajo a la izquierda: es el más grande.');
+  XYZ('5.107c', C107, S107, 'ei', '¿Qué elemento tiene la mayor energía de ionización?', ['ei', 'mayor'], 'Y', 'Y es el S: está arriba a la derecha de los tres (periodo 3, grupo 16). El Se está debajo del S y el Ca está a la izquierda.');
+  XYZ('5.107d', C107, S107, 'radio', '¿Qué elemento tiene el tamaño atómico más pequeño?', ['radio', 'menor'], 'Y', 'Y es el S: está más arriba que el Se (mismo grupo) y más a la derecha que el Ca.');
+  XYZ('5.108b', C108, S108, 'radio', '¿Qué elemento tiene el radio atómico más pequeño?', ['radio', 'menor'], 'Z', 'Los tres están en el periodo 4: X es Mn (grupo 7), Y es Ga (13) y Z es Kr (18). El radio disminuye hacia la derecha: el Kr es el más pequeño.');
+  XYZ('5.108c', C108, S108, 'ei', '¿Qué elemento tiene la mayor energía de ionización?', ['ei', 'mayor'], 'Z', 'En el periodo 4 la energía de ionización aumenta hacia la derecha: la mayor es la del Kr (Z), un gas noble.');
+  XYZ('5.108d', C108, S108, 'valencia', '¿Qué elemento tiene un subnivel semilleno?', null, 'X', 'Semilleno = la mitad de su capacidad. El 3d⁵ de X (Mn) tiene 5 de 10 electrones. Y termina en 4p¹ y Z en 4p⁶ (lleno).');
+
+  od('5.113a', P153, 'radio', 'creciente', ['F', 'S', 'Cl'], ['F', 'Cl', 'S'], { q: 'Compara F, S y Cl: ordénalos por radio atómico creciente (del más pequeño al más grande).' });
+  od('5.113b', P153, 'ei', 'creciente', ['F', 'S', 'Cl'], ['S', 'Cl', 'F'], { q: 'Compara F, S y Cl: ordénalos por energía de ionización creciente (de menor a mayor).' });
+  od('5.114a', P153, 'radio', 'creciente', ['K', 'Mg', 'Ca'], ['Mg', 'Ca', 'K'], { q: 'Compara K, Mg y Ca: ordénalos por radio atómico creciente (del más pequeño al más grande).' });
+  od('5.114b', P153, 'ei', 'creciente', ['K', 'Mg', 'Ca'], ['K', 'Ca', 'Mg'], { q: 'Compara K, Mg y Ca: ordénalos por energía de ionización creciente (de menor a mayor).' });
+  idc('5.115a', P153, 'radio', 'Símbolo del elemento con el radio atómico más pequeño de la familia 6A (16).', ['O', 'S', 'Se', 'Te'], 'O', { sup: ['radio', 'menor', ['O', 'S', 'Se', 'Te', 'Po']] }, 'En un grupo el radio aumenta hacia abajo: el más pequeño es el de arriba, el oxígeno.');
+  idc('5.115b', P153, 'radio', 'Símbolo del elemento con el radio atómico más pequeño del periodo 3.', ['Na', 'Cl', 'Ar', 'S'], 'Ar', { sup: ['radio', 'menor', ['Na', 'Mg', 'Al', 'Si', 'P', 'S', 'Cl', 'Ar']] }, 'En un periodo el radio disminuye hacia la derecha: el más pequeño es el último, el argón.');
+  idc('5.115c', P153, 'ei', 'Símbolo del elemento con la mayor energía de ionización de la familia 3A (13).', ['B', 'Al', 'Ga', 'In'], 'B', { sup: ['ei', 'mayor', ['B', 'Al', 'Ga', 'In', 'Tl']] }, 'En un grupo la energía de ionización disminuye hacia abajo: la mayor es la del boro, el de arriba.');
+  idc('5.115d', P153, 'ei', 'Símbolo del elemento con la energía de ionización más baja del periodo 3.', ['Na', 'Mg', 'Cl', 'Ar'], 'Na', { sup: ['ei', 'menor', ['Na', 'Mg', 'Al', 'Si', 'P', 'S', 'Cl', 'Ar']] }, 'En un periodo la energía de ionización aumenta hacia la derecha: la más baja es la del sodio, el primero.');
+  idc('5.115e', P153, 'valencia', 'Símbolo del elemento con la configuración abreviada [Kr]5s²4d⁶.', ['Ru', 'Fe', 'Rh', 'Tc'], 'Ru', { cfg: '[Kr]5s²4d⁶', aufbau: true }, 'Después del Kr (36): 2 + 6 = 8 → Z = 44, rutenio (periodo 5, grupo 8).');
+  idc('5.116a', P153, 'radio', 'Símbolo del elemento con el mayor tamaño atómico del periodo 5.', ['Rb', 'Sr', 'I', 'Xe'], 'Rb', { sup: ['radio', 'mayor', ['Rb', 'Sr', 'In', 'Sn', 'Sb', 'Te', 'I', 'Xe']] }, 'En un periodo el radio disminuye hacia la derecha: el más grande es el primero, el rubidio.');
+  idc('5.116b', P153, 'radio', 'Símbolo del elemento con el mayor tamaño atómico de la familia 2A (2).', ['Be', 'Mg', 'Ba', 'Ra'], 'Ra', { sup: ['radio', 'mayor', ['Be', 'Mg', 'Ca', 'Sr', 'Ba', 'Ra']] }, 'En un grupo el radio aumenta hacia abajo: el más grande es el último, el radio (Ra).');
+  idc('5.116c', P153, 'ei', 'Símbolo del elemento con la mayor energía de ionización de la familia 8A (18).', ['He', 'Ne', 'Ar', 'Xe'], 'He', { sup: ['ei', 'mayor', ['He', 'Ne', 'Ar', 'Kr', 'Xe', 'Rn']] }, 'En un grupo la energía de ionización disminuye hacia abajo: la mayor es la del helio. Es la más alta de toda la tabla.');
+  idc('5.116d', P153, 'ei', 'Símbolo del elemento con la energía de ionización más baja del periodo 2.', ['Li', 'Be', 'F', 'Ne'], 'Li', { sup: ['ei', 'menor', ['Li', 'Be', 'B', 'C', 'N', 'O', 'F', 'Ne']] }, 'En un periodo la energía de ionización aumenta hacia la derecha: la más baja es la del litio, el primero.');
+  idc('5.116e', P153, 'valencia', 'Símbolo del elemento con la configuración abreviada [Kr]5s²4d¹⁰5p².', ['Sn', 'Ge', 'Pb', 'Sb'], 'Sn', { cfg: '[Kr]5s²4d¹⁰5p²' }, 'Después del Kr (36): 2 + 10 + 2 = 14 → Z = 50, estaño (periodo 5, familia 4A).');
+
+  const ENd = (id, a, b) => add({ id, ref: P287, topic: 'en', type: 'dir2', trend: 'en', from: a, to: b, q: `Describe la tendencia de la electronegatividad de ${a} a ${b}.` });
+  ENd('10.23a', 'B', 'F'); ENd('10.23b', 'Mg', 'Ba'); ENd('10.23c', 'F', 'I'); ENd('10.24a', 'Al', 'Cl'); ENd('10.24b', 'Br', 'K'); ENd('10.24c', 'Li', 'Cs');
+  [['10.27a', ['Li', 'Na', 'K'], ['K', 'Na', 'Li']], ['10.27b', ['Na', 'Cl', 'P'], ['Na', 'P', 'Cl']], ['10.27c', ['Se', 'Ca', 'O'], ['Ca', 'Se', 'O']],
+   ['10.28a', ['Cl', 'F', 'Br'], ['Br', 'Cl', 'F']], ['10.28b', ['B', 'O', 'N'], ['B', 'N', 'O']], ['10.28c', ['Mg', 'F', 'S'], ['Mg', 'S', 'F']]].forEach(([id, it, a]) =>
+    od(id, P287, 'en', 'creciente', it, a, { q: 'Ordena en orden ascendente de electronegatividad (de menor a mayor): ' + it.join(', ') + '.' }));
+
+  // Ejemplos de clase (PPT y hoja de afinidad electrónica)
+  const PPT = 'Ejemplo de clase (PPT)', DOC = 'Hoja de afinidad electrónica';
+  const ce = (id, ref, t, mode, x, y, a, extra) => add(Object.assign({ id, ref, src: 'clase', topic: t, type: 'pick', trend: t, mode, opts: [x, y], ans: a,
+    q: `${mode === 'mayor' ? 'Mayor' : 'Menor'} ${WORD[t]}: ${BY[x].name} o ${BY[y].name}.` }, extra || {}));
+  ce('c-r1', PPT, 'radio', 'mayor', 'Na', 'Cl', 'Na'); ce('c-r2', PPT, 'radio', 'mayor', 'O', 'S', 'S'); ce('c-r3', PPT, 'radio', 'mayor', 'Li', 'Ba', 'Ba');
+  ce('c-r4', PPT, 'radio', 'menor', 'Be', 'Sr', 'Be');
+  add({ id: 'c-r5', ref: PPT, src: 'clase', topic: 'radio', type: 'pick', trend: 'radio', mode: 'menor', opts: ['K', 'Se', 'Ga'], ans: 'Se', q: 'Menor radio atómico: potasio, selenio o galio.' });
+  ce('c-i1', PPT, 'ei', 'menor', 'Be', 'Ba', 'Ba'); ce('c-i2', PPT, 'ei', 'menor', 'Pb', 'Bi', 'Pb'); ce('c-i3', PPT, 'ei', 'mayor', 'N', 'Sb', 'N'); ce('c-i4', PPT, 'ei', 'mayor', 'N', 'F', 'F');
+  ce('c-m1', PPT, 'metal', 'mayor', 'Al', 'Tl', 'Tl'); ce('c-m2', PPT, 'metal', 'mayor', 'Cs', 'Bi', 'Cs'); ce('c-m3', PPT, 'metal', 'menor', 'K', 'Zn', 'Zn');
+  ce('c-m4', PPT, 'metal', 'menor', 'Ni', 'Pt', 'Ni', { note: 'En los metales de transición la regla no siempre se cumple con los datos, pero en clase se usa la tendencia del grupo: hacia abajo, más metálico.' });
+  ce('c-e1', PPT, 'en', 'mayor', 'S', 'Al', 'S'); ce('c-e2', PPT, 'en', 'mayor', 'Sn', 'C', 'C'); ce('c-e3', PPT, 'en', 'menor', 'P', 'Bi', 'Bi'); ce('c-e4', PPT, 'en', 'menor', 'O', 'C', 'C');
+  ce('c-a1', PPT, 'ea', 'mayor', 'In', 'I', 'I'); ce('c-a2', PPT, 'ea', 'mayor', 'F', 'Br', 'F'); ce('c-a3', PPT, 'ea', 'menor', 'Se', 'Te', 'Te'); ce('c-a4', PPT, 'ea', 'menor', 'Mg', 'Cl', 'Mg');
+  ce('c-a5', DOC, 'ea', 'mayor', 'Na', 'Cl', 'Cl'); ce('c-a6', DOC, 'ea', 'mayor', 'Br', 'I', 'Br'); ce('c-a7', DOC, 'ea', 'menor', 'Mg', 'S', 'Mg');
+  ce('c-a8', DOC, 'ea', 'menor', 'F', 'Cl', 'F', { exc: true, exp: 'Es la excepción de tu hoja: el flúor es muy pequeño. El electrón nuevo entra en el 2p, un espacio reducido donde ya hay muchos electrones, y la repulsión hace que libere menos energía (−328 kJ/mol). El cloro es más grande: el electrón entra en el 3p, más espacioso, y libera más (−349 kJ/mol). Por eso el F tiene MENOR afinidad que el Cl.' });
+
+  /* ===== Comprobación y armado de cada pregunta ===== */
+  const FAM_OPTS = g => { const s = new Set([g]); const pool = [1, 2, 3, 7, 8, 10, 12, 13, 14, 15, 16, 17, 18]; while (s.size < 4) s.add(pick(pool)); return shuffle([...s]); };
+  function famOfCfg(c) {
+    const m = [...c.matchAll(/(\d)([spdf])([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g)].map(x => [x[2], +x[3].split('').map(ch => Object.keys(SUP).find(k => SUP[k] === ch)).join('')]);
+    const p = m.find(x => x[0] === 'p'), d = m.find(x => x[0] === 'd'), s = m.find(x => x[0] === 's');
+    if (p) return 12 + p[1];
+    if (d) return 2 + d[1];
+    return s ? s[1] : null;
+  }
+  function solve(q) {
+    // devuelve la respuesta que calcula el motor (para comprobar la clave)
+    switch (q.type) {
+      case 'pick':
+        if (q.trend) {
+          if (q.exc) { const [a, b] = q.opts.map(E); const hi = val(q.trend, a) > val(q.trend, b) ? a : b; return (q.mode === 'mayor' ? hi : (hi === a ? b : a)).s; }
+          return winner(q.trend, q.opts.map(E), q.mode).e.s;
+        }
+        if (q.check.cfg) return EL.find(e => config(e.z, { short: q.check.cfg.startsWith('['), real: !q.check.aufbau }) === q.check.cfg)?.s;
+        if (q.check.sup) { const [t, m, set] = q.check.sup; const w = winner(t, set.map(E), m).e.s; return q.opts.includes(w) ? w : '¿' + w + '?'; }
+        if (q.check.tipo) return q.opts.find(s => E(s).tipo === q.check.tipo);
+        if (q.check.grp) return q.opts.find(s => E(s).group === q.check.grp && (!q.check.per || E(s).period === q.check.per));
+        return null;
+      case 'order': return ordered(q.trend, q.items.map(E), q.dir).map(e => e.s);
+      case 'fam': return famOfCfg(q.cfg);
+      case 'vcfg': return VC[(q.grp <= 2 ? q.grp : q.grp - 10) - 1];
+      case 'num': return E(q.el).val;
+      case 'dir': return dirIn(q.trend, q.where);
+      case 'dir2': { const c = trendCmp(q.trend, E(q.to), E(q.from)); return c > 0 ? 'aumenta' : c < 0 ? 'disminuye' : '?'; }
+      case 'tf': {
+        const a = E(q.a), b = E(q.b);
+        if (q.trend === 'z') return a.z > b.z;
+        if (q.trend === 'valencia') return a.val > b.val;
+        return trendCmp(q.trend, a, b) > 0;
+      }
+      case 'sphere': { const set = ordered('radio', q.set.map(E), 'creciente').map(e => e.s); const sizes = q.spheres.slice().sort((x, y) => x[1] - y[1]).map(x => x[0]); return sizes[set.indexOf(q.el)]; }
+      case 'xyz': {
+        const ids = q.cfgs.map(c => EL.find(e => config(e.z) === c)?.s);
+        if (!q.mode) return 'XYZ'[q.cfgs.findIndex(c => /d⁵$/.test(c))];
+        const w = winner(q.mode[0], ids.map(E), q.mode[1]).e.s; return 'XYZ'[ids.indexOf(w)];
+      }
+      case 'mc':
+        if (q.chk) { const [a, b] = q.chk.map(E); const ei = trendCmp('ei', a, b), m = trendCmp('metal', a, b); return BL.indexOf((ei < 0 ? 'menor' : 'mayor') + ' · ' + (m > 0 ? 'más' : 'menos')); }
+        if (q.chkTipo) { const t = E(q.chkTipo).tipo === 'gas noble' ? 'no metal' : E(q.chkTipo).tipo; return q.opts.indexOf(t); }
+        return q.ans;
+    }
+  }
+  const keyOf = q => {
+    switch (q.type) {
+      case 'vcfg': return VC[(q.grp <= 2 ? q.grp : q.grp - 10) - 1];
+      case 'num': return E(q.el).val;
+      case 'dir': case 'dir2': case 'tf': return solve(q);
+      default: return q.ans;
+    }
+  };
+
+  // Construye la pregunta lista para mostrar: {kind, prompt, choices, answer, explain, pattern, hint}
+  function build(q) {
+    const r = { raw: q, id: q.id, ref: q.ref, src: q.src || 'gen', topic: q.topic, prompt: q.q, note: q.note || null, cfgs: q.cfgs || null };
+    const t = q.trend;
+    if (q.type === 'pick') {
+      r.kind = 'pick'; r.choices = shuffle(q.opts); r.answer = q.ans;
+      if (q.exp) r.explain = q.exp;
+      else if (t) {
+        const els = q.opts.map(E), w = E(q.ans);
+        const others = els.filter(e => e !== w);
+        const bigger = q.mode === 'mayor' ? w : others[0];
+        const smaller = q.mode === 'mayor' ? others[0] : w;
+        r.explain = els.length === 2 ? explainPair(t, bigger, smaller) : explainSet(t, els, q.mode);
+        r.data = dataLine(t, els);
+      }
+      r.pattern = t ? PATTERN[t] : null;
+      r.hint = t ? hintFor(t, q.opts.map(E)) : 'Ubica cada opción en la tabla: periodo (fila) y grupo (columna).';
+      r.hideZ = !!(q.check && q.check.cfg);
+    } else if (q.type === 'order') {
+      r.kind = 'order'; r.choices = shuffle(q.items); r.answer = q.ans;
+      r.explain = explainSet(t, q.items.map(E), q.dir); r.data = dataLine(t, q.ans.map(E)); r.pattern = PATTERN[t]; r.hint = hintFor(t, q.items.map(E));
+      r.dirLabel = q.dir === 'creciente' ? 'de menor a mayor' : 'de mayor a menor';
+    } else if (q.type === 'fam') {
+      r.kind = 'mc'; const g = q.ans; const opts = FAM_OPTS(g); r.choices = opts.map(famLabel); r.answer = famLabel(g);
+      r.explain = famExplain(q.cfg, g); r.pattern = 'Termina en p: familia = 12 + electrones p (A). Termina en d: familia = 2 + electrones d (B). Solo s: familia = electrones s.';
+      r.hint = 'Mira el último subnivel que se está llenando y cuenta sus electrones.';
+    } else if (q.type === 'vcfg') {
+      r.kind = 'mc'; const a = VC[(q.grp <= 2 ? q.grp : q.grp - 10) - 1];
+      const s = new Set([a]); while (s.size < 4) s.add(pick(VC)); r.choices = shuffle([...s]); r.answer = a;
+      const nv = q.grp <= 2 ? q.grp : q.grp - 10;
+      r.explain = `La familia ${famLabel(q.grp)} tiene ${nv} electrón${nv > 1 ? 'es' : ''} de valencia: ${a}. La n es el número del periodo (por ejemplo, en el periodo 3 sería ${a.replace(/n/g, '3')}).`;
+      r.pattern = PATTERN.valencia; r.hint = 'El número de la familia A = electrones de valencia. Los 2 primeros van en s, el resto en p.';
+    } else if (q.type === 'num') {
+      r.kind = 'num'; r.choices = [1, 2, 3, 4, 5, 6, 7, 8].map(String); r.answer = String(E(q.el).val);
+      const e = E(q.el); r.explain = `Está en la familia ${famLabel(e.group)}: ${e.val} electrones de valencia (${VC[e.val - 1]}).` + (q.id === '5.58d' ? ' El helio es la excepción: tiene 2 (1s²).' : '');
+      r.pattern = PATTERN.valencia; r.hint = 'Busca la familia A del elemento: ese número es la respuesta.';
+    } else if (q.type === 'dir' || q.type === 'dir2') {
+      r.kind = 'mc'; r.choices = ['aumenta', 'disminuye', 'permanece igual']; const a = solve(q); r.answer = a === 'permanece' ? 'permanece igual' : a;
+      if (q.type === 'dir') r.explain = dirExplain(t, q.where);
+      else { const a1 = E(q.from), b1 = E(q.to); r.explain = (a1.col === b1.col ? `${a1.s} y ${b1.s} están en el mismo grupo; ${b1.period > a1.period ? 'se baja' : 'se sube'} por el grupo. ` : a1.period === b1.period ? `${a1.s} y ${b1.s} están en el periodo ${a1.period}; se va hacia la ${b1.col > a1.col ? 'derecha' : 'izquierda'}. ` : '') + `Electronegatividad: ${a1.s} ${fmtVal('en', a1)} → ${b1.s} ${fmtVal('en', b1)}, ${r.answer}.`; }
+      r.pattern = PATTERN[t]; r.hint = q.where === 'grupo' ? 'Al bajar por un grupo se agregan niveles de energía.' : 'En un periodo se agregan protones al mismo nivel.';
+    } else if (q.type === 'tf') {
+      r.kind = 'mc'; r.choices = ['Verdadero', 'Falso']; const v = solve(q); r.answer = v ? 'Verdadero' : 'Falso';
+      const a = E(q.a), b = E(q.b);
+      if (t === 'z') r.explain = `${a.s} tiene ${a.z} protones y ${b.s} tiene ${b.z}. ${v ? 'Es verdadero' : 'Es falso'}.`;
+      else if (t === 'valencia') r.explain = `${a.s} tiene ${a.val} electrones de valencia y ${b.s} tiene ${b.val}. ${a.val === b.val ? 'Son iguales (misma familia), así que es falso.' : v ? 'Es verdadero.' : 'Es falso.'}`;
+      else r.explain = (v ? explainPair(t, a, b) : explainPair(t, b, a)) + ` Por eso es ${v ? 'verdadero' : 'falso'}.`;
+      r.data = t !== 'z' && t !== 'valencia' ? dataLine(t, [a, b]) : null; r.pattern = PATTERN[t] || null;
+      r.hint = `Ubica ${a.s} (${where(a)}) y ${b.s} (${where(b)}).`;
+    } else if (q.type === 'sphere') {
+      r.kind = 'sphere'; r.spheres = q.spheres; r.color = q.color; r.choices = ['A', 'B', 'C', 'D']; r.answer = q.ans;
+      const ord = ordered('radio', q.set.map(E), 'creciente');
+      r.explain = `Del más pequeño al más grande: ${ord.map(e => e.s).join(' < ')}. ` + (ord.every(e => e.group === ord[0].group) ? 'Están en el mismo grupo y el radio aumenta hacia abajo.' : 'Están en el periodo 4: el radio disminuye hacia la derecha (K es el más grande y Kr el más pequeño).') +
+        ` Las esferas de menor a mayor son ${q.spheres.slice().sort((x, y) => x[1] - y[1]).map(x => x[0]).join(' < ')}, así que el ${q.el} es la ${q.ans}.`;
+      r.pattern = PATTERN.radio; r.hint = 'Primero ordena los cuatro átomos por tamaño; después ordena las esferas.';
+    } else if (q.type === 'xyz') {
+      r.kind = 'mc'; r.choices = ['X', 'Y', 'Z']; r.answer = q.ans; r.explain = q.exp; r.pattern = q.mode ? PATTERN[q.mode[0]] : null;
+      r.hint = 'Identifica cada elemento: cuenta los electrones después del gas noble.';
+    } else if (q.type === 'mc') {
+      r.kind = 'mc'; const opts = q.opts.map((o, i) => [o, i]); const sh = q.cfgs ? opts : shuffle(opts);
+      r.choices = sh.map(x => x[0]); r.answer = q.opts[q.ans]; r.explain = q.exp; r.pattern = null; r.hint = q.cfgs ? 'Identifica el elemento por su configuración y ubícalo en la tabla.' : 'Piensa en las dos causas: protones (en un periodo) y niveles de energía (en un grupo).';
+    }
+    return r;
+  }
+  function hintFor(t, els) {
+    return els.map(e => `${e.s}: ${where(e)}`).join(' · ') + '. ' + (t === 'radio' || t === 'metal' ? 'Este crece hacia abajo y a la izquierda.' : 'Este crece hacia arriba y a la derecha.');
+  }
+  function explainSet(t, els, mode) {
+    const sameG = els.every(e => e.col === els[0].col), sameP = els.every(e => e.period === els[0].period);
+    const w = WORD[t];
+    let s = '';
+    if (sameG) s = `Todos están en el grupo ${els[0].col}${GROUP_NAME[els[0].col] ? ' (' + GROUP_NAME[els[0].col] + ')' : ''}. Ordénalos por periodo: ${els.slice().sort((a, b) => a.period - b.period).map(e => e.s + ' (' + e.period + ')').join(', ')}. Hacia abajo, ${ART[t]} ${T[t].grupo}.`;
+    else if (sameP) s = `Todos están en el periodo ${els[0].period}. Ordénalos por columna: ${els.slice().sort((a, b) => a.col - b.col).map(e => e.s + ' (' + e.col + ')').join(', ')}. Hacia la derecha, ${ART[t]} ${T[t].periodo}.`;
+    else s = `Ubícalos: ${els.map(e => `${e.s} (${where(e)})`).join('; ')}. ${cap(ART[t])} ${T[t].grupo} hacia abajo y ${T[t].periodo} hacia la derecha.`;
+    if (mode === 'mayor' || mode === 'menor') { const wn = winner(t, els, mode).e; s += ` El de ${mode} ${w} es ${wn.s}.`; }
+    else { s += ` Orden ${mode}: ${ordered(t, els, mode).map(e => e.s).join(mode === 'creciente' ? ' < ' : ' > ')}.`; }
+    return s;
+  }
+  function famExplain(cfg, g) {
+    const last = cfg.match(/(\d[spdf][⁰¹²³⁴⁵⁶⁷⁸⁹]+)$/)[1];
+    if (/p/.test(last)) return `Termina en ${last}: es del bloque p. Familia = 12 + ${g - 12} = ${g}, es decir ${famLabel(g)}. Tiene ${g - 10} electrones de valencia (ns²np${sup(g - 12)}).`;
+    if (/d/.test(last)) return `Termina en ${last}: es un metal de transición (bloque d). Familia = 2 + ${g - 2} = ${g}, es decir ${famLabel(g)}.`;
+    return `Termina en ${last}: es del bloque s. Familia ${famLabel(g)}.`;
+  }
+  function dirExplain(t, w) {
+    if (t === 'valencia') return w === 'grupo' ? 'En una familia todos tienen el mismo número de electrones de valencia (la familia 6A tiene 6: ns²np⁴). Permanece igual.' : 'En el periodo 3 los electrones de valencia van de 1 (Na) a 8 (Ar): aumenta.';
+    const d = dirIn(t, w);
+    return `${w === 'grupo' ? 'Al bajar por un grupo' : 'De izquierda a derecha en un periodo'}, ${ART[t]} ${d}: ${CAUSE[t][w]}.`;
+  }
+
+  /* ===== Generador ===== */
+  const TRENDS = ['radio', 'ei', 'ea', 'en', 'metal'];
+  function pairs(t, kind) {
+    const noGas = t === 'en' || t === 'ea' || t === 'metal';
+    const pool = noGas ? REP.filter(e => e.tipo !== 'gas noble') : REP;
+    const out = [];
+    for (let i = 0; i < pool.length; i++) for (let j = i + 1; j < pool.length; j++) {
+      const a = pool[i], b = pool[j];
+      const sameG = a.col === b.col, sameP = a.period === b.period;
+      if (kind === 'grupo' && !sameG) continue; if (kind === 'periodo' && !sameP) continue;
+      if (kind === 'diag' && (sameG || sameP || !trendCmp(t, a, b))) continue;
+      if (agrees(t, a, b)) out.push([a, b]);
+    }
+    return out;
+  }
+  const PAIRS = {};
+  TRENDS.forEach(t => { PAIRS[t] = { grupo: pairs(t, 'grupo'), periodo: pairs(t, 'periodo'), diag: pairs(t, 'diag') }; });
+  function triple(t) {
+    for (let k = 0; k < 60; k++) {
+      const byG = rnd() < .5;
+      const noGas = t === 'en' || t === 'ea' || t === 'metal';
+      const base = pick(REP.filter(e => noGas ? e.tipo !== 'gas noble' : true));
+      const pool = REP.filter(e => (byG ? e.col === base.col : e.period === base.period) && e !== base && !(noGas && e.tipo === 'gas noble'));
+      if (pool.length < 2) continue;
+      const set = [base, ...shuffle(pool).slice(0, 2)];
+      let ok = true; for (let i = 0; i < 3; i++) for (let j = i + 1; j < 3; j++) if (!agrees(t, set[i], set[j])) ok = false;
+      if (ok) return set;
+    }
+    return null;
+  }
+  const QN = { radio: ['más grande', 'más pequeño'], ei: ['mayor energía de ionización', 'menor energía de ionización'], ea: ['mayor afinidad electrónica', 'menor afinidad electrónica'], en: ['más electronegativo', 'menos electronegativo'], metal: ['más metálico', 'menos metálico'] };
+  function genTrend(t) {
+    const r = rnd();
+    if (r < .42) {
+      const kind = rnd() < .45 ? 'grupo' : rnd() < .8 ? 'periodo' : 'diag';
+      const list = PAIRS[t][kind].length ? PAIRS[t][kind] : PAIRS[t].periodo;
+      const [a, b] = pick(list); const mode = rnd() < .5 ? 'mayor' : 'menor';
+      const w = winner(t, [a, b], mode).e;
+      const names = rnd() < .5;
+      const x = names ? a.name : a.s, y = names ? b.name : b.s, qn = mode === 'mayor' ? QN[t][0] : QN[t][1];
+      return { id: 'g-' + t + '-' + a.s + b.s + mode, topic: t, type: 'pick', trend: t, mode, opts: [a.s, b.s], ans: w.s, q: (t === 'ei' || t === 'ea') ? `¿Cuál tiene ${qn}: ${x} o ${y}?` : `¿Cuál es el ${qn}: ${x} o ${y}?` };
+    }
+    if (r < .64) {
+      const set = triple(t); if (!set) return genTrend(t);
+      const dir = rnd() < .5 ? 'creciente' : 'decreciente';
+      return { id: 'g-' + t + '-o' + set.map(e => e.s).join(''), topic: t, type: 'order', trend: t, dir, items: set.map(e => e.s), ans: ordered(t, set, dir).map(e => e.s),
+        q: `Ordena por ${WORD[t]} ${dir} (${dir === 'creciente' ? 'de menor a mayor' : 'de mayor a menor'}): ${set.map(e => e.s).join(', ')}.` };
+    }
+    if (r < .76) {
+      const w = rnd() < .5 ? 'grupo' : 'periodo';
+      const g = pick([1, 2, 13, 14, 15, 16, 17]), p = pick([2, 3, 4, 5]);
+      return { id: 'g-' + t + '-d' + w + (w === 'grupo' ? g : p), topic: t, type: 'dir', trend: t, where: w,
+        q: w === 'grupo' ? `Al bajar por la familia ${famLabel(g)}${GROUP_NAME[g] ? ', ' + GROUP_NAME[g] : ''}, ${ART[t]} ____.` : `De izquierda a derecha en el periodo ${p}, ${ART[t]} ____.` };
+    }
+    if (r < .9) {
+      // superlativo dentro de un grupo o periodo (solo si los datos coinciden con la tendencia)
+      for (let k = 0; k < 40; k++) {
+        const byG = rnd() < .5;
+        const gg = pick([1, 2, 13, 14, 15, 16, 17]), pp = pick([2, 3, 4, 5]);
+        let set = byG ? REP.filter(e => e.col === gg) : REP.filter(e => e.period === pp);
+        if (t === 'en' || t === 'ea' || t === 'metal') set = set.filter(e => e.tipo !== 'gas noble');
+        const mode = rnd() < .5 ? 'mayor' : 'menor';
+        const w = winner(t, set, mode).e;
+        let okd = true; for (let i = 0; i < set.length; i++) for (let j = i + 1; j < set.length; j++) if (!agrees(t, set[i], set[j])) okd = false;
+        if (!okd || set.length < 4) continue;
+        const opts = [w, ...shuffle(set.filter(e => e !== w)).slice(0, 3)].map(e => e.s);
+        const lbl = byG ? `de la familia ${famLabel(set[0].col)}` : `del periodo ${set[0].period}`;
+        return { id: 'g-' + t + '-s' + lbl + mode, topic: t, type: 'pick', opts, ans: w.s, q: t === 'radio' ? `¿Qué elemento ${lbl} es el ${mode === 'mayor' ? 'más grande' : 'más pequeño'}?` : t === 'metal' ? `¿Qué elemento ${lbl} es el ${mode === 'mayor' ? 'más' : 'menos'} metálico?` : `¿Qué elemento ${lbl} tiene ${mode} ${WORD[t]}?`, trend: t, mode };
+      }
+    }
+    const kind = rnd() < .5 ? 'grupo' : 'periodo';
+    const [a, b] = pick(PAIRS[t][kind]);
+    const [x, y] = rnd() < .5 ? [a, b] : [b, a];
+    return { id: 'g-' + t + '-tf' + x.s + y.s, topic: t, type: 'tf', trend: t, a: x.s, b: y.s, q: `Un átomo de ${x.s} comparado con un átomo de ${y.s} tiene mayor ${WORD[t]}.` };
+  }
+  function genVal() {
+    const r = rnd();
+    if (r < .35) { const e = pick(REP.filter(e => e.z > 2)); return { id: 'g-v-n' + e.s, topic: 'valencia', type: 'num', el: e.s, q: `¿Cuántos electrones de valencia tiene el ${e.name} (${e.s})?` }; }
+    if (r < .65) {
+      const e = pick(EL.filter(e => e.z > 2 && e.z <= 56 && e.group != null && e.group !== 3 && !EXC[e.z]));
+      const occ = filling(e.z, false); const n = e.period;
+      let cfg = `${n}s${sup(occ[n + 's'] || 0)}`;
+      if (e.bloque === 'd') cfg += `${n - 1}d${sup(occ[(n - 1) + 'd'])}`;
+      if (e.bloque === 'p') { if (n >= 4) cfg += `${n - 1}d¹⁰`; cfg += `${n}p${sup(occ[n + 'p'])}`; }
+      return { id: 'g-v-f' + e.s, topic: 'valencia', type: 'fam', cfg, ans: e.group, q: `Escribe el número de familia (A/B y 1 a 18) del elemento con configuración externa ${cfg}.` };
+    }
+    if (r < .85) { const g = pick([1, 2, 13, 14, 15, 16, 17, 18]); return { id: 'g-v-c' + g, topic: 'valencia', type: 'vcfg', grp: g, q: `Configuración electrónica de valencia de la familia ${famLabel(g)}${GROUP_NAME[g] ? ' (' + GROUP_NAME[g] + ')' : ''}:` }; }
+    const w = rnd() < .5 ? 'grupo' : 'periodo'; const p = pick([2, 3, 4]), g = pick([1, 2, 13, 14, 15, 16, 17]);
+    return { id: 'g-v-d' + w, topic: 'valencia', type: 'dir', trend: 'valencia', where: w, q: w === 'grupo' ? `Al bajar por la familia ${famLabel(g)}, el número de electrones de valencia ____.` : `De izquierda a derecha en el periodo ${p}, el número de electrones de valencia ____.` };
+  }
+  function genMix() {
+    const t = pick(TRENDS);
+    const kind = rnd() < .5 ? 'grupo' : 'periodo';
+    const [a, b] = pick(PAIRS[t][kind]);
+    const t2 = pick(TRENDS.filter(x => x !== t));
+    if (!agrees(t2, a, b)) return genTrend(t);
+    return { id: 'g-mix-' + a.s + b.s + t, topic: 'mix', type: 'tf', trend: t2, a: a.s, b: b.s, q: `Un átomo de ${a.s} comparado con un átomo de ${b.s} tiene mayor ${WORD[t2]}.` };
+  }
+  function generate(topic) {
+    if (topic === 'valencia') return genVal();
+    if (topic === 'mix') return rnd() < .5 ? genMix() : genTrend(pick(TRENDS));
+    return genTrend(topic);
+  }
+  // Ronda: aprox. un tercio del libro/clase y el resto generado
+  function round(topics, n, origin) {
+    const book = shuffle(BOOK.filter(q => topics.includes(q.topic)));
+    if (origin === 'libro') return book.slice(0, n).map(build);
+    const nb = origin === 'gen' ? 0 : origin === 'libro' ? Math.min(n, book.length) : Math.min(book.length, Math.round(n / 3));
+    const out = book.slice(0, nb);
+    const seen = new Set(out.map(q => q.id));
+    let guard = 0;
+    while (out.length < n && guard++ < 400) {
+      const g = generate(pick(topics));
+      if (seen.has(g.id)) continue; seen.add(g.id); out.push(g);
+    }
+    return shuffle(out).map(build);
+  }
+
+  return { EL, BY, T, WORD, PATTERN, BOOK, VC, FAMILY_AB, GROUP_NAME, famLabel, config, val, fmtVal, trendCmp, agrees, winner, ordered, solve, keyOf, build, generate, round, where, explainPair, PAIRS, TRENDS, EXC };
+})();
+if (typeof module !== 'undefined') module.exports = ENGINE;
+
+</script>
+<script>
+/* ===== Fondo: una retícula de casillas de la tabla que se encienden como ondas de tendencia =====
+   - una onda diagonal recorre la retícula en la dirección en que AUMENTA la tendencia de la sección
+   - las casillas cerca del dedo o del puntero se iluminan
+   - tocar el fondo lanza un anillo; acierto = ola verde, error = sacudida roja (en el lienzo de arriba) */
+const FX = (() => {
+  const cv = document.getElementById('bgfx'), top = document.getElementById('fxtop');
+  const noop = { burst() { }, setTrend() { }, refresh() { }, setOn() { }, on: false };
+  if (!cv || !cv.getContext) return noop;
+  const ctx = cv.getContext('2d'), tctx = top.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SYMS = (typeof ENGINE !== 'undefined' ? ENGINE.EL.slice(0, 86).map(e => e.s) : ['H', 'He', 'Li']);
+  let W = 0, H = 0, dpr = 1, S = 40, G = 6, cols = 0, rows = 0, base = null, raf = 0, last = 0;
+  let cells = [], rings = [], flashes = [];
+  let col = { c: '#1f5fd6', ink: '#101114', good: '#1d7f43', bad: '#c3292e', tile: '#f1f2f4', op: .5 };
+  let dir = [1, -1]; // dirección en que aumenta la tendencia (x, y): derecha y arriba
+  const ptr = { x: -9999, y: -9999, a: 0 };
+  let on = true;
+  try { on = localStorage.getItem('tendencias-fondo') !== 'off'; } catch (e) { }
+
+  function readColors() {
+    const cs = getComputedStyle(document.body), g = n => cs.getPropertyValue(n).trim();
+    const probe = document.createElement('i'); document.body.appendChild(probe);
+    const res = v => { probe.style.color = v; return getComputedStyle(probe).color; };
+    col = { c: res('var(--c)'), ink: res('var(--ink)'), good: res('var(--good)'), bad: res('var(--bad)'), tile: res('var(--tile0)'), op: parseFloat(g('--fx-op')) || .5 };
+    probe.remove();
+  }
+  function resize() {
+    W = innerWidth; H = innerHeight; dpr = Math.min(2, devicePixelRatio || 1);
+    for (const [c, x] of [[cv, ctx], [top, tctx]]) { c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    S = W < 600 ? 34 : 42; G = W < 600 ? 5 : 6;
+    cols = Math.ceil(W / (S + G)) + 1; rows = Math.ceil(H / (S + G)) + 1;
+    cells = [];
+    let k = 0;
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) cells.push({ x: c * (S + G) + G / 2, y: r * (S + G) + G / 2, s: SYMS[(k++ * 7 + r * 3) % SYMS.length], h: 0 });
+    drawBase();
+  }
+  function rr(x, c, y, s, rad) { x.beginPath(); x.moveTo(c + rad, y); x.arcTo(c + s, y, c + s, y + s, rad); x.arcTo(c + s, y + s, c, y + s, rad); x.arcTo(c, y + s, c, y, rad); x.arcTo(c, y, c + s, y, rad); x.closePath(); }
+  function drawBase() {
+    base = document.createElement('canvas'); base.width = W * dpr; base.height = H * dpr;
+    const b = base.getContext('2d'); b.setTransform(dpr, 0, 0, dpr, 0, 0);
+    b.globalAlpha = .4 * col.op;
+    b.fillStyle = col.tile;
+    for (const c of cells) { rr(b, c.x, c.y, S, 6); b.fill(); }
+    b.globalAlpha = .1 * col.op; b.fillStyle = col.ink; b.font = `700 ${Math.round(S * .36)}px Archivo, Arial, sans-serif`; b.textAlign = 'center'; b.textBaseline = 'middle';
+    for (const c of cells) b.fillText(c.s, c.x + S / 2, c.y + S / 2 + 1);
+  }
+  function frame(t) {
+    raf = 0;
+    if (!on) return;
+    const dt = Math.min(50, t - (last || t)); last = t;
+    ctx.clearRect(0, 0, W, H);
+    if (base) ctx.drawImage(base, 0, 0, W, H);
+    // onda de tendencia: avanza en la dirección en que aumenta
+    const len = Math.hypot(W, H), sp = t * .06;
+    ctx.fillStyle = col.c;
+    ptr.a = Math.max(0, ptr.a - dt * .0006);
+    for (const c of cells) {
+      const cx = c.x + S / 2, cy = c.y + S / 2;
+      const proj = (cx * dir[0] + cy * dir[1]);
+      const ph = ((proj - sp) % 520 + 520) % 520 / 520;
+      let w = Math.max(0, 1 - Math.abs(ph - .5) * 7) * .5;
+      // posición: más intensa hacia donde aumenta la tendencia
+      const gpos = (proj / len + 1) / 2;
+      w *= .35 + .65 * gpos;
+      const d = Math.hypot(cx - ptr.x, cy - ptr.y);
+      if (d < 150) w = Math.max(w, (1 - d / 150) * (.5 + .5 * ptr.a));
+      for (const r of rings) { const dd = Math.abs(Math.hypot(cx - r.x, cy - r.y) - r.r); if (dd < 30) w = Math.max(w, (1 - dd / 30) * r.a); }
+      c.h += (w - c.h) * .2;
+      if (c.h > .02) { ctx.globalAlpha = Math.min(.9, c.h) * col.op; rr(ctx, c.x, c.y, S, 6); ctx.fill(); }
+    }
+    ctx.globalAlpha = 1;
+    for (const r of rings) { r.r += dt * .45; r.a -= dt * .0011; }
+    rings = rings.filter(r => r.a > 0 && r.r < len);
+    // efectos de arriba
+    tctx.clearRect(0, 0, W, H);
+    for (const f of flashes) {
+      f.t += dt;
+      const p = f.t / f.d;
+      if (f.kind === 'good') {
+        const rad = 20 + p * 320;
+        tctx.strokeStyle = col.good; tctx.globalAlpha = (1 - p) * .9; tctx.lineWidth = 4;
+        for (let i = 0; i < 14; i++) {
+          const a = i / 14 * Math.PI * 2 + f.t * .001, x = f.x + Math.cos(a) * rad, y = f.y + Math.sin(a) * rad, s = 14 * (1 - p) + 6;
+          rr(tctx, x - s / 2, y - s / 2, s, 3); tctx.stroke();
+        }
+      } else {
+        const sh = Math.sin(f.t * .08) * 10 * (1 - p);
+        tctx.strokeStyle = col.bad; tctx.globalAlpha = (1 - p) * .9; tctx.lineWidth = 4;
+        rr(tctx, f.x - 34 + sh, f.y - 34, 68, 12); tctx.stroke();
+        tctx.beginPath(); tctx.moveTo(f.x - 14 + sh, f.y - 14); tctx.lineTo(f.x + 14 + sh, f.y + 14); tctx.moveTo(f.x + 14 + sh, f.y - 14); tctx.lineTo(f.x - 14 + sh, f.y + 14); tctx.stroke();
+      }
+    }
+    tctx.globalAlpha = 1;
+    flashes = flashes.filter(f => f.t < f.d);
+    if (!document.hidden) raf = requestAnimationFrame(frame);
+  }
+  function start() { if (!raf && on && !reduce) { last = 0; raf = requestAnimationFrame(frame); } }
+  function stillFrame() { ctx.clearRect(0, 0, W, H); tctx.clearRect(0, 0, W, H); if (on && base) ctx.drawImage(base, 0, 0, W, H); }
+  function burst(x, y, kind) {
+    if (!on || reduce) return;
+    if (kind === 'good') { flashes.push({ x, y, kind, t: 0, d: 700 }); rings.push({ x, y, r: 0, a: .9 }); }
+    else if (kind === 'bad') flashes.push({ x, y, kind, t: 0, d: 600 });
+    else rings.push({ x, y, r: 0, a: .8 });
+    start();
+  }
+  function setTrend(t) {
+    // radio y metálico aumentan hacia abajo-izquierda; los demás hacia arriba-derecha; valencia hacia la derecha
+    dir = (t === 'radio' || t === 'metal') ? [-.7, .7] : t === 'valencia' ? [1, 0] : t === 'mix' ? [.7, .7] : [.7, -.7];
+    readColors(); drawBase(); if (reduce || !on) stillFrame();
+  }
+  function setOn(v) {
+    on = v; try { localStorage.setItem('tendencias-fondo', v ? 'on' : 'off'); } catch (e) { }
+    if (on) { stillFrame(); start(); } else { cancelAnimationFrame(raf); raf = 0; ctx.clearRect(0, 0, W, H); tctx.clearRect(0, 0, W, H); }
+  }
+  addEventListener('resize', () => { resize(); if (reduce) stillFrame(); });
+  addEventListener('pointermove', e => { ptr.x = e.clientX; ptr.y = e.clientY; ptr.a = Math.min(1, ptr.a + .08); start(); }, { passive: true });
+  addEventListener('pointerdown', e => {
+    ptr.x = e.clientX; ptr.y = e.clientY; ptr.a = 1;
+    const el = e.target;
+    if (el === document.body || el.id === 'app' || el.classList.contains('view') || el.tagName === 'MAIN' || el.classList.contains('page')) burst(e.clientX, e.clientY);
+  }, { passive: true });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) start(); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => { readColors(); drawBase(); });
+  new MutationObserver(() => { readColors(); drawBase(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  readColors(); resize();
+  if (reduce) stillFrame(); else start();
+  return { burst, setTrend, setOn, refresh() { readColors(); drawBase(); }, get on() { return on; } };
+})();
+
+</script>
+<script>
+/* ===== App: vistas (tabla, teoría, tarjetas, práctica) ===== */
+{
+  const { EL, BY, T, WORD, PATTERN } = ENGINE;
+  const app = document.getElementById('app');
+  const KEY = 'tendencias-periodicas-v1';
+  const TR = ['valencia', 'radio', 'ei', 'ea', 'en', 'metal'];
+  const LBL = { valencia: 'Electrones de valencia', radio: 'Radio atómico', ei: 'Energía de ionización', ea: 'Afinidad electrónica', en: 'Electronegatividad', metal: 'Carácter metálico', mix: 'Todo junto' };
+  const SHORT = { valencia: 'Valencia', radio: 'Radio', ei: 'Ionización', ea: 'Afinidad', en: 'Electroneg.', metal: 'Metálico', mix: 'Todo junto' };
+  const cv = t => `var(--c-${t})`;
+
+  /* ---------- progreso guardado ---------- */
+  let store = { topics: {}, wrong: {}, cards: {} };
+  try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && typeof s === 'object') store = Object.assign(store, s); } catch (e) { }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { } };
+
+  /* ---------- colores de la tabla ---------- */
+  const RANGE = {};
+  for (const t of ['radio', 'ei', 'en', 'ea']) {
+    const vs = EL.map(e => t === 'en' && e.tipo === 'gas noble' ? null : e[t === 'radio' ? 'rad' : t]).filter(v => v != null);
+    RANGE[t] = [Math.min(...vs), Math.max(...vs)];
+  }
+  function level(e, t) {
+    if (t === 'valencia') return e.val != null ? e.val / 8 : null;
+    if (t === 'metal') return e.sint ? null : { metal: .9, metaloide: .5, 'no metal': .22, 'gas noble': .08 }[e.tipo];
+    const v = t === 'radio' ? e.rad : t === 'en' ? (e.tipo === 'gas noble' ? null : e.en) : e[t];
+    if (v == null) return null;
+    const [a, b] = RANGE[t];
+    return (v - a) / (b - a);
+  }
+  function tileStyle(e, t) {
+    const p = level(e, t);
+    if (p == null) return { st: '', hot: false, none: true };
+    const pc = Math.round(10 + p * 90);
+    return { st: `background:color-mix(in oklab, ${cv(t)} ${pc}%, var(--tile0))`, hot: p > .52 };
+  }
+  function short(e, t) {
+    if (t === 'radio') return e.rad ?? '';
+    if (t === 'ei') return e.ei ?? '';
+    if (t === 'en') return e.tipo === 'gas noble' || e.en == null ? '' : e.en.toFixed(1).replace('.', ',');
+    if (t === 'ea') return e.ea == null ? '' : e.ea === 0 ? '≈0' : '−' + e.ea;
+    if (t === 'valencia') return e.val ?? '';
+    if (t === 'metal') return { metal: 'M', metaloide: 'Md', 'no metal': 'NM', 'gas noble': 'GN' }[e.tipo];
+    return '';
+  }
+  function arrows(t) {
+    const tr = T[t];
+    const xUp = tr.periodo === 'aumenta';
+    const yN = tr.grupo === 'permanece';
+    const yUp = tr.grupo === 'aumenta';
+    const x = `<div class="pt-x ${xUp ? 'r' : 'l'}">${xUp ? '' : '<span>aumenta</span>'}<span class="ar"></span>${xUp ? '<span>aumenta</span>' : ''}</div>`;
+    const y = yN ? `<div class="pt-y n"><span>en el grupo: igual</span></div>` : `<div class="pt-y ${yUp ? 'd' : 'u'}">${yUp ? '<span>aumenta</span><span class="ar"></span>' : '<span class="ar"></span><span>aumenta</span>'}</div>`;
+    return { x, y };
+  }
+  function ptable(t, sel, sel2) {
+    const cells = [];
+    const pos = {};
+    for (const e of EL) pos[e.row + '-' + e.gc] = e;
+    for (let r = 1; r <= 10; r++) {
+      for (let c = 1; c <= 18; c++) {
+        if (r === 8) { cells.push('<span class="el gap" style="aspect-ratio:3/1"></span>'); continue; }
+        const e = pos[r + '-' + c];
+        if (!e) {
+          if ((r === 6 || r === 7) && c === 3) cells.push(`<span class="el fslot" title="${r === 6 ? 'Lantánidos' : 'Actínidos'}">${r === 6 ? '57–71' : '89–103'}</span>`);
+          else cells.push('<span class="el gap"></span>');
+          continue;
+        }
+        const s = tileStyle(e, t);
+        cells.push(`<button class="el${s.hot ? ' hot' : ''}${e.s === sel ? ' sel' : ''}${e.s === sel2 ? ' sel2' : ''}" data-s="${e.s}" style="${s.st}" aria-label="${e.name}"><small>${e.z}</small>${e.s}<em>${short(e, t)}</em></button>`);
+      }
+    }
+    const a = arrows(t);
+    return `<div class="pt-wrap"><div class="pt-frame">${a.x}${a.y}<div class="pt">${cells.join('')}</div></div></div>`;
+  }
+  function legend(t) {
+    if (t === 'metal') return `<div class="legend">${[['metal', .9], ['metaloide', .5], ['no metal', .22], ['gas noble', .08]].map(([n, p]) => `<span class="sw"><i style="background:color-mix(in oklab, ${cv(t)} ${Math.round(10 + p * 90)}%, var(--tile0))"></i>${n}</span>`).join('')}<span>· M = metal, Md = metaloide, NM = no metal</span></div>`;
+    const u = { radio: 'pm (aprox.)', ei: 'kJ/mol', ea: 'kJ/mol liberados', en: 'escala de Pauling', valencia: 'electrones' }[t];
+    return `<div class="legend"><span>menor</span><span class="bar"></span><span>mayor</span><span>· ${u}${t === 'valencia' ? ' (solo grupos A)' : ''}${t === 'en' ? ' (gases nobles sin valor)' : ''}</span></div>`;
+  }
+  function miniMap(t, small) {
+    const pos = {}; for (const e of EL) if (e.row <= 7) pos[e.row + '-' + e.gc] = e;
+    let h = '';
+    for (let r = 1; r <= 7; r++) for (let c = 1; c <= 18; c++) {
+      const e = pos[r + '-' + c];
+      if (!e) { h += '<i class="gap"></i>'; continue; }
+      const s = tileStyle(e, t); h += `<i style="${s.st}" title="${e.s}"></i>`;
+    }
+    if (small) return `<div class="mini">${h}</div>`;
+    const a = arrows(t);
+    return `<div class="mapbox">${a.x}${a.y}<div class="mini">${h}</div></div>`;
+  }
+
+  /* ---------- inicio: tabla interactiva ---------- */
+  const ui = { trend: 'radio', sel: 'Na', sel2: null, mode: 'ver' };
+  function fmtProp(t, e) { return ENGINE.fmtVal(t, e); }
+  function detail(e) {
+    const tipoTxt = e.tipo + (e.sint ? ' (sintético)' : '');
+    const bars = ['radio', 'ei', 'ea', 'en'].map(t => {
+      const p = level(e, t);
+      return `<div class="prop" style="--k:${cv(t)}"><span>${LBL[t]}</span><span class="m"><i style="width:${p == null ? 0 : Math.max(3, Math.round(p * 100))}%"></i></span><b>${fmtProp(t, e)}</b></div>`;
+    }).join('');
+    const cfg = ENGINE.config(e.z), cfgA = ENGINE.config(e.z, { real: false });
+    return `<div class="detail">
+      <div class="big-el"><div class="big-tile" style="background:${cv(ui.trend)}"><small>${e.z}</small><b>${e.s}</b><span>${e.group ? 'grupo ' + e.group : e.fam}</span></div>
+        <div class="stack" style="gap:4px"><h2>${e.name}</h2><p class="muted">${e.fam ? e.fam[0].toUpperCase() + e.fam.slice(1) : ''} · periodo ${e.period}</p></div></div>
+      <dl class="kv">
+        <dt>Configuración</dt><dd>${cfg}${cfg !== cfgA ? ` <span class="muted small">(excepción; por el orden de llenado sería ${cfgA})</span>` : ''}</dd>
+        <dt>Familia</dt><dd>${e.group ? ENGINE.famLabel(e.group) : e.fam}</dd>
+        <dt>Electrones de valencia</dt><dd>${e.val ?? 'no se cuentan igual (metal de transición)'}</dd>
+        <dt>Tipo</dt><dd>${tipoTxt}</dd>
+      </dl>
+      <div class="props">${bars}</div>
+      <p class="small muted">Las barras comparan con toda la tabla. Afinidad: valor negativo = libera energía al ganar un electrón.</p>
+    </div>`;
+  }
+  function compare(a, b) {
+    if (!b) return `<div class="stack"><h3>Comparar dos elementos</h3><p class="muted">Ya elegiste <b>${a.name}</b>. Ahora toca otro elemento en la tabla.</p></div>`;
+    const rows = ['radio', 'ei', 'ea', 'en', 'metal'].map(t => {
+      const c = ENGINE.trendCmp(t, a, b);
+      let w, why;
+      if (c) { w = c > 0 ? a : b; const l = w === a ? b : a; why = ENGINE.explainPair(t, w, l); if (!ENGINE.agrees(t, a, b)) why += ' (Ojo: aquí los datos reales no siguen la tendencia; ver valores.)'; }
+      else {
+        const va = ENGINE.val(t, a), vb = ENGINE.val(t, b);
+        if (va == null || vb == null || va === vb) { w = null; why = t === 'en' ? 'Los gases nobles no tienen electronegatividad.' : 'No se puede decir con la tabla ni con los datos.'; }
+        else { w = va > vb ? a : b; why = 'La tabla sola no decide (uno está más abajo y el otro más a la izquierda). Según los datos gana ' + w.s + '.'; }
+      }
+      const head = t === 'radio' ? 'Más grande' : t === 'metal' ? 'Más metálico' : 'Mayor ' + WORD[t];
+      return `<div class="cmp-row" style="--k:${cv(t)}"><span class="muted">${head}</span><div><b>${w ? w.name + ' (' + w.s + ')' : '—'}</b><p class="small">${why}</p><p class="small muted">${a.s}: ${fmtProp(t, a)} · ${b.s}: ${fmtProp(t, b)}</p></div></div>`;
+    }).join('');
+    return `<div class="stack"><h3>${a.name} contra ${b.name}</h3><p class="small muted">${a.s}: ${ENGINE.where(a)} · ${b.s}: ${ENGINE.where(b)}</p>${rows}</div>`;
+  }
+  function progressCard() {
+    const rows = TR.concat(['mix']).map(t => {
+      const s = store.topics[t] || { ok: 0, n: 0 };
+      const p = s.n ? Math.round(s.ok / s.n * 100) : 0;
+      return `<div class="prog-r" style="--k:${cv(t)}"><span>${SHORT[t]}</span><span class="m"><i style="width:${p}%"></i></span><b>${s.n ? p + '%' : '—'}</b></div>`;
+    }).join('');
+    const weak = TR.concat(['mix']).filter(t => (store.topics[t] || {}).n >= 4).sort((a, b) => store.topics[a].ok / store.topics[a].n - store.topics[b].ok / store.topics[b].n).slice(0, 2).filter(t => store.topics[t].ok / store.topics[t].n < .8);
+    const nw = Object.keys(store.wrong).length;
+    return `<div class="card stack"><h3>Tu progreso</h3><div class="prog">${rows}</div>
+      ${weak.length ? `<p class="small">Para repasar: ${weak.map(t => `<a href="#practica" data-start="${t}">${LBL[t]}</a>`).join(' y ')}.</p>` : '<p class="small muted">Haz unas rondas de práctica y aquí verás dónde fallas más.</p>'}
+      ${nw ? `<button class="btn c" data-review>Repasar mis errores (${nw})</button>` : ''}</div>`;
+  }
+  function viewInicio() {
+    setC(ui.trend);
+    const a = BY[ui.sel], b = ui.sel2 ? BY[ui.sel2] : null;
+    app.innerHTML = `<section class="view">
+      <div class="hero">
+        <div class="hero-h"><div class="stack" style="gap:8px"><h1>Tendencias periódicas</h1><p>Elige una tendencia: la tabla se colorea y las flechas dicen hacia dónde aumenta. Toca un elemento para ver sus datos o compara dos.</p></div>
+          <div class="seg" role="group" aria-label="Modo"><button data-mode="ver" aria-pressed="${ui.mode === 'ver'}">Ver elemento</button><button data-mode="cmp" aria-pressed="${ui.mode === 'cmp'}">Comparar dos</button></div></div>
+        <div class="chips" role="group" aria-label="Tendencia">${TR.map(t => `<button class="chip" style="--k:${cv(t)}" data-trend="${t}" aria-pressed="${ui.trend === t}"><i></i>${LBL[t]}</button>`).join('')}</div>
+        ${ptable(ui.trend, ui.sel, ui.mode === 'cmp' ? ui.sel2 : null)}
+        <p class="swipe">Desliza la tabla de lado para ver todas las columnas.</p>
+        ${legend(ui.trend)}
+      </div>
+      <div class="grid2">
+        <div class="card">${ui.mode === 'cmp' ? compare(a, b) : detail(a)}</div>
+        <div class="stack" style="gap:16px">
+          <div class="card tint stack"><h3>${LBL[ui.trend]}</h3><p>${PATTERN[ui.trend]}</p><a class="btn" href="#teoria-${ui.trend}">Leer la explicación</a></div>
+          ${progressCard()}
+        </div>
+      </div>
+      <div class="grid3">
+        <a class="go" href="#teoria" style="--k:var(--c-radio)"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>Teoría</h3><p class="muted">Cada tendencia por separado y al final todas comparadas.</p></a>
+        <a class="go" href="#tarjetas" style="--k:var(--c-ea)"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>Tarjetas</h3><p class="muted">${CARDS.length} tarjetas: definiciones, direcciones y excepciones.</p></a>
+        <a class="go" href="#practica" style="--k:var(--c-en)"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>Práctica</h3><p class="muted">${ENGINE.BOOK.length} ejercicios del libro y de clase, más ejercicios nuevos sin fin.</p></a>
+      </div>
+    </section>`;
+  }
+  app.addEventListener('click', e => {
+    if (route.v !== 'inicio') return;
+    const tr = e.target.closest('[data-trend]'); if (tr) { ui.trend = tr.dataset.trend; FX.setTrend(ui.trend); viewInicio(); return; }
+    const md = e.target.closest('[data-mode]'); if (md) { ui.mode = md.dataset.mode; ui.sel2 = null; viewInicio(); return; }
+    const el = e.target.closest('.el[data-s]');
+    if (el) {
+      const s = el.dataset.s;
+      if (ui.mode === 'cmp') { if (!ui.sel2 && s !== ui.sel) ui.sel2 = s; else { ui.sel = s; ui.sel2 = null; } }
+      else ui.sel = s;
+      const sx = scrollX, wrap = app.querySelector('.pt-wrap'), wl = wrap ? wrap.scrollLeft : 0;
+      viewInicio();
+      const w2 = app.querySelector('.pt-wrap'); if (w2) w2.scrollLeft = wl;
+      if (matchMedia('(max-width: 680px)').matches) app.querySelector('.grid2 .card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+
+  /* ---------- teoría ---------- */
+  const SUBS = [['basico', 'Lo básico'], ['valencia', 'Valencia'], ['radio', 'Radio atómico'], ['ei', 'Ionización'], ['ea', 'Afinidad'], ['en', 'Electronegatividad'], ['metal', 'Carácter metálico'], ['comparar', 'Comparación']];
+  const bars = (t, syms, fmt) => {
+    const els = syms.map(s => BY[s]);
+    const vals = els.map(e => ENGINE.val(t, e) ?? 0);
+    const mx = Math.max(...vals.map(Math.abs)) || 1;
+    return `<div class="bars">${els.map((e, i) => `<div class="bar-r"><span class="s">${e.s}</span><span class="m"><i style="width:${Math.max(2, Math.abs(vals[i]) / mx * 100)}%"></i></span><b>${fmt ? fmt(e) : ENGINE.fmtVal(t, e)}</b></div>`).join('')}</div>`;
+  };
+  const rule = (ic, h, v, txt) => `<div class="rule"><span class="ic">${ic}</span><div class="stack" style="gap:4px"><h3>${h}</h3><span class="v">${v}</span><p>${txt}</p></div></div>`;
+  function classEx(t) {
+    const list = ENGINE.BOOK.filter(q => q.src === 'clase' && q.topic === t);
+    if (!list.length) return '';
+    return `<div class="stack"><h3>Ejemplos de clase</h3><p class="muted small">Toca tu respuesta. Son los ejemplos de la PPT${t === 'ea' ? ' y de la hoja de afinidad electrónica' : ''}.</p>
+      <div class="grid2">${list.map(q => `<div class="ex" data-ex="${q.id}"><span class="tag">${q.ref}</span><p class="q">${q.q}</p><div class="row">${q.opts.map(s => `<button class="btn" data-exs="${s}">${BY[s].name} (${s})</button>`).join('')}</div><div class="fb" hidden></div></div>`).join('')}</div></div>`;
+  }
+  function bookList(t) {
+    const ids = ENGINE.BOOK.filter(q => q.src === 'libro' && q.topic === t).map(q => q.id.replace(/[a-eXYZ]+$/, ''));
+    const u = [...new Set(ids)];
+    return u.length ? `<p class="small muted">Del libro en la práctica: ${u.join(', ')}.</p>` : '';
+  }
+  const TH = {
+    valencia: () => `
+      <div class="th-head"><div><h2>Electrones de valencia</h2><p class="def">Son los electrones del <b>nivel más externo</b>: los que están en los orbitales s y p del nivel con el número cuántico principal más alto.</p>
+        <p class="muted" style="margin-top:10px">En palabras sencillas: son los electrones "de afuera". Como son los que están más débilmente unidos al núcleo, son los que el átomo pierde, gana o comparte para formar enlaces. Por eso deciden cómo se comporta el elemento.</p></div>${miniMap('valencia')}</div>
+      <div class="rules">${rule('↓', 'En un grupo (columna)', 'Permanece igual', 'Todos los de una familia tienen los mismos electrones de valencia. Por eso se parecen: el Li, Na y K tienen 1 cada uno.')}${rule('→', 'En un periodo (fila)', 'Aumenta de 1 a 8', 'Cada paso a la derecha agrega un electrón al mismo nivel: Na tiene 1, Mg 2, Al 3… hasta Ar con 8.')}</div>
+      <div class="grid2"><div class="card stack"><h3>Cómo contarlos</h3><ol class="steps"><li>Busca la familia A del elemento (1A a 8A).</li><li>Ese número es la cantidad de electrones de valencia. Ejemplo: el Se está en la 6A → 6.</li><li>Los dos primeros van en el orbital s y el resto en p: familia 6A = ns²np⁴, donde n es el periodo.</li></ol>
+        <div class="tbl"><table><thead><tr><th>Familia</th><th>Valencia</th><th>Configuración</th></tr></thead><tbody>${[1, 2, 13, 14, 15, 16, 17, 18].map(g => `<tr><td>${ENGINE.famLabel(g)}</td><td>${g <= 2 ? g : g - 10}</td><td>${ENGINE.VC[(g <= 2 ? g : g - 10) - 1]}</td></tr>`).join('')}</tbody></table></div></div>
+        <div class="card stack"><h3>Ejemplo de clase: grupo 13</h3><p class="muted small">Todos terminan en ns²np¹: 3 electrones de valencia. Cambia el nivel (n), no la cantidad.</p>
+        <div class="tbl"><table><thead><tr><th>Elemento</th><th>Configuración</th><th>Valencia</th></tr></thead><tbody>${['B', 'Al', 'Ga', 'In', 'Tl'].map(s => `<tr><td><b>${s}</b></td><td>${ENGINE.config(BY[s].z)}</td><td>${BY[s].period}s²${BY[s].period}p¹</td></tr>`).join('')}</tbody></table></div>
+        <div class="note"><b>Fíjate:</b> los electrones d y f del Ga, In y Tl no cuentan como de valencia: no están en el nivel más externo. El helio es la excepción del grupo 8A: tiene solo 2 (1s²).</div></div></div>
+      <div class="card stack"><h3>Encontrar la familia con la configuración</h3><ul class="clean"><li>Termina en <b>s</b>: la familia es el número de electrones s (4s¹ → 1A).</li><li>Termina en <b>p</b>: familia = 12 + electrones p (5p⁴ → 16, es decir 6A).</li><li>Termina en <b>d</b>: es de transición (familia B): familia = 2 + electrones d (3d⁵ → 7, es decir 7B).</li></ul>${bookList('valencia')}</div>`,
+    radio: () => `
+      <div class="th-head"><div><h2>Radio atómico</h2><p class="def">Es la <b>distancia desde el núcleo hasta los electrones de valencia</b> (los más externos). Dice qué tan grande es el átomo.</p>
+        <p class="muted" style="margin-top:10px">Imagina una cebolla: cada periodo nuevo le agrega una capa (un nivel de energía) y el átomo crece. Pero dentro de una misma capa, cada protón extra jala a los electrones hacia el centro y el átomo se encoge.</p></div>${miniMap('radio')}</div>
+      <div class="rules">${rule('↓', 'En un grupo (columna)', 'Aumenta hacia abajo', 'Hay más niveles de energía: los electrones de valencia quedan más lejos del núcleo. El Cs es mucho más grande que el Li.')}${rule('→', 'En un periodo (fila)', 'Disminuye hacia la derecha', 'Aumentan los protones, el núcleo atrae más fuerte a los electrones de valencia y los acerca. El Na es más grande que el Cl.')}</div>
+      <div class="grid2"><div class="card stack"><h3>Periodo 3: se encoge hacia la derecha</h3>${bars('radio', ['Na', 'Mg', 'Al', 'Si', 'P', 'S', 'Cl', 'Ar'])}<p class="small muted">Radio calculado en picómetros (pm), aproximado.</p></div>
+        <div class="card stack"><h3>Grupo 1: crece hacia abajo</h3>${bars('radio', ['Li', 'Na', 'K', 'Rb', 'Cs'])}
+        <div class="note"><b>Ejemplo de la PPT:</b> Li (1s²2s¹), C (1s²2s²2p²) y Ne (1s²2s²2p⁶) usan el mismo nivel 2, pero el Ne tiene 10 protones y el Li solo 3. El Ne jala más y es el más pequeño.</div></div></div>
+      ${classEx('radio')}
+      <div class="card stack"><h3>Cómo resolver "¿cuál es más grande?"</h3><ol class="steps"><li>Ubica el periodo (fila) y el grupo (columna) de cada uno.</li><li>Mismo grupo: el de <b>más abajo</b> es el más grande.</li><li>Mismo periodo: el de <b>más a la izquierda</b> es el más grande.</li><li>Ni lo uno ni lo otro: el que esté más abajo y a la izquierda gana. El más grande de todos está abajo a la izquierda (Cs, Fr) y el más pequeño arriba a la derecha (He).</li></ol>${bookList('radio')}</div>`,
+    ei: () => `
+      <div class="th-head"><div><h2>Energía de ionización</h2><p class="def">Es la <b>energía necesaria para retirar un electrón</b> de un átomo en estado fundamental. Al quitarle ese electrón al átomo neutro se forma un catión con carga 1+.</p>
+        <p class="muted" style="margin-top:10px">Piensa en lo que "cuesta" arrancar un electrón. Si el electrón está cerca del núcleo y bien sujeto, cuesta mucho (energía alta). Si está lejos, sale fácil (energía baja).</p></div>${miniMap('ei')}</div>
+      <div class="rules">${rule('↓', 'En un grupo (columna)', 'Disminuye hacia abajo', 'Los electrones de valencia están más lejos del núcleo y son más fáciles de retirar.')}${rule('→', 'En un periodo (fila)', 'Aumenta hacia la derecha', 'Hay más protones que atraen a los electrones de valencia: se necesita más energía para retirar uno.')}</div>
+      <div class="grid2"><div class="card stack"><h3>Periodo 2: sube hacia la derecha</h3>${bars('ei', ['Li', 'Be', 'B', 'C', 'N', 'O', 'F', 'Ne'])}<p class="small muted">kJ/mol. Mira el N y el O: es la pequeña excepción de abajo.</p></div>
+        <div class="card stack"><h3>Grupo 1: baja hacia abajo</h3>${bars('ei', ['Li', 'Na', 'K', 'Rb', 'Cs'])}
+        <div class="note"><b>Segunda, tercera…</b> Después de sacar el primer electrón, el ion queda positivo y atrae más a los que quedan. Por eso siempre I₁ &lt; I₂ &lt; I₃ &lt; …</div></div></div>
+      <div class="card stack"><h3>Fíjate</h3><ul class="clean"><li>El H y el He tienen energías de ionización altas. El <b>He</b> tiene la más alta de toda la tabla.</li><li>Los <b>gases nobles</b> tienen las más altas de cada periodo: su configuración electrónica es muy estable.</li><li>Los <b>metales</b> tienen energías bajas: pierden electrones con facilidad. Los no metales, altas.</li><li>Excepciones pequeñas: el N tiene un poco más que el O, y el P un poco más que el S (subnivel p semilleno). En los ejercicios del libro usa la tendencia general.</li></ul></div>
+      ${classEx('ei')}
+      <div class="card stack"><h3>Cómo resolver</h3><ol class="steps"><li>Ubica periodo y grupo de cada elemento.</li><li>Mismo grupo: el de <b>más arriba</b> tiene la mayor energía de ionización.</li><li>Mismo periodo: el de <b>más a la derecha</b> tiene la mayor.</li><li>"Pierde un electrón más fácilmente" = <b>menor</b> energía de ionización.</li></ol>${bookList('ei')}</div>`,
+    ea: () => `
+      <div class="th-head"><div><h2>Afinidad electrónica</h2><p class="def">Es el <b>cambio de energía cuando un átomo acepta un electrón</b> en estado gaseoso. Mide la habilidad del átomo para aceptar uno o más electrones.</p>
+        <p class="muted" style="margin-top:10px">Es qué tanto "le gusta" al átomo recibir un electrón. En casi todos los casos se libera energía. Cuanta más energía libera, más fácil acepta el electrón.</p></div>${miniMap('ea')}</div>
+      <div class="rules">${rule('→', 'En un periodo (fila)', 'Aumenta hacia la derecha', 'Hay más protones y al átomo le falta menos para completar su nivel: acepta electrones con más facilidad.')}${rule('↓', 'En un grupo (columna)', 'Disminuye hacia abajo', 'El electrón nuevo queda más lejos del núcleo y lo atrae menos.')}</div>
+      <div class="grid2"><div class="card stack"><h3>El signo</h3>
+        <div class="tbl"><table><thead><tr><th>Valor</th><th>Qué significa</th></tr></thead><tbody><tr><td><b>Negativo</b></td><td>El proceso <b>libera</b> energía: es favorable. Más negativo = mayor atracción por el electrón.</td></tr><tr><td><b>Positivo</b></td><td>El proceso <b>absorbe</b> energía: no es favorable. Le pasa a los gases nobles.</td></tr></tbody></table></div>
+        <p class="small muted">Por eso el Cl (−349 kJ/mol) tiene mayor afinidad que el Na (−53 kJ/mol).</p></div>
+        <div class="card stack"><h3>Halógenos: los que más aceptan</h3>${bars('ea', ['F', 'Cl', 'Br', 'I'])}<p class="small muted">Energía liberada en kJ/mol (por eso los valores son negativos).</p></div></div>
+      <div class="grid2"><div class="card stack"><h3>Periodo 3</h3>${bars('ea', ['Na', 'Mg', 'Al', 'Si', 'P', 'S', 'Cl', 'Ar'])}<p class="small muted">El Mg y el Ar casi no liberan energía (≈ 0).</p></div>
+        <div class="card stack"><h3>Fíjate</h3><ul class="clean"><li>Los <b>halógenos</b> tienen los valores más altos: ganan electrones con facilidad.</li><li>Los <b>gases nobles</b> tienen una afinidad muy baja o casi nula (valor positivo): su configuración ya es estable y el anión tendría más energía que el átomo y el electrón separados.</li>
+          <li><b>Excepción del flúor y el cloro:</b> el flúor es muy pequeño. El electrón nuevo entra en el 2p, un espacio reducido donde ya hay varios electrones, y la repulsión hace que libere menos energía. El cloro es más grande: el electrón entra en el 3p, más espacioso, hay menos repulsión y libera más energía. Por eso <b>el Cl tiene mayor afinidad que el F</b>.</li></ul></div></div>
+      ${classEx('ea')}`,
+    en: () => `
+      <div class="th-head"><div><h2>Electronegatividad</h2><p class="def">Es la <b>capacidad de un átomo para atraer los electrones compartidos</b> en un enlace químico.</p>
+        <p class="muted" style="margin-top:10px">Cuando dos átomos comparten electrones es como jugar a jalar la cuerda: el más electronegativo jala los electrones hacia su lado.</p></div>${miniMap('en')}</div>
+      <div class="rules">${rule('→', 'En un periodo (fila)', 'Aumenta hacia la derecha', 'Hay más protones que atraen con más fuerza a los electrones compartidos.')}${rule('↓', 'En un grupo (columna)', 'Disminuye hacia abajo', 'Los electrones de valencia están más lejos del núcleo y los atrae menos.')}</div>
+      <div class="grid2"><div class="card stack"><h3>Escala de Pauling</h3><ul class="clean"><li>Linus Pauling hizo la escala.</li><li>El <b>flúor</b> es el más electronegativo: <b>4,0</b>.</li><li>El <b>cesio</b> tiene el valor más bajo: <b>0,7</b>.</li><li>Los no metales tienen electronegatividades más altas que los metales.</li><li>Los <b>gases nobles no tienen</b> electronegatividad: no suelen formar enlaces.</li></ul></div>
+        <div class="card stack"><h3>Periodo 2</h3>${bars('en', ['Li', 'Be', 'B', 'C', 'N', 'O', 'F'])}</div></div>
+      <div class="card stack"><h3>Para qué sirve (pág. 287)</h3><p>La diferencia de electronegatividad entre dos átomos dice qué tipo de enlace forman:</p>
+        <div class="tbl"><table class="stk"><thead><tr><th>Diferencia</th><th>Tipo de enlace</th><th>Ejemplo del libro</th></tr></thead><tbody>
+        <tr><td data-l="Diferencia">0,0 a 0,4</td><td data-l="Enlace">Covalente no polar</td><td data-l="Ejemplo">N y N: 3,0 − 3,0 = 0,0</td></tr>
+        <tr><td data-l="Diferencia">0,5 a 1,8</td><td data-l="Enlace">Covalente polar</td><td data-l="Ejemplo">As y Cl: 3,0 − 2,0 = 1,0</td></tr>
+        <tr><td data-l="Diferencia">1,9 a 3,3</td><td data-l="Enlace">Iónico</td><td data-l="Ejemplo">K y O: 3,5 − 0,8 = 2,7</td></tr></tbody></table></div></div>
+      ${classEx('en')}
+      <div class="card stack"><h3>Cómo resolver (10.23 a 10.28)</h3><ol class="steps"><li>"De B a F": mismo periodo, vas a la derecha → <b>aumenta</b>.</li><li>"De Mg a Ba": mismo grupo, vas hacia abajo → <b>disminuye</b>.</li><li>Para ordenar en orden ascendente: el más abajo a la izquierda va primero y el F (o el más arriba a la derecha) al final.</li></ol>${bookList('en')}</div>`,
+    metal: () => `
+      <div class="th-head"><div><h2>Carácter metálico</h2><p class="def">Un elemento con carácter metálico es uno que <b>pierde sus electrones de valencia con facilidad</b> y forma iones positivos.</p>
+        <p class="muted" style="margin-top:10px">Los metales "regalan" electrones fácilmente. Cuanto más fácil los pierde, más metálico es. Por eso va al revés que la energía de ionización.</p></div>${miniMap('metal')}</div>
+      <div class="rules">${rule('↓', 'En un grupo (columna)', 'Aumenta hacia abajo', 'Los electrones de valencia están más lejos del núcleo y son más fáciles de perder.')}${rule('←', 'En un periodo (fila)', 'Disminuye hacia la derecha', 'Aumentan los protones, que retienen más a los electrones de valencia y hacen difícil perderlos.')}</div>
+      <div class="grid2"><div class="card stack"><h3>Periodo 3, de más a menos metálico</h3><div class="pills">${['Na', 'Mg', 'Al', 'Si', 'P', 'S', 'Cl', 'Ar'].map(s => `<span class="pill" style="--k:color-mix(in oklab, var(--c-metal) ${Math.round(10 + level(BY[s], 'metal') * 90)}%, var(--muted))">${s} · ${BY[s].tipo}</span>`).join('')}</div>
+        <p>El sodio pierde electrones más fácil y es el más metálico; el argón tiene el menor carácter metálico.</p></div>
+        <div class="card stack"><h3>Metales, no metales y metaloides</h3><ul class="clean"><li><b>Metales</b> (lado izquierdo y centro): forman iones positivos con facilidad.</li><li><b>No metales</b> (lado derecho): tienen energías de ionización y electronegatividades altas; son solo cerca del 20 % de los elementos.</li><li><b>Metaloides</b> (en la escalera: B, Si, Ge, As, Sb, Te): pierden electrones, pero no tan fácil como los metales.</li></ul>
+        <div class="note"><b>Participa 5.18:</b> ¿por qué el Mg es más metálico que el Al? Están en el periodo 3 y el Mg está a la izquierda: tiene menos protones, retiene menos sus electrones de valencia y los pierde más fácil.</div></div></div>
+      ${classEx('metal')}
+      <div class="card stack"><h3>Cómo resolver</h3><ol class="steps"><li>Ubica periodo y grupo.</li><li>Mismo grupo: el de <b>más abajo</b> es más metálico.</li><li>Mismo periodo: el de <b>más a la izquierda</b> es más metálico.</li><li>Truco: más metálico = menor energía de ionización.</li></ol>${bookList('metal')}</div>`,
+    basico: () => `
+      <div class="th-head"><div><h2>Lo básico de la tabla</h2><p class="def">Cada propiedad periódica <b>aumenta o disminuye</b> a lo largo de un periodo y a lo largo de un grupo. Para entender por qué, solo necesitas dos ideas.</p></div>${miniMap('valencia')}</div>
+      <div class="grid2"><div class="card stack"><h3>Periodo</h3><p>Es una <b>hilera horizontal</b> (fila). Hay 7. El número del periodo dice cuántos niveles de energía tiene el átomo.</p></div>
+        <div class="card stack"><h3>Grupo o familia</h3><p>Es una <b>hilera vertical</b> (columna). La IUPAC las numera del 1 al 18; el libro también usa la notación A/B (1A, 2A, 3A–8A para los representativos y B para los de transición).</p></div></div>
+      <div class="card tint stack"><h3>Las dos causas de todas las tendencias</h3>
+        <div class="rules">${rule('→', 'Moverse en un periodo', 'Más protones, mismo nivel', 'El núcleo tiene más carga positiva y atrae más fuerte a los electrones de valencia, que siguen en el mismo nivel. El átomo se encoge y se aferra a sus electrones.')}${rule('↓', 'Bajar en un grupo', 'Más niveles de energía', 'Los electrones de valencia quedan cada vez más lejos del núcleo. El átomo crece y sus electrones están menos sujetos.')}</div>
+        <p>Con estas dos ideas puedes deducir cualquier tendencia sin memorizarla.</p></div>
+      <div class="grid2"><div class="card stack"><h3>Elementos representativos</h3><p>Las tendencias del libro (Tabla 5.4) son para los <b>elementos representativos</b>: los de los bloques s y p, es decir las familias 1A–8A. En los metales de transición (bloque d) las reglas no siempre se cumplen igual.</p></div>
+        <div class="card stack"><h3>Las tendencias que vas a estudiar</h3><ul class="clean">${TR.map(t => `<li><a href="#teoria-${t}">${LBL[t]}</a></li>`).join('')}</ul></div></div>`,
+    comparar: () => `
+      <div class="th-head" style="--c:var(--ink)"><div><h2 style="color:var(--ink)">Todas las tendencias juntas</h2><p class="def">Hay dos grupos: <b>radio y carácter metálico</b> crecen hacia <b>abajo y a la izquierda</b>. <b>Ionización, afinidad y electronegatividad</b> crecen hacia <b>arriba y a la derecha</b>.</p></div>
+        <div class="mm-grid">${TR.slice(1).map(t => `<div class="stack" style="gap:4px"><span class="small" style="color:${cv(t)};font-weight:700">${SHORT[t]}</span>${miniMap(t, true)}</div>`).join('')}<div class="stack" style="gap:4px"><span class="small" style="color:var(--c-valencia);font-weight:700">Valencia</span>${miniMap('valencia', true)}</div></div></div>
+      <div class="tbl"><table class="stk"><thead><tr><th>Propiedad</th><th>En un periodo (→)</th><th>En un grupo (↓)</th><th>Máximo</th><th>Por qué</th></tr></thead><tbody>
+        ${[['valencia', 'Aumenta (1 a 8)', 'Se mantiene igual', 'Gases nobles (8)', 'Cada paso a la derecha agrega un electrón al último nivel.'],
+           ['radio', 'Disminuye', 'Aumenta', 'Abajo a la izquierda (Cs, Fr)', 'Más protones encogen el átomo; más niveles lo agrandan.'],
+           ['ei', 'Aumenta', 'Disminuye', 'Arriba a la derecha (He)', 'Más protones = más atracción; electrones lejos = fáciles de retirar.'],
+           ['ea', 'Aumenta', 'Disminuye', 'Halógenos (Cl el mayor)', 'Más protones y menos espacio libre = acepta mejor; lejos = atrae menos.'],
+           ['en', 'Aumenta', 'Disminuye', 'Flúor (4,0)', 'Más protones = jala más los electrones compartidos.'],
+           ['metal', 'Disminuye', 'Aumenta', 'Abajo a la izquierda (Cs, Fr)', 'Electrones lejos y poco sujetos se pierden fácil.']].map(r => `<tr style="--k:${cv(r[0])}"><td class="t">${LBL[r[0]]}</td><td data-l="En un periodo" class="dir">${r[1]}</td><td data-l="En un grupo" class="dir">${r[2]}</td><td data-l="Máximo">${r[3]}</td><td data-l="Por qué">${r[4]}</td></tr>`).join('')}
+      </tbody></table></div>
+      <div class="corner">
+        <div class="card stack" style="--c:var(--c-metal)"><h3>Esquina de abajo a la izquierda (Cs, Fr)</h3><div class="pills"><span class="pill" style="--k:var(--c-radio)">radio más grande</span><span class="pill" style="--k:var(--c-metal)">más metálico</span></div><div class="pills"><span class="pill" style="--k:var(--muted)">menor ionización</span><span class="pill" style="--k:var(--muted)">menor afinidad</span><span class="pill" style="--k:var(--muted)">menor electronegatividad</span></div><p class="small">Electrones lejos del núcleo y poco sujetos: el átomo los suelta fácil.</p></div>
+        <div class="card stack"><h3>Esquina de arriba a la derecha (F, He)</h3><div class="pills"><span class="pill" style="--k:var(--c-ei)">mayor ionización (He)</span><span class="pill" style="--k:var(--c-ea)">mayor afinidad (halógenos)</span><span class="pill" style="--k:var(--c-en)">mayor electronegatividad (F)</span></div><div class="pills"><span class="pill" style="--k:var(--muted)">radio más pequeño</span><span class="pill" style="--k:var(--muted)">menos metálico</span></div><p class="small">Electrones cerca de un núcleo con muchos protones: el átomo los retiene y atrae más.</p></div>
+      </div>
+      <div class="grid2"><div class="card stack"><h3>Cómo resolver cualquier ejercicio</h3><ol class="steps" style="--c:var(--ink)"><li>Ubica periodo (fila) y grupo (columna) de cada elemento.</li><li>Decide de qué equipo es la propiedad: <b>abajo-izquierda</b> (radio, metálico) o <b>arriba-derecha</b> (ionización, afinidad, electronegatividad).</li><li>El que esté más hacia ese lado tiene más. Si uno está más abajo y el otro más a la izquierda, bajar varios periodos suele pesar más.</li></ol></div>
+        <div class="card stack"><h3>Excepciones que debes recordar</h3><ul class="clean"><li>Los <b>gases nobles</b> no tienen electronegatividad y su afinidad es casi nula, aunque estén a la derecha.</li><li>El <b>Cl</b> tiene mayor afinidad que el <b>F</b> (el F es tan pequeño que hay mucha repulsión).</li><li>El <b>He</b> tiene 2 electrones de valencia, no 8.</li><li>N &gt; O y P &gt; S en energía de ionización (datos reales). En los ejercicios usa la tendencia.</li></ul></div></div>
+      <div class="row"><a class="btn primary" href="#practica" data-start="mix">Practicar todo junto</a><a class="btn" href="#inicio">Ver la tabla interactiva</a></div>`
+  };
+  let thSub = 'basico';
+  function viewTeoria(sub) {
+    thSub = SUBS.some(s => s[0] === sub) ? sub : thSub;
+    setC(TR.includes(thSub) ? thSub : thSub === 'comparar' ? 'mix' : 'radio');
+    app.innerHTML = `<section class="view"><div class="stack" style="gap:12px"><h1>Teoría</h1>
+      <div class="chips" role="tablist">${SUBS.map(([k, n]) => `<a class="chip" role="tab" href="#teoria-${k}" style="--k:${TR.includes(k) ? cv(k) : 'var(--ink)'}" aria-pressed="${k === thSub}"><i></i>${n}</a>`).join('')}</div></div>
+      ${TH[thSub]()}
+      ${TR.includes(thSub) ? `<div class="row"><a class="btn c" href="#practica" data-start="${thSub}">Practicar ${LBL[thSub].toLowerCase()}</a>${nextSub()}</div>` : thSub === 'basico' ? `<div class="row">${nextSub()}</div>` : ''}</section>`;
+    app.querySelector('.chips [aria-pressed=true]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }
+  function nextSub() { const i = SUBS.findIndex(s => s[0] === thSub); const n = SUBS[i + 1]; return n ? `<a class="btn" href="#teoria-${n[0]}">Siguiente: ${n[1]} →</a>` : ''; }
+  app.addEventListener('click', e => {
+    const b = e.target.closest('[data-exs]'); if (!b) return;
+    const box = b.closest('[data-ex]'); const q = ENGINE.BOOK.find(x => x.id === box.dataset.ex); const r = ENGINE.build(q);
+    const ok = b.dataset.exs === q.ans;
+    box.querySelectorAll('[data-exs]').forEach(x => { x.disabled = true; x.classList.toggle('primary', x.dataset.exs === q.ans); });
+    const fb = box.querySelector('.fb'); fb.hidden = false;
+    fb.innerHTML = `<b style="color:var(--${ok ? 'good' : 'bad'})">${ok ? 'Correcto.' : 'Era ' + BY[q.ans].name + '.'}</b> ${r.explain}${r.note ? ' ' + r.note : ''}`;
+    const rc = b.getBoundingClientRect(); FX.burst(rc.left + rc.width / 2, rc.top + rc.height / 2, ok ? 'good' : 'bad');
+  });
+
+  /* ---------- tarjetas ---------- */
+  const CARDS = [
+    ['def', 'valencia', '¿Qué son los electrones de valencia?', 'Los electrones del <b>nivel más externo</b> (orbitales s y p del nivel con mayor número cuántico principal). Deciden cómo se enlaza el átomo.'],
+    ['def', 'radio', '¿Qué es el radio atómico?', 'La <b>distancia desde el núcleo hasta los electrones de valencia</b>.'],
+    ['def', 'ei', '¿Qué es la energía de ionización?', 'La <b>energía necesaria para retirar un electrón</b> de un átomo en estado fundamental. Se forma un catión 1+.'],
+    ['def', 'ea', '¿Qué es la afinidad electrónica?', 'El <b>cambio de energía cuando un átomo acepta un electrón</b> en estado gaseoso. Mide su habilidad para aceptar electrones.'],
+    ['def', 'en', '¿Qué es la electronegatividad?', 'La <b>capacidad de un átomo para atraer los electrones compartidos</b> en un enlace químico.'],
+    ['def', 'metal', '¿Qué es el carácter metálico?', 'Qué tan fácil un elemento <b>pierde sus electrones de valencia</b> y forma iones positivos.'],
+    ['def', 'mix', '¿Qué es un periodo?', 'Una <b>hilera horizontal</b> (fila) de la tabla. Hay 7.'],
+    ['def', 'mix', '¿Qué es un grupo o familia?', 'Una <b>hilera vertical</b> (columna). La IUPAC las numera del 1 al 18.'],
+    ['def', 'mix', '¿Qué indica el número de familia 1A–8A?', 'El <b>número de electrones de valencia</b>.'],
+    ['def', 'mix', 'Las dos causas de las tendencias', 'En un periodo: <b>más protones</b> en el mismo nivel. En un grupo: <b>más niveles de energía</b>.'],
+    ['dir', 'valencia', 'Electrones de valencia en un grupo ↓', '<b>Se mantienen igual.</b>'],
+    ['dir', 'valencia', 'Electrones de valencia en un periodo →', '<b>Aumentan</b> (de 1 a 8).'],
+    ['dir', 'radio', 'Radio atómico en un grupo ↓', '<b>Aumenta</b>: hay más niveles de energía.'],
+    ['dir', 'radio', 'Radio atómico en un periodo →', '<b>Disminuye</b>: más protones atraen más a los electrones.'],
+    ['dir', 'ei', 'Energía de ionización en un grupo ↓', '<b>Disminuye</b>: los electrones están más lejos y son más fáciles de retirar.'],
+    ['dir', 'ei', 'Energía de ionización en un periodo →', '<b>Aumenta</b>: más protones, más energía para retirar un electrón.'],
+    ['dir', 'ea', 'Afinidad electrónica en un grupo ↓', '<b>Disminuye</b>.'],
+    ['dir', 'ea', 'Afinidad electrónica en un periodo →', '<b>Aumenta</b>.'],
+    ['dir', 'en', 'Electronegatividad en un grupo ↓', '<b>Disminuye</b>.'],
+    ['dir', 'en', 'Electronegatividad en un periodo →', '<b>Aumenta</b>.'],
+    ['dir', 'metal', 'Carácter metálico en un grupo ↓', '<b>Aumenta</b>: los electrones de valencia están más lejos y se pierden fácil.'],
+    ['dir', 'metal', 'Carácter metálico en un periodo →', '<b>Disminuye</b>: más protones retienen a los electrones.'],
+    ['dir', 'mix', '¿Qué tendencias crecen hacia abajo y a la izquierda?', '<b>Radio atómico</b> y <b>carácter metálico</b>.'],
+    ['dir', 'mix', '¿Qué tendencias crecen hacia arriba y a la derecha?', '<b>Energía de ionización</b>, <b>afinidad electrónica</b> y <b>electronegatividad</b>.'],
+    ['dat', 'en', 'El elemento más electronegativo', '<b>Flúor</b>: 4,0 en la escala de Pauling.'],
+    ['dat', 'en', 'El elemento menos electronegativo', '<b>Cesio</b>: 0,7.'],
+    ['dat', 'en', '¿Los gases nobles tienen electronegatividad?', '<b>No</b>: no suelen formar enlaces.'],
+    ['dat', 'ei', 'Orden de las energías de ionización', '<b>I₁ &lt; I₂ &lt; I₃ &lt; …</b> El ion positivo atrae más a los electrones que quedan.'],
+    ['dat', 'ei', '¿Quién tiene la mayor energía de ionización?', 'El <b>helio</b>. Los gases nobles tienen las más altas de su periodo (configuración estable).'],
+    ['dat', 'ea', 'Afinidad negativa', 'El proceso <b>libera energía</b>: es favorable. Más negativa = más atracción por el electrón.'],
+    ['dat', 'ea', 'Afinidad positiva', 'El proceso <b>absorbe energía</b>: no es favorable (gases nobles).'],
+    ['dat', 'ea', '¿Quién acepta electrones con más facilidad?', 'Los <b>halógenos</b>. Los gases nobles casi nada.'],
+    ['dat', 'ea', '¿Por qué el Cl tiene mayor afinidad que el F?', 'El F es muy pequeño: el electrón entra al 2p con mucha <b>repulsión</b>. El Cl es más grande (3p, más espacio) y libera más energía.'],
+    ['dat', 'metal', '¿Cuántos elementos son no metales?', 'Cerca del <b>20 %</b>. Tienen energías de ionización y electronegatividades altas.'],
+    ['dat', 'metal', 'Metaloides', '<b>B, Si, Ge, As, Sb, Te</b>: en la escalera entre metales y no metales.'],
+    ['dat', 'valencia', '¿Cuántos electrones de valencia tiene el He?', '<b>2</b> (1s²), aunque está en el grupo 8A.'],
+    ['dat', 'radio', '¿Dónde está el átomo más grande?', '<b>Abajo a la izquierda</b> (Cs, Fr).'],
+    ['dat', 'en', 'Diferencia de electronegatividad 1,9 a 3,3', 'Enlace <b>iónico</b>. De 0,5 a 1,8: covalente polar. De 0 a 0,4: covalente no polar.']
+  ];
+  const DECKS = [['all', 'Todas'], ['def', 'Definiciones'], ['dir', 'Hacia dónde aumenta'], ['dat', 'Datos y excepciones']];
+  const fc = { deck: 'all', dir: 'ab', list: false, queue: [], i: 0, flipped: false, known: 0 };
+  function fcStart() {
+    const ids = CARDS.map((c, i) => i).filter(i => fc.deck === 'all' || CARDS[i][0] === fc.deck);
+    const order = ids.sort(() => Math.random() - .5);
+    fc.queue = order; fc.i = 0; fc.flipped = false; fc.known = 0; fc.total = order.length;
+  }
+  function viewTarjetas() {
+    if (!fc.queue.length && fc.known === 0) fcStart();
+    const done = fc.i >= fc.queue.length;
+    const cur = !done ? CARDS[fc.queue[fc.i]] : null;
+    setC(cur ? cur[1] : 'ea');
+    const side = cur ? (fc.dir === 'ab' ? 0 : fc.dir === 'ba' ? 1 : (fc.queue[fc.i] % 2)) : 0;
+    const front = cur ? (side === 0 ? cur[2] : cur[3]) : '', back = cur ? (side === 0 ? cur[3] : cur[2]) : '';
+    app.innerHTML = `<section class="view"><div class="stack" style="gap:12px"><h1>Tarjetas</h1>
+      <div class="chips">${DECKS.map(([k, n]) => `<button class="chip" data-deck="${k}" aria-pressed="${fc.deck === k}">${n}</button>`).join('')}</div>
+      <div class="row"><div class="seg" role="group" aria-label="Dirección"><button data-fdir="ab" aria-pressed="${fc.dir === 'ab'}">Pregunta → respuesta</button><button data-fdir="ba" aria-pressed="${fc.dir === 'ba'}">Respuesta → pregunta</button><button data-fdir="mx" aria-pressed="${fc.dir === 'mx'}">Mezclado</button></div>
+      <button class="btn" data-flist>${fc.list ? 'Volver a las tarjetas' : 'Ver todas en lista'}</button></div></div>
+      ${fc.list ? `<div class="fc-list">${CARDS.filter(c => fc.deck === 'all' || c[0] === fc.deck).map(c => `<div class="fc-mini" style="border-left:4px solid ${cv(c[1])}"><b>${c[2]}</b><span>${c[3]}</span></div>`).join('')}</div>` :
+      done ? `<div class="card stack" style="max-width:560px"><h2>¡Terminaste el mazo!</h2><p>Te supiste ${fc.known} de ${fc.total} a la primera.</p><div class="row"><button class="btn primary" data-frestart>Otra vez</button><a class="btn" href="#practica">Ir a practicar</a></div></div>` :
+      `<div class="fc-stage"><p class="muted small">Tarjeta ${fc.i + 1} de ${fc.queue.length} · toca la tarjeta para voltearla</p>
+        <button class="fc" data-flip aria-live="polite"><span class="corner-k tag c">${LBL[cur[1]]}</span><span class="side">${fc.flipped ? 'Respuesta' : 'Pregunta'}</span>
+          <span class="front">${front}</span>${fc.flipped ? `<span class="back">${back}</span>` : ''}</button>
+        <div class="row" style="justify-content:center">${fc.flipped ? `<button class="btn" data-fagain>Repasar otra vez</button><button class="btn c" data-fknow>Me la sé</button>` : `<button class="btn primary" data-flip>Voltear</button>`}</div></div>`}
+    </section>`;
+  }
+  app.addEventListener('click', e => {
+    if (route.v !== 'tarjetas') return;
+    const t = e.target;
+    if (t.closest('[data-deck]')) { fc.deck = t.closest('[data-deck]').dataset.deck; fcStart(); viewTarjetas(); return; }
+    if (t.closest('[data-fdir]')) { fc.dir = t.closest('[data-fdir]').dataset.fdir; fc.flipped = false; viewTarjetas(); return; }
+    if (t.closest('[data-flist]')) { fc.list = !fc.list; viewTarjetas(); return; }
+    if (t.closest('[data-frestart]')) { fcStart(); viewTarjetas(); return; }
+    if (t.closest('[data-flip]')) { fc.flipped = !fc.flipped; viewTarjetas(); return; }
+    if (t.closest('[data-fknow]')) { fc.known++; fc.i++; fc.flipped = false; const r = t.getBoundingClientRect(); FX.burst(r.left + r.width / 2, r.top, 'good'); viewTarjetas(); return; }
+    if (t.closest('[data-fagain]')) { const c = fc.queue[fc.i]; fc.queue.splice(Math.min(fc.queue.length, fc.i + 4), 0, c); fc.i++; fc.flipped = false; viewTarjetas(); return; }
+  });
+
+  /* ---------- práctica ---------- */
+  const TOPICS = ['valencia', 'radio', 'ei', 'ea', 'en', 'metal', 'mix'];
+  const pr = { topics: ['radio'], n: 12, origin: 'mix', qs: [], i: 0, ans: null, sel: [], results: [], hint: false, running: false };
+  function prSetup() {
+    setC(pr.topics.length === 1 ? pr.topics[0] : 'mix');
+    const nw = Object.keys(store.wrong).length;
+    const nb = ENGINE.BOOK.filter(q => pr.topics.includes(q.topic)).length;
+    app.innerHTML = `<section class="view"><div class="stack" style="gap:8px"><h1>Práctica</h1><p class="muted">Responde tocando. Cada pregunta se corrige con la explicación y el patrón que se aplica.</p></div>
+      <div class="card setup">
+        <div><span class="field-l">Temas</span><div class="chips" style="flex-wrap:wrap">${TOPICS.map(t => `<button class="chip" style="--k:${cv(t)}" data-topic="${t}" aria-pressed="${pr.topics.includes(t)}"><i></i>${LBL[t]}</button>`).join('')}</div></div>
+        <div class="row" style="gap:24px;align-items:flex-start">
+          <div><span class="field-l">Preguntas</span><div class="seg">${[8, 12, 20].map(n => `<button data-n="${n}" aria-pressed="${pr.n === n}">${n}</button>`).join('')}</div></div>
+          <div><span class="field-l">De dónde salen</span><div class="seg">${[['mix', 'Mezcladas'], ['libro', 'Libro y clase'], ['gen', 'Nuevas']].map(([k, n]) => `<button data-origin="${k}" aria-pressed="${pr.origin === k}">${n}</button>`).join('')}</div></div>
+        </div>
+        <p class="small muted">${pr.origin === 'mix' ? 'Más o menos un tercio sale de tu libro y de los ejemplos de clase; el resto son ejercicios nuevos del mismo tipo.' : pr.origin === 'libro' ? `Hay ${nb} ejercicios del libro y de clase en ${pr.topics.length > 1 ? 'estos temas' : 'este tema'}.` : 'Ejercicios nuevos cada vez, con elementos reales de la tabla.'}</p>
+        <div class="row"><button class="btn c" data-go ${pr.topics.length ? '' : 'disabled'}>Empezar</button>${nw ? `<button class="btn" data-review>Repasar mis errores (${nw})</button>` : ''}</div>
+      </div>
+      <div class="card stack"><h3>Los ejercicios de tu práctica</h3><p class="small">Página 147 y 148: 5.51 a 5.74 · Página 152 y 153: 5.83, 5.84, 5.99 a 5.108 y 5.113 a 5.116 · Página 287: 10.23, 10.24, 10.27 y 10.28. Más ${ENGINE.BOOK.filter(q => q.src === 'clase').length} ejemplos de clase.</p></div>
+    </section>`;
+  }
+  function startRound(list) {
+    pr.qs = list; pr.i = 0; pr.results = []; pr.ans = null; pr.sel = []; pr.hint = false; pr.running = true;
+    location.hash = '#practica'; viewPractica();
+  }
+  function sphereSvg(q) {
+    const W = 560, H = 170, n = q.spheres.length, cw = W / n;
+    return `<svg class="spheres" viewBox="0 0 ${W} ${H}" role="img" aria-label="Esferas A a D">
+      <defs><radialGradient id="sg-${q.color}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="${q.color === 'blue' ? '#8fa8ff' : '#ff9b7a'}"/><stop offset="1" stop-color="${q.color === 'blue' ? '#2b3f9e' : '#b8361c'}"/></radialGradient></defs>
+      ${q.spheres.map(([L, s], i) => { const r = s * 62, cx = cw * i + cw / 2, cy = 76; return `<ellipse cx="${cx}" cy="${cy + r + 4}" rx="${r * .8}" ry="5" fill="currentColor" opacity=".12"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#sg-${q.color})"/><text x="${cx}" y="${H - 4}" text-anchor="middle" font-weight="700" font-size="18" fill="currentColor">${L}</text>`; }).join('')}
+    </svg>`;
+  }
+  function viewPractica() {
+    if (!pr.running) return prSetup();
+    if (pr.i >= pr.qs.length) return prResults();
+    const q = pr.qs[pr.i];
+    setC(q.topic === 'mix' ? 'mix' : q.topic);
+    FX.setTrend(q.topic);
+    const answered = pr.ans !== null;
+    const src = q.src === 'libro' ? `Libro ${q.id} · ${q.ref.replace('Libro, ', '')}` : q.src === 'clase' ? q.ref : 'Ejercicio nuevo';
+    let body = '';
+    if (q.kind === 'pick') body = `<div class="opts els">${q.choices.map(s => { const e = BY[s]; const cls = answered ? (s === q.answer ? ' ok' : s === pr.ans ? ' no' : '') : ''; return `<button class="opt etile${cls}" data-a="${s}" ${answered ? 'disabled' : ''}><b>${s}</b><span>${e.name}</span></button>`; }).join('')}</div>`;
+    else if (q.kind === 'order') {
+      const slots = q.answer.map((_, i) => { const s = pr.sel[i]; const st = answered ? (pr.ans[i] === q.answer[i] ? ' ok' : ' no') : s ? ' f' : ''; return `<button class="slot${st}" data-slot="${i}" ${answered ? 'disabled' : ''}><small>${i + 1}</small>${s || ''}</button>`; });
+      body = `<p class="small muted">Toca los elementos en orden ${q.dirLabel}. Toca una casilla para quitarla.</p><div class="slots">${slots.join(`<span class="sep">${q.dirLabel.startsWith('de menor') ? '&lt;' : '&gt;'}</span>`)}</div>
+        <div class="opts els">${q.choices.map(s => `<button class="opt etile" data-o="${s}" ${answered || pr.sel.includes(s) ? 'disabled' : ''}><b>${s}</b><span>${BY[s].name}</span></button>`).join('')}</div>
+        ${answered ? '' : `<div class="row"><button class="btn c" data-check ${pr.sel.length === q.answer.length ? '' : 'disabled'}>Comprobar</button></div>`}`;
+    } else if (q.kind === 'sphere') {
+      body = sphereSvg(q) + `<div class="opts nums" style="grid-template-columns:repeat(4,minmax(0,1fr))">${q.choices.map(c => { const cls = answered ? (c === q.answer ? ' ok' : c === pr.ans ? ' no' : '') : ''; return `<button class="opt${cls}" data-a="${c}" ${answered ? 'disabled' : ''}>${c}</button>`; }).join('')}</div>`;
+    } else {
+      const cls = q.kind === 'num' ? 'nums' : q.choices.some(c => String(c).length > 28) ? 'text' : '';
+      body = `<div class="opts ${cls}">${q.choices.map(c => { const k = answered ? (c === q.answer ? ' ok' : c === pr.ans ? ' no' : '') : ''; return `<button class="opt${k}" data-a="${c}" ${answered ? 'disabled' : ''}>${c}</button>`; }).join('')}</div>`;
+    }
+    let fb = '';
+    if (answered) {
+      const ok = isOk(q, pr.ans);
+      const ansTxt = q.kind === 'order' ? q.answer.join(q.dirLabel.startsWith('de menor') ? ' < ' : ' > ') : q.kind === 'pick' ? `${BY[q.answer].name} (${q.answer})` : q.answer;
+      fb = `<div class="fbk${ok ? '' : ' no'}" aria-live="polite"><h3>${ok ? '¡Correcto!' : 'La respuesta es: ' + ansTxt}</h3><p>${q.explain}</p>${q.note ? `<p><b>Nota:</b> ${q.note}</p>` : ''}${q.data ? `<p class="dat">Datos: ${q.data}</p>` : ''}${q.pattern ? `<p class="pat"><b>Patrón:</b> ${q.pattern}</p>` : ''}</div>
+        <div class="row"><button class="btn primary" data-next>${pr.i + 1 < pr.qs.length ? 'Siguiente' : 'Ver resultados'}</button></div>`;
+    }
+    app.innerHTML = `<section class="view"><div class="card q-card">
+      <div class="q-top"><span class="tag c">${LBL[q.topic]}</span><span class="tag">${src}</span><span class="small muted">${pr.i + 1} de ${pr.qs.length}</span></div>
+      <div class="pbar"><i style="width:${pr.i / pr.qs.length * 100}%"></i></div>
+      <p class="q-text">${q.prompt}</p>
+      ${q.cfgs ? `<div class="cfgs">${q.cfgs.map((c, i) => `<span>${'XYZ'[i]} = ${c}</span>`).join('')}</div>` : ''}
+      ${body}
+      ${!answered ? (pr.hint ? `<p class="hint"><b>Pista:</b> ${q.hint}</p>` : `<div><button class="btn" data-hint>Pista</button></div>`) : ''}
+      ${fb}
+    </div><div class="row"><button class="btn" data-quit>Salir de la ronda</button></div></section>`;
+  }
+  const isOk = (q, a) => q.kind === 'order' ? a.join() === q.answer.join() : String(a) === String(q.answer);
+  function answer(a, el) {
+    const q = pr.qs[pr.i]; pr.ans = a;
+    const ok = isOk(q, a);
+    pr.results.push({ q, ok, a });
+    const tp = store.topics[q.topic] || (store.topics[q.topic] = { ok: 0, n: 0 }); tp.n++; if (ok) tp.ok++;
+    if (ok) delete store.wrong[q.id]; else store.wrong[q.id] = q.raw;
+    save();
+    const r = el ? el.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 2, width: 0, height: 0 };
+    FX.burst(r.left + r.width / 2, r.top + r.height / 2, ok ? 'good' : 'bad');
+    viewPractica();
+    app.querySelector('.fbk')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  function prResults() {
+    const ok = pr.results.filter(r => r.ok).length, n = pr.results.length;
+    setC('mix');
+    const bad = pr.results.filter(r => !r.ok);
+    app.innerHTML = `<section class="view"><div class="card stack" style="gap:16px"><h1>Resultado</h1><div class="row" style="gap:20px;align-items:end"><span class="score">${ok}/${n}</span><p class="muted">${ok === n ? '¡Perfecto! Te sabes este tema.' : ok / n >= .75 ? 'Muy bien. Revisa las que fallaste.' : 'Vuelve a leer la teoría del tema y repite las que fallaste.'}</p></div>
+      <div class="row">${bad.length ? '<button class="btn c" data-redo>Repetir las que fallé</button>' : ''}<button class="btn primary" data-go>Nueva ronda</button><button class="btn" data-setup>Cambiar temas</button></div></div>
+      <div class="res-list">${pr.results.map(r => `<div class="res${r.ok ? '' : ' no'}"><span class="k">${r.ok ? '✓' : '✗'}</span><div><p>${r.q.prompt}</p><p class="small muted">${r.ok ? '' : 'Tu respuesta: ' + (Array.isArray(r.a) ? r.a.join(', ') : r.a) + ' · '}Correcta: ${Array.isArray(r.q.answer) ? r.q.answer.join(', ') : r.q.answer}</p></div></div>`).join('')}</div></section>`;
+  }
+  app.addEventListener('click', e => {
+    const st = e.target.closest('[data-start]');
+    if (st) { e.preventDefault(); pr.topics = [st.dataset.start]; pr.origin = 'mix'; startRound(ENGINE.round(pr.topics, pr.n, pr.origin)); return; }
+    if (e.target.closest('[data-review]')) { const raws = Object.values(store.wrong).slice(0, 20); startRound(raws.sort(() => Math.random() - .5).map(ENGINE.build)); return; }
+    if (route.v !== 'practica') return;
+    const t = e.target;
+    const tp = t.closest('[data-topic]');
+    if (tp) { const k = tp.dataset.topic; pr.topics = pr.topics.includes(k) ? pr.topics.filter(x => x !== k) : pr.topics.concat(k); prSetup(); return; }
+    if (t.closest('[data-n]')) { pr.n = +t.closest('[data-n]').dataset.n; prSetup(); return; }
+    if (t.closest('[data-origin]')) { pr.origin = t.closest('[data-origin]').dataset.origin; prSetup(); return; }
+    if (t.closest('[data-go]')) { if (pr.topics.length) startRound(ENGINE.round(pr.topics, pr.n, pr.origin)); return; }
+    if (t.closest('[data-setup]')) { pr.running = false; prSetup(); return; }
+    if (t.closest('[data-quit]')) { pr.running = false; prSetup(); return; }
+    if (t.closest('[data-redo]')) { startRound(pr.results.filter(r => !r.ok).map(r => ENGINE.build(r.q.raw))); return; }
+    if (t.closest('[data-hint]')) { pr.hint = true; viewPractica(); return; }
+    if (t.closest('[data-next]')) { pr.i++; pr.ans = null; pr.sel = []; pr.hint = false; viewPractica(); scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    const a = t.closest('[data-a]'); if (a && pr.ans === null) { answer(a.dataset.a, a); return; }
+    const o = t.closest('[data-o]'); if (o) { const q = pr.qs[pr.i]; if (pr.sel.length < q.answer.length) pr.sel.push(o.dataset.o); viewPractica(); return; }
+    const sl = t.closest('[data-slot]'); if (sl) { pr.sel.splice(+sl.dataset.slot, 1); viewPractica(); return; }
+    if (t.closest('[data-check]')) { answer(pr.sel.slice(), t.closest('[data-check]')); return; }
+  });
+
+  /* ---------- rutas ---------- */
+  const route = { v: 'inicio' };
+  function setC(t) { document.body.style.setProperty('--c', t === 'mix' ? 'var(--c-mix)' : cv(t)); FX.setTrend(t); }
+  function go() {
+    const h = (location.hash || '#inicio').slice(1);
+    const [v, sub] = h.split(/-(.+)/);
+    route.v = ['inicio', 'teoria', 'tarjetas', 'practica'].includes(v) ? v : 'inicio';
+    document.querySelectorAll('.nav a').forEach(a => a.setAttribute('aria-current', a.dataset.v === route.v ? 'page' : 'false'));
+    if (route.v === 'inicio') viewInicio();
+    else if (route.v === 'teoria') viewTeoria(sub || thSub);
+    else if (route.v === 'tarjetas') viewTarjetas();
+    else viewPractica();
+  }
+  addEventListener('hashchange', () => { go(); scrollTo(0, 0); });
+  const fxb = document.getElementById('fxToggle');
+  fxb.setAttribute('aria-pressed', String(FX.on));
+  fxb.addEventListener('click', () => { const v = fxb.getAttribute('aria-pressed') !== 'true'; fxb.setAttribute('aria-pressed', String(v)); FX.setOn(v); });
+  go();
+}
+
+</script>
+
+</body>
+</html>
