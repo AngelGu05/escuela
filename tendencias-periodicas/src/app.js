@@ -177,7 +177,7 @@
       <div class="grid3">
         <a class="go" href="#teoria" style="--k:var(--c-radio)"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>Teoría</h3><p class="muted">Cada tendencia por separado y al final todas comparadas.</p></a>
         <a class="go" href="#tarjetas" style="--k:var(--c-ea)"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>Tarjetas</h3><p class="muted">${CARDS.length} tarjetas: definiciones, direcciones y excepciones.</p></a>
-        <a class="go" href="#practica" style="--k:var(--c-en)"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>Práctica</h3><p class="muted">${ENGINE.BOOK.length} ejercicios del libro y de clase, más ejercicios nuevos sin fin.</p></a>
+        <a class="go" href="#practica" style="--k:var(--c-en)"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>Práctica</h3><p class="muted">Los ejercicios de tu práctica y ejercicios nuevos sin fin.</p></a>
       </div>
     </section>`;
   }
@@ -209,13 +209,13 @@
   function classEx(t) {
     const list = ENGINE.BOOK.filter(q => q.src === 'clase' && q.topic === t);
     if (!list.length) return '';
-    return `<div class="stack"><h3>Ejemplos de clase</h3><p class="muted small">Toca tu respuesta. Son los ejemplos de la PPT${t === 'ea' ? ' y de la hoja de afinidad electrónica' : ''}.</p>
-      <div class="grid2">${list.map(q => `<div class="ex" data-ex="${q.id}"><span class="tag">${q.ref}</span><p class="q">${q.q}</p><div class="row">${q.opts.map(s => `<button class="btn" data-exs="${s}">${BY[s].name} (${s})</button>`).join('')}</div><div class="fb" hidden></div></div>`).join('')}</div></div>`;
+    return `<div class="stack"><h3>Ejemplos para practicar</h3><p class="muted small">Toca tu respuesta.</p>
+      <div class="grid2">${list.map(q => `<div class="ex" data-ex="${q.id}"><p class="q">${q.q}</p><div class="row">${q.opts.map(s => `<button class="btn" data-exs="${s}">${BY[s].name} (${s})</button>`).join('')}</div><div class="fb" hidden></div></div>`).join('')}</div></div>`;
   }
   function bookList(t) {
     const ids = ENGINE.BOOK.filter(q => q.src === 'libro' && q.topic === t).map(q => q.id.replace(/[a-eXYZ]+$/, ''));
     const u = [...new Set(ids)];
-    return u.length ? `<p class="small muted">Del libro en la práctica: ${u.join(', ')}.</p>` : '';
+    return '';
   }
   const TH = {
     valencia: () => `
@@ -224,7 +224,7 @@
       <div class="rules">${rule('↓', 'En un grupo (columna)', 'Permanece igual', 'Todos los de una familia tienen los mismos electrones de valencia. Por eso se parecen: el Li, Na y K tienen 1 cada uno.')}${rule('→', 'En un periodo (fila)', 'Aumenta de 1 a 8', 'Cada paso a la derecha agrega un electrón al mismo nivel: Na tiene 1, Mg 2, Al 3… hasta Ar con 8.')}</div>
       <div class="grid2"><div class="card stack"><h3>Cómo contarlos</h3><ol class="steps"><li>Busca la familia A del elemento (1A a 8A).</li><li>Ese número es la cantidad de electrones de valencia. Ejemplo: el Se está en la 6A → 6.</li><li>Los dos primeros van en el orbital s y el resto en p: familia 6A = ns²np⁴, donde n es el periodo.</li></ol>
         <div class="tbl"><table><thead><tr><th>Familia</th><th>Valencia</th><th>Configuración</th></tr></thead><tbody>${[1, 2, 13, 14, 15, 16, 17, 18].map(g => `<tr><td>${ENGINE.famLabel(g)}</td><td>${g <= 2 ? g : g - 10}</td><td>${ENGINE.VC[(g <= 2 ? g : g - 10) - 1]}</td></tr>`).join('')}</tbody></table></div></div>
-        <div class="card stack"><h3>Ejemplo de clase: grupo 13</h3><p class="muted small">Todos terminan en ns²np¹: 3 electrones de valencia. Cambia el nivel (n), no la cantidad.</p>
+        <div class="card stack"><h3>Ejemplo: grupo 13</h3><p class="muted small">Todos terminan en ns²np¹: 3 electrones de valencia. Cambia el nivel (n), no la cantidad.</p>
         <div class="tbl"><table><thead><tr><th>Elemento</th><th>Configuración</th><th>Valencia</th></tr></thead><tbody>${['B', 'Al', 'Ga', 'In', 'Tl'].map(s => `<tr><td><b>${s}</b></td><td>${ENGINE.config(BY[s].z)}</td><td>${BY[s].period}s²${BY[s].period}p¹</td></tr>`).join('')}</tbody></table></div>
         <div class="note"><b>Fíjate:</b> los electrones d y f del Ga, In y Tl no cuentan como de valencia: no están en el nivel más externo. El helio es la excepción del grupo 8A: tiene solo 2 (1s²).</div></div></div>
       <div class="card stack"><h3>Encontrar la familia con la configuración</h3><ul class="clean"><li>Termina en <b>s</b>: la familia es el número de electrones s (4s¹ → 1A).</li><li>Termina en <b>p</b>: familia = 12 + electrones p (5p⁴ → 16, es decir 6A).</li><li>Termina en <b>d</b>: es de transición (familia B): familia = 2 + electrones d (3d⁵ → 7, es decir 7B).</li></ul>${bookList('valencia')}</div>`,
@@ -234,7 +234,7 @@
       <div class="rules">${rule('↓', 'En un grupo (columna)', 'Aumenta hacia abajo', 'Hay más niveles de energía: los electrones de valencia quedan más lejos del núcleo. El Cs es mucho más grande que el Li.')}${rule('→', 'En un periodo (fila)', 'Disminuye hacia la derecha', 'Aumentan los protones, el núcleo atrae más fuerte a los electrones de valencia y los acerca. El Na es más grande que el Cl.')}</div>
       <div class="grid2"><div class="card stack"><h3>Periodo 3: se encoge hacia la derecha</h3>${bars('radio', ['Na', 'Mg', 'Al', 'Si', 'P', 'S', 'Cl', 'Ar'])}<p class="small muted">Radio calculado en picómetros (pm), aproximado.</p></div>
         <div class="card stack"><h3>Grupo 1: crece hacia abajo</h3>${bars('radio', ['Li', 'Na', 'K', 'Rb', 'Cs'])}
-        <div class="note"><b>Ejemplo de la PPT:</b> Li (1s²2s¹), C (1s²2s²2p²) y Ne (1s²2s²2p⁶) usan el mismo nivel 2, pero el Ne tiene 10 protones y el Li solo 3. El Ne jala más y es el más pequeño.</div></div></div>
+        <div class="note"><b>Ejemplo:</b> Li (1s²2s¹), C (1s²2s²2p²) y Ne (1s²2s²2p⁶) usan el mismo nivel 2, pero el Ne tiene 10 protones y el Li solo 3. El Ne jala más y es el más pequeño.</div></div></div>
       ${classEx('radio')}
       <div class="card stack"><h3>Cómo resolver "¿cuál es más grande?"</h3><ol class="steps"><li>Ubica el periodo (fila) y el grupo (columna) de cada uno.</li><li>Mismo grupo: el de <b>más abajo</b> es el más grande.</li><li>Mismo periodo: el de <b>más a la izquierda</b> es el más grande.</li><li>Ni lo uno ni lo otro: el que esté más abajo y a la izquierda gana. El más grande de todos está abajo a la izquierda (Cs, Fr) y el más pequeño arriba a la derecha (He).</li></ol>${bookList('radio')}</div>`,
     ei: () => `
@@ -244,7 +244,7 @@
       <div class="grid2"><div class="card stack"><h3>Periodo 2: sube hacia la derecha</h3>${bars('ei', ['Li', 'Be', 'B', 'C', 'N', 'O', 'F', 'Ne'])}<p class="small muted">kJ/mol. Mira el N y el O: es la pequeña excepción de abajo.</p></div>
         <div class="card stack"><h3>Grupo 1: baja hacia abajo</h3>${bars('ei', ['Li', 'Na', 'K', 'Rb', 'Cs'])}
         <div class="note"><b>Segunda, tercera…</b> Después de sacar el primer electrón, el ion queda positivo y atrae más a los que quedan. Por eso siempre I₁ &lt; I₂ &lt; I₃ &lt; …</div></div></div>
-      <div class="card stack"><h3>Fíjate</h3><ul class="clean"><li>El H y el He tienen energías de ionización altas. El <b>He</b> tiene la más alta de toda la tabla.</li><li>Los <b>gases nobles</b> tienen las más altas de cada periodo: su configuración electrónica es muy estable.</li><li>Los <b>metales</b> tienen energías bajas: pierden electrones con facilidad. Los no metales, altas.</li><li>Excepciones pequeñas: el N tiene un poco más que el O, y el P un poco más que el S (subnivel p semilleno). En los ejercicios del libro usa la tendencia general.</li></ul></div>
+      <div class="card stack"><h3>Fíjate</h3><ul class="clean"><li>El H y el He tienen energías de ionización altas. El <b>He</b> tiene la más alta de toda la tabla.</li><li>Los <b>gases nobles</b> tienen las más altas de cada periodo: su configuración electrónica es muy estable.</li><li>Los <b>metales</b> tienen energías bajas: pierden electrones con facilidad. Los no metales, altas.</li><li>Excepciones pequeñas: el N tiene un poco más que el O, y el P un poco más que el S (subnivel p semilleno). En los ejercicios se usa la tendencia general.</li></ul></div>
       ${classEx('ei')}
       <div class="card stack"><h3>Cómo resolver</h3><ol class="steps"><li>Ubica periodo y grupo de cada elemento.</li><li>Mismo grupo: el de <b>más arriba</b> tiene la mayor energía de ionización.</li><li>Mismo periodo: el de <b>más a la derecha</b> tiene la mayor.</li><li>"Pierde un electrón más fácilmente" = <b>menor</b> energía de ionización.</li></ol>${bookList('ei')}</div>`,
     ea: () => `
@@ -265,13 +265,13 @@
       <div class="rules">${rule('→', 'En un periodo (fila)', 'Aumenta hacia la derecha', 'Hay más protones que atraen con más fuerza a los electrones compartidos.')}${rule('↓', 'En un grupo (columna)', 'Disminuye hacia abajo', 'Los electrones de valencia están más lejos del núcleo y los atrae menos.')}</div>
       <div class="grid2"><div class="card stack"><h3>Escala de Pauling</h3><ul class="clean"><li>Linus Pauling hizo la escala.</li><li>El <b>flúor</b> es el más electronegativo: <b>4,0</b>.</li><li>El <b>cesio</b> tiene el valor más bajo: <b>0,7</b>.</li><li>Los no metales tienen electronegatividades más altas que los metales.</li><li>Los <b>gases nobles no tienen</b> electronegatividad: no suelen formar enlaces.</li></ul></div>
         <div class="card stack"><h3>Periodo 2</h3>${bars('en', ['Li', 'Be', 'B', 'C', 'N', 'O', 'F'])}</div></div>
-      <div class="card stack"><h3>Para qué sirve (pág. 287)</h3><p>La diferencia de electronegatividad entre dos átomos dice qué tipo de enlace forman:</p>
-        <div class="tbl"><table class="stk"><thead><tr><th>Diferencia</th><th>Tipo de enlace</th><th>Ejemplo del libro</th></tr></thead><tbody>
+      <div class="card stack"><h3>Para qué sirve</h3><p>La diferencia de electronegatividad entre dos átomos dice qué tipo de enlace forman:</p>
+        <div class="tbl"><table class="stk"><thead><tr><th>Diferencia</th><th>Tipo de enlace</th><th>Ejemplo</th></tr></thead><tbody>
         <tr><td data-l="Diferencia">0,0 a 0,4</td><td data-l="Enlace">Covalente no polar</td><td data-l="Ejemplo">N y N: 3,0 − 3,0 = 0,0</td></tr>
         <tr><td data-l="Diferencia">0,5 a 1,8</td><td data-l="Enlace">Covalente polar</td><td data-l="Ejemplo">As y Cl: 3,0 − 2,0 = 1,0</td></tr>
         <tr><td data-l="Diferencia">1,9 a 3,3</td><td data-l="Enlace">Iónico</td><td data-l="Ejemplo">K y O: 3,5 − 0,8 = 2,7</td></tr></tbody></table></div></div>
       ${classEx('en')}
-      <div class="card stack"><h3>Cómo resolver (10.23 a 10.28)</h3><ol class="steps"><li>"De B a F": mismo periodo, vas a la derecha → <b>aumenta</b>.</li><li>"De Mg a Ba": mismo grupo, vas hacia abajo → <b>disminuye</b>.</li><li>Para ordenar en orden ascendente: el más abajo a la izquierda va primero y el F (o el más arriba a la derecha) al final.</li></ol>${bookList('en')}</div>`,
+      <div class="card stack"><h3>Cómo resolver</h3><ol class="steps"><li>"De B a F": mismo periodo, vas a la derecha → <b>aumenta</b>.</li><li>"De Mg a Ba": mismo grupo, vas hacia abajo → <b>disminuye</b>.</li><li>Para ordenar en orden ascendente: el más abajo a la izquierda va primero y el F (o el más arriba a la derecha) al final.</li></ol>${bookList('en')}</div>`,
     metal: () => `
       <div class="th-head"><div><h2>Carácter metálico</h2><p class="def">Un elemento con carácter metálico es uno que <b>pierde sus electrones de valencia con facilidad</b> y forma iones positivos.</p>
         <p class="muted" style="margin-top:10px">Los metales "regalan" electrones fácilmente. Cuanto más fácil los pierde, más metálico es. Por eso va al revés que la energía de ionización.</p></div>${miniMap('metal')}</div>
@@ -279,17 +279,17 @@
       <div class="grid2"><div class="card stack"><h3>Periodo 3, de más a menos metálico</h3><div class="pills">${['Na', 'Mg', 'Al', 'Si', 'P', 'S', 'Cl', 'Ar'].map(s => `<span class="pill" style="--k:color-mix(in oklab, var(--c-metal) ${Math.round(10 + level(BY[s], 'metal') * 90)}%, var(--muted))">${s} · ${BY[s].tipo}</span>`).join('')}</div>
         <p>El sodio pierde electrones más fácil y es el más metálico; el argón tiene el menor carácter metálico.</p></div>
         <div class="card stack"><h3>Metales, no metales y metaloides</h3><ul class="clean"><li><b>Metales</b> (lado izquierdo y centro): forman iones positivos con facilidad.</li><li><b>No metales</b> (lado derecho): tienen energías de ionización y electronegatividades altas; son solo cerca del 20 % de los elementos.</li><li><b>Metaloides</b> (en la escalera: B, Si, Ge, As, Sb, Te): pierden electrones, pero no tan fácil como los metales.</li></ul>
-        <div class="note"><b>Participa 5.18:</b> ¿por qué el Mg es más metálico que el Al? Están en el periodo 3 y el Mg está a la izquierda: tiene menos protones, retiene menos sus electrones de valencia y los pierde más fácil.</div></div></div>
+        <div class="note"><b>Pregunta:</b> ¿por qué el Mg es más metálico que el Al? Están en el periodo 3 y el Mg está a la izquierda: tiene menos protones, retiene menos sus electrones de valencia y los pierde más fácil.</div></div></div>
       ${classEx('metal')}
       <div class="card stack"><h3>Cómo resolver</h3><ol class="steps"><li>Ubica periodo y grupo.</li><li>Mismo grupo: el de <b>más abajo</b> es más metálico.</li><li>Mismo periodo: el de <b>más a la izquierda</b> es más metálico.</li><li>Truco: más metálico = menor energía de ionización.</li></ol>${bookList('metal')}</div>`,
     basico: () => `
       <div class="th-head"><div><h2>Lo básico de la tabla</h2><p class="def">Cada propiedad periódica <b>aumenta o disminuye</b> a lo largo de un periodo y a lo largo de un grupo. Para entender por qué, solo necesitas dos ideas.</p></div>${miniMap('valencia')}</div>
       <div class="grid2"><div class="card stack"><h3>Periodo</h3><p>Es una <b>hilera horizontal</b> (fila). Hay 7. El número del periodo dice cuántos niveles de energía tiene el átomo.</p></div>
-        <div class="card stack"><h3>Grupo o familia</h3><p>Es una <b>hilera vertical</b> (columna). La IUPAC las numera del 1 al 18; el libro también usa la notación A/B (1A, 2A, 3A–8A para los representativos y B para los de transición).</p></div></div>
+        <div class="card stack"><h3>Grupo o familia</h3><p>Es una <b>hilera vertical</b> (columna). La IUPAC las numera del 1 al 18; también se usa la notación A/B (1A, 2A, 3A–8A para los representativos y B para los de transición).</p></div></div>
       <div class="card tint stack"><h3>Las dos causas de todas las tendencias</h3>
         <div class="rules">${rule('→', 'Moverse en un periodo', 'Más protones, mismo nivel', 'El núcleo tiene más carga positiva y atrae más fuerte a los electrones de valencia, que siguen en el mismo nivel. El átomo se encoge y se aferra a sus electrones.')}${rule('↓', 'Bajar en un grupo', 'Más niveles de energía', 'Los electrones de valencia quedan cada vez más lejos del núcleo. El átomo crece y sus electrones están menos sujetos.')}</div>
         <p>Con estas dos ideas puedes deducir cualquier tendencia sin memorizarla.</p></div>
-      <div class="grid2"><div class="card stack"><h3>Elementos representativos</h3><p>Las tendencias del libro (Tabla 5.4) son para los <b>elementos representativos</b>: los de los bloques s y p, es decir las familias 1A–8A. En los metales de transición (bloque d) las reglas no siempre se cumplen igual.</p></div>
+      <div class="grid2"><div class="card stack"><h3>Elementos representativos</h3><p>Estas tendencias son para los <b>elementos representativos</b>: los de los bloques s y p, es decir las familias 1A–8A. En los metales de transición (bloque d) las reglas no siempre se cumplen igual.</p></div>
         <div class="card stack"><h3>Las tendencias que vas a estudiar</h3><ul class="clean">${TR.map(t => `<li><a href="#teoria-${t}">${LBL[t]}</a></li>`).join('')}</ul></div></div>`,
     comparar: () => `
       <div class="th-head" style="--c:var(--ink)"><div><h2 style="color:var(--ink)">Todas las tendencias juntas</h2><p class="def">Hay dos grupos: <b>radio y carácter metálico</b> crecen hacia <b>abajo y a la izquierda</b>. <b>Ionización, afinidad y electronegatividad</b> crecen hacia <b>arriba y a la derecha</b>.</p></div>
@@ -441,12 +441,11 @@
         <div><span class="field-l">Temas</span><div class="chips" style="flex-wrap:wrap">${TOPICS.map(t => `<button class="chip" style="--k:${cv(t)}" data-topic="${t}" aria-pressed="${pr.topics.includes(t)}"><i></i>${LBL[t]}</button>`).join('')}</div></div>
         <div class="row" style="gap:24px;align-items:flex-start">
           <div><span class="field-l">Preguntas</span><div class="seg">${[8, 12, 20].map(n => `<button data-n="${n}" aria-pressed="${pr.n === n}">${n}</button>`).join('')}</div></div>
-          <div><span class="field-l">De dónde salen</span><div class="seg">${[['mix', 'Mezcladas'], ['libro', 'Libro y clase'], ['gen', 'Nuevas']].map(([k, n]) => `<button data-origin="${k}" aria-pressed="${pr.origin === k}">${n}</button>`).join('')}</div></div>
+          <div><span class="field-l">De dónde salen</span><div class="seg">${[['mix', 'Mezcladas'], ['libro', 'De tu práctica'], ['gen', 'Nuevas']].map(([k, n]) => `<button data-origin="${k}" aria-pressed="${pr.origin === k}">${n}</button>`).join('')}</div></div>
         </div>
-        <p class="small muted">${pr.origin === 'mix' ? 'Más o menos un tercio sale de tu libro y de los ejemplos de clase; el resto son ejercicios nuevos del mismo tipo.' : pr.origin === 'libro' ? `Hay ${nb} ejercicios del libro y de clase en ${pr.topics.length > 1 ? 'estos temas' : 'este tema'}.` : 'Ejercicios nuevos cada vez, con elementos reales de la tabla.'}</p>
+        <p class="small muted">${pr.origin === 'mix' ? 'Más o menos un tercio son ejercicios de tu práctica; el resto son ejercicios nuevos del mismo tipo.' : pr.origin === 'libro' ? `Hay ${nb} ejercicios de tu práctica en ${pr.topics.length > 1 ? 'estos temas' : 'este tema'}.` : 'Ejercicios nuevos cada vez, con elementos reales de la tabla.'}</p>
         <div class="row"><button class="btn c" data-go ${pr.topics.length ? '' : 'disabled'}>Empezar</button>${nw ? `<button class="btn" data-review>Repasar mis errores (${nw})</button>` : ''}</div>
-      </div>
-      <div class="card stack"><h3>Los ejercicios de tu práctica</h3><p class="small">Página 147 y 148: 5.51 a 5.74 · Página 152 y 153: 5.83, 5.84, 5.99 a 5.108 y 5.113 a 5.116 · Página 287: 10.23, 10.24, 10.27 y 10.28. Más ${ENGINE.BOOK.filter(q => q.src === 'clase').length} ejemplos de clase.</p></div>`);
+      </div>`);
   }
   function startRound(list) {
     pr.qs = list; pr.i = 0; pr.results = []; pr.ans = null; pr.sel = []; pr.hint = false; pr.running = true;
@@ -466,7 +465,7 @@
     setC(q.topic === 'mix' ? 'mix' : q.topic);
     FX.setTrend(q.topic);
     const answered = pr.ans !== null;
-    const src = q.src === 'libro' ? `Libro ${q.id} · ${q.ref.replace('Libro, ', '')}` : q.src === 'clase' ? q.ref : 'Ejercicio nuevo';
+    const src = q.src === 'libro' ? `Ejercicio ${q.id}` : q.src === 'clase' ? 'Ejemplo' : 'Ejercicio nuevo';
     let body = '';
     if (q.kind === 'pick') body = `<div class="opts els">${q.choices.map(s => { const e = BY[s]; const cls = answered ? (s === q.answer ? ' ok' : s === pr.ans ? ' no' : '') : ''; return `<button class="opt etile${cls}" data-a="${s}" ${answered ? 'disabled' : ''}><b>${s}</b><span>${e.name}</span></button>`; }).join('')}</div>`;
     else if (q.kind === 'order') {

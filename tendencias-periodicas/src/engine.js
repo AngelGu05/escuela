@@ -273,8 +273,8 @@ const ENGINE = (() => {
   [['a', 'Br', 'I', 'Br'], ['b', 'Mg', 'Sr', 'Mg'], ['c', 'Si', 'P', 'P'], ['d', 'I', 'Xe', 'Xe']].forEach(([l, x, y, a]) => pk('5.63' + l, P148, 'ei', 'mayor', [x, y], a, { q: `¿Cuál tiene mayor energía de ionización: ${x} o ${y}?` }));
   [['a', 'O', 'Ne', 'Ne'], ['b', 'K', 'Br', 'Br'], ['c', 'Ca', 'Ba', 'Ca'], ['d', 'N', 'Ne', 'Ne']].forEach(([l, x, y, a]) => pk('5.64' + l, P148, 'ei', 'mayor', [x, y], a, { q: `¿Cuál tiene mayor energía de ionización: ${x} o ${y}?` }));
   [['5.65a', ['F', 'Cl', 'Br'], ['Br', 'Cl', 'F']], ['5.65b', ['Na', 'Cl', 'Al'], ['Na', 'Al', 'Cl']], ['5.65c', ['Na', 'K', 'Cs'], ['Cs', 'K', 'Na']], ['5.65d', ['As', 'Ca', 'Br'], ['Ca', 'As', 'Br']],
-   ['5.66a', ['O', 'N', 'C'], ['C', 'N', 'O'], 'Ojo: en los datos reales el N (1402) tiene un poco más que el O (1314) porque su subnivel 2p está semilleno. En el examen usa la tendencia general, como aquí.'],
-   ['5.66b', ['S', 'P', 'Cl'], ['P', 'S', 'Cl'], 'Ojo: en los datos reales el P (1012) tiene un poco más que el S (1000) porque su subnivel 3p está semilleno. En el examen usa la tendencia general, como aquí.'],
+   ['5.66a', ['O', 'N', 'C'], ['C', 'N', 'O'], 'Ojo: en los datos reales el N (1402) tiene un poco más que el O (1314) porque su subnivel 2p está semilleno. Se usa la tendencia general, como aquí.'],
+   ['5.66b', ['S', 'P', 'Cl'], ['P', 'S', 'Cl'], 'Ojo: en los datos reales el P (1012) tiene un poco más que el S (1000) porque su subnivel 3p está semilleno. Se usa la tendencia general, como aquí.'],
    ['5.66c', ['P', 'As', 'N'], ['As', 'P', 'N']], ['5.66d', ['Al', 'Si', 'P'], ['Al', 'Si', 'P']]].forEach(([id, it, a, note]) =>
     od(id, P148, 'ei', 'creciente', it, a, { q: 'Ordena por energía de ionización creciente (de menor a mayor): ' + it.join(', ') + '.', note }));
   od('5.67', P148, 'metal', 'decreciente', ['Br', 'Ge', 'Ca', 'Ga'], ['Ca', 'Ga', 'Ge', 'Br'], { q: 'Ordena por carácter metálico decreciente (del más metálico al menos): Br, Ge, Ca, Ga.' });
@@ -379,11 +379,11 @@ const ENGINE = (() => {
   add({ id: 'c-r5', ref: PPT, src: 'clase', topic: 'radio', type: 'pick', trend: 'radio', mode: 'menor', opts: ['K', 'Se', 'Ga'], ans: 'Se', q: 'Menor radio atómico: potasio, selenio o galio.' });
   ce('c-i1', PPT, 'ei', 'menor', 'Be', 'Ba', 'Ba'); ce('c-i2', PPT, 'ei', 'menor', 'Pb', 'Bi', 'Pb'); ce('c-i3', PPT, 'ei', 'mayor', 'N', 'Sb', 'N'); ce('c-i4', PPT, 'ei', 'mayor', 'N', 'F', 'F');
   ce('c-m1', PPT, 'metal', 'mayor', 'Al', 'Tl', 'Tl'); ce('c-m2', PPT, 'metal', 'mayor', 'Cs', 'Bi', 'Cs'); ce('c-m3', PPT, 'metal', 'menor', 'K', 'Zn', 'Zn');
-  ce('c-m4', PPT, 'metal', 'menor', 'Ni', 'Pt', 'Ni', { note: 'En los metales de transición la regla no siempre se cumple con los datos, pero en clase se usa la tendencia del grupo: hacia abajo, más metálico.' });
+  ce('c-m4', PPT, 'metal', 'menor', 'Ni', 'Pt', 'Ni', { note: 'En los metales de transición la regla no siempre se cumple con los datos, pero se usa la tendencia del grupo: hacia abajo, más metálico.' });
   ce('c-e1', PPT, 'en', 'mayor', 'S', 'Al', 'S'); ce('c-e2', PPT, 'en', 'mayor', 'Sn', 'C', 'C'); ce('c-e3', PPT, 'en', 'menor', 'P', 'Bi', 'Bi'); ce('c-e4', PPT, 'en', 'menor', 'O', 'C', 'C');
   ce('c-a1', PPT, 'ea', 'mayor', 'In', 'I', 'I'); ce('c-a2', PPT, 'ea', 'mayor', 'F', 'Br', 'F'); ce('c-a3', PPT, 'ea', 'menor', 'Se', 'Te', 'Te'); ce('c-a4', PPT, 'ea', 'menor', 'Mg', 'Cl', 'Mg');
   ce('c-a5', DOC, 'ea', 'mayor', 'Na', 'Cl', 'Cl'); ce('c-a6', DOC, 'ea', 'mayor', 'Br', 'I', 'Br'); ce('c-a7', DOC, 'ea', 'menor', 'Mg', 'S', 'Mg');
-  ce('c-a8', DOC, 'ea', 'menor', 'F', 'Cl', 'F', { exc: true, exp: 'Es la excepción de tu hoja: el flúor es muy pequeño. El electrón nuevo entra en el 2p, un espacio reducido donde ya hay muchos electrones, y la repulsión hace que libere menos energía (−328 kJ/mol). El cloro es más grande: el electrón entra en el 3p, más espacioso, y libera más (−349 kJ/mol). Por eso el F tiene MENOR afinidad que el Cl.' });
+  ce('c-a8', DOC, 'ea', 'menor', 'F', 'Cl', 'F', { exc: true, exp: 'Es una excepción: el flúor es muy pequeño. El electrón nuevo entra en el 2p, un espacio reducido donde ya hay muchos electrones, y la repulsión hace que libere menos energía (−328 kJ/mol). El cloro es más grande: el electrón entra en el 3p, más espacioso, y libera más (−349 kJ/mol). Por eso el F tiene MENOR afinidad que el Cl.' });
 
   /* ===== Comprobación y armado de cada pregunta ===== */
   const FAM_OPTS = g => { const s = new Set([g]); const pool = [1, 2, 3, 7, 8, 10, 12, 13, 14, 15, 16, 17, 18]; while (s.size < 4) s.add(pick(pool)); return shuffle([...s]); };
