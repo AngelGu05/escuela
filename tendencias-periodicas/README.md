@@ -6,7 +6,7 @@ App de estudio de química sobre las tendencias de la tabla periódica (capítul
 - **Teoría**: lo básico (periodo, grupo y las dos causas de todas las tendencias), cada tendencia por separado (definición, explicación sencilla, reglas, datos en barras, excepciones, ejemplos de clase para responder y cómo resolver) y al final la comparación de todas.
 - **Tarjetas**: 38 tarjetas en 3 mazos (definiciones, hacia dónde aumenta, datos y excepciones), en ambas direcciones o mezcladas.
 - **Práctica**: se responde tocando (elegir elemento, ordenar, aumenta/disminuye, verdadero/falso, esferas). Rondas de 8, 12 o 20 preguntas, mezcladas (un tercio del libro y de clase, el resto nuevas), solo del libro o solo nuevas. Cada respuesta trae explicación, datos y el patrón. Pista, repetir las que fallé y repaso de errores guardado en el dispositivo.
-- **Fondo**: una retícula de casillas que se encienden en ondas en la dirección en que aumenta cada tendencia; reacciona al dedo y a los aciertos y errores. Se apaga con el botón "Fondo".
+- **Fondo**: átomos de elementos reales, muy suaves, dibujados con su tamaño real, un anillo por nivel de energía y sus electrones de valencia girando. Tocar un átomo le arranca un electrón (ionización); tocar el fondo vacío hace crecer un átomo nuevo. Destello verde al acertar y rojo al fallar. Se apaga con el botón "Fondo".
 
 ## Ejercicios incluidos
 Páginas 147–148: 5.51 a 5.74 · páginas 152–153: 5.83, 5.84, 5.99 a 5.108 y 5.113 a 5.116 · página 287: 10.23, 10.24, 10.27 y 10.28. Más los ejemplos de la PPT y de la hoja de afinidad electrónica.
