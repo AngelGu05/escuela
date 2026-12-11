@@ -408,6 +408,31 @@ footer { max-width: 1240px; margin: 0 auto; padding: 0 16px 32px; color: var(--m
 .mini-l { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
 .mini-l .lw-box { padding: 8px; display: grid; gap: 4px; justify-items: center; }
 .ldots { font-family: var(--f-d); font-weight: 800; }
+
+/* tabla periódica pequeña */
+.pt-wrap { display: grid; gap: 6px; padding: 10px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); }
+.ptm { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 3px; }
+.pth { text-align: center; font-size: 13px; font-weight: 800; line-height: 1.1; padding-bottom: 2px; }
+.pth small { display: block; font-weight: 500; color: var(--muted); font-size: 11px; }
+.ptc { display: grid; justify-items: center; padding: 3px 0 2px; border-radius: 7px; border: 1px solid var(--line); background: var(--bg); line-height: 1.05; }
+.ptc.empty { border: 0; background: none; }
+.ptc i { font-style: normal; font-size: 11px; color: var(--muted); }
+.ptc b { font-family: var(--f-d); font-size: 17px; font-weight: 800; }
+.ptc em { font-style: normal; font-size: 11px; color: var(--muted); }
+.ptc.dim { opacity: .55; }
+.ptc.on { background: color-mix(in srgb, var(--c) 22%, var(--bg)); border-color: var(--c); opacity: 1; }
+.ptc.on i, .ptc.on em { color: var(--ink); }
+/* ejemplos dibujados */
+.wk-rule { font-weight: 600; }
+.syms { align-items: center; }
+.sym { display: inline-flex; align-items: center; gap: 2px; }
+.sym b { font-size: 15px; }
+.opts-res { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.opts-res .card { display: grid; justify-items: center; gap: 6px; padding: 10px; }
+.opts-res svg { max-width: 100%; height: auto; }
+.wk-nav { margin-top: 12px; }
+#walk, #rwalk { scroll-margin-top: 80px; }
+#walk .stp, #rwalk .stp { scroll-margin-top: 80px; }
 </style>
 
 <script>try { const t = localStorage.getItem('enlaces-tema'); document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark'; } catch (e) { document.documentElement.dataset.theme = 'dark'; }</script>
@@ -1164,6 +1189,97 @@ const FX = (() => {
     const L = E.valenceLines(an);
     return `<div class="calc">${L.map(l => `<span>${l.txt}</span>`).join('')}<span class="tot">${an.m.q ? `${an.sumV} ${an.m.q < 0 ? '+' : '−'} ${Math.abs(an.m.q)} = ` : ''}${an.total} e⁻</span></div>${an.m.q ? `<p class="small">${E.chargeText(an)}</p>` : ''}`;
   }
+
+  /* ---------- tabla periódica pequeña ---------- */
+  const PT = [['H', '', '', '', '', '', '', 'He'], ['Li', 'Be', 'B', 'C', 'N', 'O', 'F', 'Ne'], ['Na', 'Mg', 'Al', 'Si', 'P', 'S', 'Cl', 'Ar'], ['K', 'Ca', 'Ga', 'Ge', 'As', 'Se', 'Br', 'Kr'], ['Rb', 'Sr', 'In', 'Sn', 'Sb', 'Te', 'I', 'Xe']];
+  const ENX = { Li: 1.0, Na: .9, K: .8, Rb: .8, Mg: 1.2, Ca: 1.0, Sr: 1.0, Ga: 1.6, In: 1.7, Sb: 1.9 };
+  function miniTable(hi = new Set()) {
+    const head = [1, 2, 3, 4, 5, 6, 7, 8].map(g => `<span class="pth">${g}A<small>${g} e⁻</small></span>`).join('');
+    const cells = PT.map((row, p) => row.map((s, g) => {
+      if (!s) return '<span class="ptc empty"></span>';
+      const en = EL[s] ? EL[s].en : ENX[s];
+      const val = s === 'He' ? 2 : g + 1;
+      return `<span class="ptc${hi.has(s) ? ' on' : ''}${EL[s] ? '' : ' dim'}" title="${EL[s] ? EL[s].name : s}"><i>${val}</i><b>${s}</b><em>${en != null ? en.toFixed(1) : '—'}</em></span>`;
+    }).join('')).join('');
+    return `<div class="ptm" role="img" aria-label="Tabla periódica de los grupos A con electrones de valencia y electronegatividad">${head}${cells}</div>
+      <p class="small muted">Número de arriba: e⁻ de valencia (igual al grupo A; el He tiene 2). Número de abajo: electronegatividad. El central es el de electronegatividad más baja (nunca el H).</p>`;
+  }
+
+  /* ---------- ejemplo dibujado paso a paso ---------- */
+  const around = (m, st, i) => st.lone[i] + 2 * E.bondSum(m, st.ord)[i];
+  function symbolsRow(m) {
+    const c = {}; m.atoms.forEach(a => c[a.el] = (c[a.el] || 0) + 1);
+    return `<div class="lw-row syms">${Object.entries(c).map(([s, n], k) => `${k ? '<span class="arrow">+</span>' : ''}<span class="sym">${atomDots(s)}${n > 1 ? `<b>× ${n}</b>` : ''}</span>`).join('')}</div>`;
+  }
+  function walkSteps(m) {
+    const an = analyze(m), C = an.centrals, T = an.terminals;
+    const bondsE = 2 * m.bonds.length;
+    const s3 = { ord: m.bonds.map(() => 1), lone: m.atoms.map((a, i) => C.includes(i) ? 0 : an.initial.lone[i]) };
+    const termLone = T.reduce((a, i) => a + an.initial.lone[i], 0), cenLone = C.reduce((a, i) => a + an.initial.lone[i], 0);
+    const allB = new Set(m.bonds.map((b, k) => k));
+    const donors = new Set(m.atoms.map((a, i) => i).filter(i => an.final.lone[i] < an.initial.lone[i]));
+    const nb = new Set(); an.final.ord.forEach((o, k) => { if (o !== an.initial.ord[k]) nb.add(k); });
+    const cName = C.map(i => m.atoms[i].el).join(' y ');
+    const big = { scale: 1.15 };
+    const rule = t => `<p class="wk-rule">${t}</p>`;
+    return [
+      ['Suma los electrones de valencia', rule('Cada átomo aporta los e⁻ de su grupo (los puntos de su símbolo de Lewis). Ion negativo: <b>suma</b> la carga; positivo: <b>réstala</b>.') + symbolsRow(m) + calcBlock(an)],
+      ['Escoge el central y une con enlaces sencillos', rule('El central es el <b>menos electronegativo</b> (el H nunca). Cada raya es un enlace de 2 e⁻.') +
+        `<div class="lw-box">${svgLewis(m, skel(m), Object.assign({ newBonds: allB, hl: new Set(C) }, big))}</div><p class="small">${E.centralText(an)} ${m.bonds.length} ${m.bonds.length === 1 ? 'enlace' : 'enlaces'} × 2 = <b>${bondsE} e⁻</b> usados. Quedan ${an.total} − ${bondsE} = <b>${an.total - bondsE}</b>.</p>`],
+      ['Completa los octetos de los átomos de afuera', rule('Ponle pares de puntos a cada átomo de afuera hasta que tenga 8 e⁻ (contando sus rayas). El H se queda con 2.') +
+        `<div class="lw-box">${svgLewis(m, s3, Object.assign({ newLone: new Set(T) }, big))}</div><p class="small">Puntos afuera: <b>${termLone} e⁻</b>. Llevamos ${bondsE} + ${termLone} = ${bondsE + termLone} de ${an.total}.</p>`],
+      ['Lo que sobra va al átomo central', rule('Los electrones que quedan se ponen en el central, aunque quede con más de 8. Revisa que usaste <b>todos</b>.') +
+        `<div class="lw-box">${svgLewis(m, an.initial, Object.assign({ newLone: new Set(C) }, big))}</div><p class="small">Sobran ${an.total} − ${bondsE + termLone} = <b>${cenLone} e⁻</b>${cenLone ? ` → van al ${cName}` : ': no se pone nada en el central'}. Total: ${bondsE} + ${termLone}${cenLone ? ' + ' + cenLone : ''} = ${an.total} ✓</p>`],
+      ['Calcula la carga formal', rule('C.F = e⁻ de valencia − (puntos + rayas del átomo). Cada raya cuenta 1.') +
+        `<div class="cf-wrap"><div class="lw-box">${svgLewis(m, an.initial, Object.assign({ cf: 'all' }, big))}</div>${cfTable(m, an.initial)}</div>`],
+      ['Enlaces múltiples y revisión del octeto', rule('Si el central no tiene 8 e⁻ (o las C.F se pueden hacer más pequeñas), un par de un átomo de afuera <b>se vuelve enlace</b>: doble o triple.') +
+        (an.changed ? `<div class="lw-row">${svgLewis(m, an.initial, { cf: 'nz', hl: donors })}<span class="arrow">→</span>${svgLewis(m, an.final, { cf: 'nz', newBonds: nb })}</div>
+          <p class="small">${(e => e < 8 ? `El ${cName} tenía solo ${e} e⁻ a su alrededor: le faltaban ${8 - e}. Cada átomo marcado presta un par de puntos, que se vuelve una raya más.` : `El ${cName} ya tenía ${e} e⁻, pero las C.F se pueden hacer más pequeñas. Como es del periodo ${EL[m.atoms[an.cMain].el].period}, puede tener más de 8: el átomo marcado presta un par.`)(around(m, an.initial, an.cMain))}</p>${an.expandedByChoice ? `<p class="small">Si tu profe pide que el central solo tenga 8, la del paso 5 también es válida.</p>` : ''}${an.resonance ? `<p class="small">Hay ${an.finals.length} formas de ponerlo: son estructuras de <a href="#teoria/resonancia">resonancia</a>.</p>` : ''}`
+          : `<div class="lw-box">${svgLewis(m, an.final, Object.assign({ cf: 'nz' }, big))}</div><p class="small">${E.multipleText(an)}</p>`) +
+        `<div class="verdict ${an.octet === 'si' ? 'si' : 'no'}"><i>${an.octet === 'si' ? '✓' : '!'}</i><span>${E.octetText(an)}</span></div>`]
+    ];
+  }
+  function resWalk(m) {
+    const an = analyze(m), F = an.finals, c = an.cMain, cs = m.atoms[c].el;
+    const diff = st => new Set(m.atoms.map((a, i) => i).filter(i => st.lone[i] < an.initial.lone[i]));
+    const nbOf = st => { const s = new Set(); st.ord.forEach((o, k) => { if (o !== an.initial.ord[k]) s.add(k); }); return s; };
+    const cb = m.bonds.map((b, k) => k).filter(k => m.bonds[k].includes(c));
+    const others = cb.map(k => m.atoms[m.bonds[k][0] === c ? m.bonds[k][1] : m.bonds[k][0]].el);
+    const same = F.length > 1 && others.every(e => e === others[0]) && F.every(st => cb.reduce((a, k) => a + st.ord[k], 0) === cb.reduce((a, k) => a + F[0].ord[k], 0));
+    const avg = same ? cb.reduce((a, k) => a + F[0].ord[k], 0) / cb.length : 0;
+    const frac = { 1.5: '1 ½', 1.33: '1 ⅓', 1.25: '1 ¼', 1.67: '1 ⅔' }[Math.round(avg * 100) / 100];
+    const rule = t => `<p class="wk-rule">${t}</p>`;
+    return [
+      ['Dibuja la estructura como siempre', rule('Suma los e⁻, pon enlaces sencillos, completa los octetos de afuera y lo que sobre va al central.') + calcBlock(an) +
+        `<div class="lw-box">${svgLewis(m, an.initial, { cf: 'nz', scale: 1.15 })}</div>`],
+      ['Busca al átomo que no completa el octeto', rule('Cuenta los e⁻ alrededor del central: puntos + 2 por cada raya.') +
+        `<div class="lw-box">${svgLewis(m, an.initial, { cf: 'nz', scale: 1.15, hl: new Set([c]) })}</div><p class="small">El ${cs} tiene ${an.initial.lone[c]} puntos + ${2 * E.bondSum(m, an.initial.ord)[c]} de las rayas = <b>${around(m, an.initial, c)} e⁻</b>. Le faltan ${8 - around(m, an.initial, c)}: hay que formar un enlace doble.</p>`],
+      ['Forma el enlace doble con un par de afuera', rule('Un par de puntos de un átomo vecino <b>se vuelve una raya</b> más. Así el central llega a 8.') +
+        `<div class="lw-row">${svgLewis(m, an.initial, { cf: 'nz', hl: diff(F[0]) })}<span class="arrow">→</span>${svgLewis(m, F[0], { cf: 'nz', newBonds: nbOf(F[0]), newLone: diff(F[0]) })}</div>
+        <div class="cf-wrap">${cfTable(m, F[0])}</div>`],
+      ['Pregúntate: ¿podía ir en otro lugar?', rule(`El par lo podía prestar <b>cualquiera</b> de los átomos equivalentes. Dibuja una estructura por cada lugar posible. <b>Los átomos no se mueven</b>: solo cambian de lugar la raya doble y los puntos.`) +
+        `<div class="opts-res">${F.map((st, k) => `<div class="card"><span class="tag c">Opción ${k + 1}</span>${svgLewis(m, st, { cf: 'nz', newBonds: nbOf(st), scale: .85 })}</div>`).join('')}</div>`],
+      ['Únelas con la flecha de dos puntas', rule('Las estructuras de resonancia se escriben una al lado de la otra con <b>↔</b> entre ellas.') +
+        `<div class="lw-box">${resRow(m, F, { scale: .85 })}</div><p class="small">${F.length} estructuras de resonancia. Todas tienen ${an.total} e⁻ y las mismas cargas formales${m.q ? `, y la suma de las C.F es ${cfTxt(m.q)}` : ''}.</p>`],
+      ['La molécula real es una mezcla', rule('La molécula no salta de una forma a otra: es un <b>híbrido</b>, una mezcla de todas a la vez.') +
+        (same ? `<p>Por eso los ${cb.length} enlaces ${cs}–${others[0]} son <b>iguales</b>: ni sencillos ni dobles, algo en medio${frac ? ` (como ${frac} enlaces cada uno)` : ''}.</p>` : '<p>Por eso los enlaces quedan con una longitud intermedia entre sencillo y doble.</p>') +
+        `<div class="note">¿Cuántas estructuras dibujas? Tantas como lugares <b>distintos pero equivalentes</b> haya para el enlace doble.</div>`]
+    ];
+  }
+  function walkUI(el, steps, st) {
+    const paint = scroll => {
+      const n = steps.length;
+      el.innerHTML = `<div class="steps-v">${steps.map(([t, b], i) => i < st.shown ? `<div class="stp"><span class="n">${i + 1}</span><div class="body"><h3>${t}</h3>${b}</div></div>` : '').join('')}</div>
+        <div class="row wk-nav"><button class="btn" data-w="p" ${st.shown <= 1 ? 'disabled' : ''}>Paso anterior</button>${st.shown < n ? `<button class="btn c" data-w="n">Siguiente paso (${st.shown + 1} de ${n})</button><button class="btn" data-w="a">Ver todos</button>` : '<button class="btn" data-w="r">Empezar de nuevo</button>'}</div>`;
+      const on = (k, f) => { const b = el.querySelector(`[data-w=${k}]`); if (b) b.onclick = f; };
+      on('p', () => { st.shown = Math.max(1, st.shown - 1); paint(); });
+      on('n', () => { st.shown++; paint(true); });
+      on('a', () => { st.shown = n; paint(); });
+      on('r', () => { st.shown = 1; paint(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+      if (scroll) { const s = el.querySelectorAll('.stp'); s[s.length - 1].scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    };
+    paint();
+  }
   const OCT = { si: 'Sí cumple la regla del octeto', menos: 'No: tiene menos de 8 e⁻', mas: 'No: tiene más de 8 e⁻', impar: 'No: número impar de e⁻' };
   const EXC = { menos: 'Menos de un octeto', mas: 'Más de un octeto', impar: 'Número impar de electrones' };
 
@@ -1255,6 +1371,8 @@ const FX = (() => {
   /* ================= TEORÍA ================= */
   const TH = [['basico', 'Lo básico'], ['pasos', 'Los pasos'], ['multiple', 'Sencillo y múltiple'], ['iones', 'Iones poliatómicos'], ['cf', 'Carga formal'], ['resonancia', 'Resonancia'], ['excepciones', 'Excepciones'], ['rpecv', 'Formas (RPECV)'], ['errores', 'Cuidado con…']];
   let thTab = 'basico';
+  const WKX = ['CO2', 'CCl4', 'H2O', 'NH4p1', 'HCN', 'SO3m2'], RWX = ['NO3m1', 'O3', 'CO3m2', 'NO2m1', 'HCO2m1'];
+  const WK = { id: 'CO2', shown: 1 }, RW = { id: 'NO3m1', shown: 1 };
   const lw = (id, st = 'final', o = {}) => { const m = BYID[id], an = analyze(m); return svgLewis(m, st === 'final' ? an.final : st === 'initial' ? an.initial : st, Object.assign({ cf: 'nz' }, o)); };
   function atomDots(s) {
     // símbolo de Lewis del átomo: primero un electrón por lado, luego se aparean
@@ -1298,19 +1416,10 @@ const FX = (() => {
           <p>El átomo central es el <b>MENOS electronegativo</b> (sin contar el H). La electronegatividad aumenta hacia la derecha y hacia arriba de la tabla.</p>
           <div class="pills">${['H', 'B', 'C', 'Si', 'N', 'P', 'O', 'S', 'Se', 'F', 'Cl', 'Br', 'I'].sort((a, b) => EL[a].en - EL[b].en).map(s => `<span class="pill" style="--k:var(--c)">${s} ${EL[s].en.toFixed(1)}</span>`).join('')}</div>
           <p class="small muted">Átomos con forma diatómica (siempre en pares): H₂, N₂, O₂, F₂, Cl₂, Br₂, I₂.</p></div>`,
-      pasos: () => {
-        const m = BYID.CCl4, an = analyze(m);
-        return `<div class="th-head"><div><h2>Cómo se dibuja una estructura de Lewis</h2><p class="def">Siempre los mismos 6 pasos. Ejemplo: CCl<sub>4</sub>.</p></div><div class="lw-box">${lw('CCl4')}</div></div>
-        <ol class="steps">
-          <li><b>Suma los electrones de valencia</b> de todos los átomos: e⁻ de valencia × cantidad de átomos. Si es un ion negativo, <b>suma</b> la carga; si es positivo, <b>réstala</b>.${calcBlock(an)}</li>
-          <li><b>Escoge el átomo central</b>: el MENOS electronegativo (el H nunca). Únelo a los demás con enlaces sencillos. Cada enlace tiene 2 electrones.<div class="lw-box" style="margin-top:8px">${svgLewis(m, skel(m), {})}</div><p class="small">${E.centralText(an)}</p></li>
-          <li><b>Completa los octetos</b> de los átomos unidos al central (el H solo lleva 2).</li>
-          <li><b>Coloca los electrones que sobren en el átomo central</b>, aunque quede con más de un octeto. Revisa: hay que usar el total de electrones. <p class="small">Cada enlace tiene 2 e⁻: 4 enlaces = 8 e⁻. Cada Cl tiene 6 puntos: 4 × 6 = 24. 8 + 24 = 32 ✓</p></li>
-          <li><b>Comprueba con la carga formal (C.F)</b> = e⁻ de valencia − e⁻ asignados (puntos + rayas del átomo). <div class="cf-wrap" style="margin-top:6px">${cfTable(m, an.final)}</div></li>
-          <li><b>Revisa si el átomo central cumple la regla del octeto</b> y haz la molécula final. Si no cumple, mueve pares de los átomos de afuera para formar enlaces dobles o triples.<div class="verdict si"><i>✓</i>${E.octetText(an)}</div></li>
-        </ol>
-        <div class="note">¿Quieres verlo con otra molécula? En <a href="#resolver">Resolver</a> cualquier molécula sale con estos mismos pasos.</div>`;
-      },
+      pasos: () => `<div class="th-head"><div><h2>Cómo se dibuja una estructura de Lewis</h2><p class="def">Siempre los mismos 6 pasos. Escoge una molécula y toca <b>Siguiente paso</b>: se va dibujando como en tu cuaderno.</p></div><div class="lw-box">${lw(WK.id)}</div></div>
+        <div class="card stack"><span class="field-l">Ejemplo</span><div class="chips">${WKX.map(id => `<button class="chip" data-wk="${id}" aria-pressed="${WK.id === id}">${fm(BYID[id])}</button>`).join('')}</div></div>
+        <div id="walk" style="--c:var(--c-teoria)"></div>
+        <div class="note">¿Quieres verlo con otra molécula? En <a href="#resolver">Resolver</a> cualquier molécula sale con estos mismos pasos.</div>`,
       multiple: () => `
         <div class="th-head"><div><h2>Enlace covalente sencillo y múltiple</h2><p class="def">En un <b>enlace sencillo</b> se comparte <b>un par</b> (una raya). Para completar su octeto, algunos átomos comparten más de un par: dos pares = <b>enlace doble</b>, tres pares = <b>enlace triple</b>.</p></div>
           <div class="lw-box"><div class="lw-row">${lw('O2')}${lw('N2')}</div><p class="lw-cap">O<sub>2</sub> (doble) y N<sub>2</sub> (triple)</p></div></div>
@@ -1354,11 +1463,13 @@ const FX = (() => {
         <div class="card stack"><h3>Para escoger entre dos estructuras</h3><div class="lw-row">${lw('CO2', 'initial', { cf: 'nz' })}<span class="arrow">vs</span>${lw('CO2')}</div><p>La segunda es la correcta: todas sus C.F son 0.</p></div>`;
       },
       resonancia: () => {
-        const an = analyze(BYID.NO3m1), o3 = analyze(BYID.O3);
-        return `<div class="th-head"><div><h2>Estructuras de resonancia</h2><p class="def">Cuando una molécula o ion tiene enlaces múltiples, a veces se puede dibujar <b>más de una estructura de Lewis</b> válida: solo cambia dónde está el enlace doble. Se unen con una flecha de dos puntas (↔).</p></div>
+        const o3 = analyze(BYID.O3);
+        return `<div class="th-head"><div><h2>Estructuras de resonancia</h2><p class="def">A veces se puede dibujar <b>más de una estructura de Lewis</b> correcta para la misma molécula: los átomos están en el mismo lugar y solo cambia dónde va el enlace doble. Se unen con una flecha de dos puntas (↔).</p></div>
           <div class="lw-box">${resRow(o3.m, o3.finals, { scale: .85 })}<p class="lw-cap">Ozono, O<sub>3</sub></p></div></div>
-        <div class="card stack"><h3>Ion nitrato, NO<sub>3</sub><sup>−</sup></h3>${resRow(an.m, an.finals, { scale: .8 })}<p>Los tres O son iguales: el enlace doble puede estar con cualquiera. La molécula real es una mezcla de las tres.</p></div>
-        <div class="card stack"><h3>¿Cuándo hay resonancia?</h3><ul class="clean"><li>Hay un enlace múltiple que se puede poner en distintos lugares <b>sin mover los átomos</b>.</li><li>Las estructuras tienen las mismas (o casi las mismas) cargas formales.</li><li>Ejemplos: ${['O3', 'NO3m1', 'CO3m2', 'NO2m1', 'HCO2m1', 'SCNm1', 'OCNm1', 'N2O'].map(id => fm(BYID[id])).join(', ')}.</li></ul></div>`;
+        <div class="card stack"><h3>Cómo se hace, paso a paso</h3><span class="field-l">Ejemplo</span><div class="chips">${RWX.map(id => `<button class="chip" data-rw="${id}" aria-pressed="${RW.id === id}">${fm(BYID[id])}</button>`).join('')}</div></div>
+        <div id="rwalk" style="--c:var(--c-teoria)"></div>
+        <div class="card stack"><h3>¿Cuándo hay resonancia?</h3><ul class="clean"><li>Hace falta un enlace doble y hay <b>varios átomos iguales</b> que lo pueden formar con el central.</li><li>Se pasa de una estructura a otra moviendo solo electrones, <b>nunca átomos</b>.</li><li>Las estructuras tienen las mismas (o casi las mismas) cargas formales.</li><li>Ejemplos: ${['O3', 'NO3m1', 'CO3m2', 'NO2m1', 'HCO2m1', 'SCNm1', 'OCNm1', 'N2O'].map(id => fm(BYID[id])).join(', ')}.</li></ul></div>
+        <div class="card stack"><h3>Cuidado</h3><ul class="clean"><li>No es resonancia si cambias de lugar un átomo (eso es otra molécula).</li><li>Cada estructura debe tener el mismo total de electrones.</li><li>Cuando el doble enlace no puede ir en otro lugar (como en CO<sub>2</sub> o HCN), no hay resonancia.</li></ul></div>`;
       },
       excepciones: () => {
         const ex = [['impar', 'NO2', '1. Número impar de electrones', 'En algunas moléculas el número total de electrones es impar. Es imposible aparearlos todos y no se logra un octeto alrededor de todos los átomos.'],
@@ -1391,6 +1502,10 @@ const FX = (() => {
       }
     };
     th.innerHTML = C[thTab]();
+    const mountW = () => { const w = document.getElementById('walk'); if (w) walkUI(w, walkSteps(BYID[WK.id]), WK); const r = document.getElementById('rwalk'); if (r) walkUI(r, resWalk(BYID[RW.id]), RW); };
+    th.querySelectorAll('[data-wk]').forEach(b => b.onclick = () => { WK.id = b.dataset.wk; WK.shown = 1; paintTh(); });
+    th.querySelectorAll('[data-rw]').forEach(b => b.onclick = () => { RW.id = b.dataset.rw; RW.shown = 1; paintTh(); });
+    mountW();
   }
   function shapeTable() {
     const rows = [['2', 0, 'CO2'], ['3', 0, 'BF3'], ['3', 1, 'NO2m1'], ['4', 0, 'CH4'], ['4', 1, 'NH3'], ['4', 2, 'H2O'], ['5', 0, 'PCl5'], ['5', 1, 'SF4'], ['5', 2, 'ClF3'], ['5', 3, 'XeF2'], ['6', 0, 'SF6'], ['6', 1, 'BrF5'], ['6', 2, 'XeF4']];
@@ -1542,10 +1657,12 @@ const FX = (() => {
       octeto: 'Cuenta los electrones alrededor del central: cada punto vale 1 y cada raya vale 2.'
     }[st];
   }
+  let ptOpen = true; try { ptOpen = localStorage.getItem('enlaces-tabla') !== '0'; } catch (e) { }
   function paintQ() {
     const q = prac.q, { m, an } = q, st = q.steps[q.k];
     const stepper = `<div class="stepper">${q.steps.map((s, i) => `<span class="${i === q.k && !q.checked ? 'on' : q.ok[s] === true ? 'ok' : q.ok[s] === false ? 'no' : i === q.k ? 'on' : ''}">${i + 1}. ${STEPN[s]}</span>`).join('')}</div>`;
-    const head = `<div class="q-top"><span class="tag c">Molécula ${prac.i + 1} de ${prac.qs.length}${m.num ? ' · ' + m.num : m.src !== 'nuevo' ? ' · ' + SRC[m.src] : ''}</span><button class="btn" id="quit">Terminar</button></div>
+    const head = `<div class="q-top"><span class="tag c">Molécula ${prac.i + 1} de ${prac.qs.length}${m.num ? ' · ' + m.num : m.src !== 'nuevo' ? ' · ' + SRC[m.src] : ''}</span><span class="row"><button class="btn" id="ptbtn" aria-expanded="${ptOpen}">${ptOpen ? 'Ocultar tabla' : 'Tabla periódica'}</button><button class="btn" id="quit">Terminar</button></span></div>
+      ${ptOpen ? `<div class="pt-wrap">${miniTable(new Set(m.atoms.map(a => a.el)))}</div>` : ''}
       <div class="pbar"><i style="width:${(prac.i + q.k / q.steps.length) / prac.qs.length * 100}%"></i></div>`;
     let body = '', fb = '';
     const title = `<div class="q-text">${{ total: '¿Cuántos electrones de valencia hay en total en', central: '¿Cuál es el átomo central de', armar: 'Arma la estructura de Lewis de', cf: 'Escoge la carga formal de cada átomo en', octeto: '¿El átomo central cumple la regla del octeto en' }[st]} ${fm(m)}${st === 'armar' || st === 'cf' ? '.' : '?'}${m.note && st !== 'total' ? ` <span class="muted small">(${m.note})</span>` : ''}</div>`;
@@ -1599,6 +1716,7 @@ const FX = (() => {
     </div></div>`;
     // eventos
     document.getElementById('quit').onclick = () => { finishRound(true); };
+    document.getElementById('ptbtn').onclick = () => { ptOpen = !ptOpen; try { localStorage.setItem('enlaces-tabla', ptOpen ? '1' : '0'); } catch (e) { } paintQ(); };
     const hb = document.getElementById('hint'); if (hb) hb.onclick = () => { q.hint = true; paintQ(); };
     app.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { const k = b.dataset.k; if (k === 'del') q.num = q.num.slice(0, -1); else if (k === 'clr') q.num = ''; else if (q.num.length < 3) q.num += k; paintQ(); });
     app.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { q.choice = b.dataset.c; app.querySelectorAll('[data-c]').forEach(x => x.style.borderColor = x === b ? 'var(--c)' : ''); });

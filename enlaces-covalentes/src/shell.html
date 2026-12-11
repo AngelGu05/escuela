@@ -402,6 +402,31 @@ footer { max-width: 1240px; margin: 0 auto; padding: 0 16px 32px; color: var(--m
 .mini-l { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
 .mini-l .lw-box { padding: 8px; display: grid; gap: 4px; justify-items: center; }
 .ldots { font-family: var(--f-d); font-weight: 800; }
+
+/* tabla periódica pequeña */
+.pt-wrap { display: grid; gap: 6px; padding: 10px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); }
+.ptm { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 3px; }
+.pth { text-align: center; font-size: 13px; font-weight: 800; line-height: 1.1; padding-bottom: 2px; }
+.pth small { display: block; font-weight: 500; color: var(--muted); font-size: 11px; }
+.ptc { display: grid; justify-items: center; padding: 3px 0 2px; border-radius: 7px; border: 1px solid var(--line); background: var(--bg); line-height: 1.05; }
+.ptc.empty { border: 0; background: none; }
+.ptc i { font-style: normal; font-size: 11px; color: var(--muted); }
+.ptc b { font-family: var(--f-d); font-size: 17px; font-weight: 800; }
+.ptc em { font-style: normal; font-size: 11px; color: var(--muted); }
+.ptc.dim { opacity: .55; }
+.ptc.on { background: color-mix(in srgb, var(--c) 22%, var(--bg)); border-color: var(--c); opacity: 1; }
+.ptc.on i, .ptc.on em { color: var(--ink); }
+/* ejemplos dibujados */
+.wk-rule { font-weight: 600; }
+.syms { align-items: center; }
+.sym { display: inline-flex; align-items: center; gap: 2px; }
+.sym b { font-size: 15px; }
+.opts-res { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.opts-res .card { display: grid; justify-items: center; gap: 6px; padding: 10px; }
+.opts-res svg { max-width: 100%; height: auto; }
+.wk-nav { margin-top: 12px; }
+#walk, #rwalk { scroll-margin-top: 80px; }
+#walk .stp, #rwalk .stp { scroll-margin-top: 80px; }
 </style>
 
 <script>try { const t = localStorage.getItem('enlaces-tema'); document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark'; } catch (e) { document.documentElement.dataset.theme = 'dark'; }</script>
