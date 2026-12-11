@@ -1280,11 +1280,14 @@ const FX = (() => {
   const ui = { trend: 'all', sel: 'Na', sel2: null, mode: 'ver' };
   function fmtProp(t, e) { return ENGINE.fmtVal(t, e); }
   function detail(e) {
-    const tipoTxt = e.tipo + (e.sint ? ' (sintético)' : '');
-    const bars = ['radio', 'ei', 'ea', 'en'].map(t => {
-      const p = level(e, t);
-      return `<div class="prop" style="--k:${cv(t)}"><span>${LBL[t]}</span><span class="m"><i style="width:${p == null ? 0 : Math.max(3, Math.round(p * 100))}%"></i></span><b>${fmtProp(t, e)}</b></div>`;
-    }).join('');
+    // electrones de valencia: los s y p del nivel más externo
+    const SUPN = { '⁰': 0, '¹': 1, '²': 2, '³': 3, '⁴': 4, '⁵': 5, '⁶': 6, '⁷': 7, '⁸': 8, '⁹': 9 };
+    const parse = c => [...c.matchAll(/(\d)([spdf])([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g)].map(m => [+m[1], m[2], +m[3].split('').map(c => SUPN[c]).join(''), m[0]]).filter(x => x[1] === 's' || x[1] === 'p');
+    let subs = parse(ENGINE.config(e.z));
+    if (!subs.length) subs = parse(ENGINE.config(e.z, { real: false })); // caso del Pd: se usa el orden de llenado
+    const nMax = Math.max(...subs.map(x => x[0]));
+    const outer = subs.filter(x => x[0] === nMax && (x[1] === 's' || x[1] === 'p'));
+    const nVal = outer.reduce((a, x) => a + x[2], 0);
     const cfg = ENGINE.config(e.z), cfgA = ENGINE.config(e.z, { real: false });
     return `<div class="detail">
       <div class="big-el"><div class="big-tile" style="background:${ui.trend === 'all' ? 'var(--ink)' : cv(ui.trend)};color:var(--bg)"><small>${e.z}</small><b>${e.s}</b><span>${e.group ? 'grupo ' + e.group : e.fam}</span></div>
@@ -1292,11 +1295,8 @@ const FX = (() => {
       <dl class="kv">
         <dt>Configuración</dt><dd>${cfg}${cfg !== cfgA ? ` <span class="muted small">(excepción; por el orden de llenado sería ${cfgA})</span>` : ''}</dd>
         <dt>Familia</dt><dd>${e.group ? ENGINE.famLabel(e.group) : e.fam}</dd>
-        <dt>Electrones de valencia</dt><dd>${e.val ?? 'no se cuentan igual (metal de transición)'}</dd>
-        <dt>Tipo</dt><dd>${tipoTxt}</dd>
+        <dt>Electrones de valencia</dt><dd>${nVal} <span class="muted small">(${outer.map(x => x[3]).join(' ')} del nivel ${nMax})</span></dd>
       </dl>
-      <div class="props">${bars}</div>
-      <p class="small muted">Las barras comparan con toda la tabla. Afinidad: valor negativo = libera energía al ganar un electrón.</p>
     </div>`;
   }
   function compare(a, b) {
@@ -1339,7 +1339,7 @@ const FX = (() => {
         <p class="swipe">Desliza la tabla de lado para ver todas las columnas.</p>
         ${legend(ui.trend)}
       </div>
-      <div class="grid2">
+      <div class="grid2" style="align-items:start">
         <div class="card">${ui.mode === 'cmp' ? compare(a, b) : detail(a)}</div>
         <div class="stack" style="gap:16px">
           ${ui.trend === 'all' ? `<div class="card stack"><h3>Qué significa cada flecha</h3><div class="allnote">${TR.map(t => `<p style="--k:${cv(t)}"><b>${LBL[t]}:</b> ${PATTERN[t].split(': ').slice(1).join(': ')}</p>`).join('')}</div><a class="btn" href="#teoria-comparar">Ver la comparación completa</a></div>` :
