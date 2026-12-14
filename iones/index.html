@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eef2f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1614" media="(prefers-color-scheme: dark)">
+<title>Iones y números de oxidación</title>
+<meta name="claude:search" content="App de estudio de química con la tabla de iones monoatómicos y poliatómicos y sus números de oxidación, ordenados por carga como casillas de la tabla periódica, con buscador. Incluye tarjetas para memorizar (flashcards) que van del nombre del ion a la fórmula o al revés, y se pueden elegir iones monoatómicos, poliatómicos o ambos mezclados.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Tabla de iones monoatómicos y poliatómicos con sus números de oxidación y tarjetas para practicar nombre → fórmula y fórmula → nombre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Spline+Sans+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: una columna (máx. 900px) con barra fija arriba; los iones se muestran como casillas de la tabla periódica y las tarjetas giran al tocarlas */
+:root {
+  color-scheme: light;
+  --bg: #eef2f0; --surface: #ffffff; --surface-2: #f6f8f7; --ink: #15211e; --muted: #56645f; --line: #d3dcd8;
+  --accent: #0e6a62; --accent-ink: #ffffff; --accent-soft: #d8ece9;
+  --cat: #a8501c; --cat-soft: #f7e6da; --an: #2552a0; --an-soft: #dfe8f7;
+  --good: #23743a; --good-soft: #def0e2; --bad: #b02a22; --bad-soft: #f8e1df;
+  --ion: #c2551f; --teo: #2a5bd7; --prac: #0e8a7e; --vul: #b0337a; --gold: #c98a06; --t2: #1f8a4c; --t3: #8b3fc4;
+  --fx-op: 0.5; --sec: var(--prac);
+  --f-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --f-body: 'Atkinson Hyperlegible', 'Segoe UI', system-ui, sans-serif;
+  --f-mono: 'Spline Sans Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1614; --surface: #17211e; --surface-2: #1d2925; --ink: #e4ece9; --muted: #9aaba5; --line: #2c3a35;
+    --accent: #52c2b4; --accent-ink: #0b1513; --accent-soft: #173733; --cat: #f0a073; --cat-soft: #3a2519; --an: #8fb1f2; --an-soft: #1c2840;
+    --good: #73cf8a; --good-soft: #17301f; --bad: #f2928a; --bad-soft: #3a1d1b;
+    --ion: #f29a68; --teo: #86a8ff; --prac: #4fd0c0; --vul: #f08ac4; --gold: #f2c45a; --t2: #6fd492; --t3: #c49bf5; --fx-op: 0.55;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1614; --surface: #17211e; --surface-2: #1d2925; --ink: #e4ece9; --muted: #9aaba5; --line: #2c3a35;
+  --accent: #52c2b4; --accent-ink: #0b1513; --accent-soft: #173733; --cat: #f0a073; --cat-soft: #3a2519; --an: #8fb1f2; --an-soft: #1c2840;
+  --good: #73cf8a; --good-soft: #17301f; --bad: #f2928a; --bad-soft: #3a1d1b;
+  --ion: #f29a68; --teo: #86a8ff; --prac: #4fd0c0; --vul: #f08ac4; --gold: #f2c45a; --t2: #6fd492; --t3: #c49bf5; --fx-op: 0.55;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.55; overflow-x: clip; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+h1, h2, h3 { font-family: var(--f-display); line-height: 1.1; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+sub, sup { font-size: 0.66em; line-height: 0; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.muted { color: var(--muted); }
+.small { font-size: 0.9rem; }
+.f { font-family: var(--f-mono); font-weight: 600; white-space: nowrap; }
+
+/* Fondo animado */
+.bg-deco { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.fx-top { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 30; pointer-events: none; }
+.top, main { position: relative; z-index: 1; }
+
+/* Barra superior */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); }
+.top-in { max-width: 900px; margin: 0 auto; display: flex; align-items: center; gap: 14px; padding-block: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--ink); font-family: var(--f-display); font-weight: 800; font-size: 1.05rem; flex: none; }
+.brand-tile { display: grid; place-items: center; width: 32px; height: 32px; border: 2px solid var(--accent); border-radius: 6px; color: var(--accent); font-size: 0.85rem; position: relative; }
+.brand-tile::after { content: "2−"; position: absolute; top: -1px; right: 2px; font-size: 0.5rem; font-family: var(--f-mono); }
+.nav { display: flex; gap: 4px; min-width: 0; }
+.nav a { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: var(--muted); padding: 8px 14px; border-radius: 999px; white-space: nowrap; font-weight: 700; font-size: 0.95rem; min-height: 40px; }
+.nav a:hover { color: var(--ink); background: var(--surface-2); }
+.nav a[aria-current="page"] { color: var(--accent-ink); background: var(--sec); }
+.nav svg { width: 18px; height: 18px; }
+.fx-btn { margin-left: auto; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 12px; cursor: pointer; font-size: 0.82rem; color: var(--muted); min-height: 36px; white-space: nowrap; }
+.fx-btn[aria-pressed="true"] { color: var(--ink); }
+@media (max-width: 560px) { .brand-name { display: none; } .top-in { gap: 8px; } .nav a { padding: 8px 12px; } .fx-btn span { display: none; } }
+
+main { max-width: 900px; margin: 0 auto; padding-block: 22px 72px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 20px; }
+main > * { min-width: 0; }
+.page-head { display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; }
+.page-head h1 { font-size: clamp(1.8rem, 6vw, 2.6rem); font-weight: 800; letter-spacing: -0.015em; }
+.lede { color: var(--muted); max-width: 62ch; margin-top: 8px; font-size: 1.03rem; }
+.ptile { display: inline-grid; grid-template-rows: auto 1fr auto; width: 74px; height: 80px; padding: 5px 7px; border-radius: 8px; border: 2px solid var(--sec); color: var(--sec); background: color-mix(in srgb, var(--sec) 10%, var(--surface)); flex: none; transform: rotate(4deg); margin-top: 4px; }
+.ptile i { font-style: normal; font-family: var(--f-mono); font-size: 0.7rem; }
+.ptile b { font-family: var(--f-display); font-weight: 800; font-size: 1.6rem; line-height: 1; align-self: center; }
+.ptile small { font-size: 0.6rem; line-height: 1.1; color: var(--ink); opacity: 0.75; }
+@media (max-width: 420px) { .ptile { display: none; } }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+.panel + .panel { margin-top: 0; }
+.sec-title { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.sec-title h2 { font-size: 1.3rem; }
+.sec-title .count { font-family: var(--f-mono); font-size: 0.8rem; color: var(--muted); }
+
+/* Controles */
+.ctl { display: grid; gap: 14px; }
+.ctl-row { display: grid; gap: 6px; }
+.ctl-label { font-weight: 700; font-size: 0.92rem; }
+.seg { display: grid; grid-template-columns: repeat(3, auto); background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 3px; gap: 3px; }
+.seg button { border: 0; background: none; padding: 8px 6px; line-height: 1.2; border-radius: 11px; cursor: pointer; font-weight: 700; color: var(--muted); min-height: 42px; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 1px solid var(--line); background: var(--surface); padding: 7px 12px; border-radius: 999px; cursor: pointer; font-size: 0.9rem; min-height: 38px; display: inline-flex; align-items: center; gap: 6px; }
+.chip .n { color: var(--muted); font-size: 0.78rem; font-family: var(--f-mono); }
+.chip[aria-pressed="true"] { border-color: var(--sec); background: color-mix(in srgb, var(--sec) 14%, var(--surface)); font-weight: 700; }
+.chip[aria-pressed="false"] { opacity: 0.75; }
+.chip-group { display: grid; gap: 6px; }
+.chip-group > span { font-size: 0.8rem; color: var(--muted); }
+details.more summary { cursor: pointer; font-weight: 700; font-size: 0.92rem; color: var(--muted); min-height: 32px; display: flex; align-items: center; gap: 6px; }
+details.more[open] summary { margin-bottom: 10px; }
+
+.btn { border: 1px solid var(--line); background: var(--surface); padding: 11px 18px; border-radius: 10px; cursor: pointer; font-weight: 700; color: var(--ink); display: inline-flex; align-items: center; gap: 8px; justify-content: center; min-height: 46px; }
+.btn:hover { border-color: var(--ink); }
+.btn.primary { background: var(--sec); color: var(--accent-ink); border-color: var(--sec); }
+.btn.good { background: var(--good-soft); border-color: var(--good); }
+.btn.bad { background: var(--bad-soft); border-color: var(--bad); }
+.btn kbd { font-family: var(--f-mono); font-size: 0.7rem; border: 1px solid currentColor; border-radius: 4px; padding: 0 4px; opacity: 0.6; }
+@media (hover: none) { .btn kbd, .kbd-tip { display: none; } }
+.row { display: flex; gap: 10px; flex-wrap: wrap; }
+.row > .btn { flex: 1 1 140px; }
+
+/* Tarjetas */
+.deck { display: grid; gap: 14px; }
+.deck-top { display: flex; align-items: center; gap: 12px; }
+.bar { flex: 1; height: 8px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 99px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--good); border-radius: 99px; transition: width .3s; }
+.deck-count { font-family: var(--f-mono); font-size: 0.85rem; color: var(--muted); white-space: nowrap; }
+.flash { display: block; width: 100%; max-width: 560px; margin: 0 auto; height: clamp(250px, 52vw, 320px); perspective: 1200px; background: none; border: 0; padding: 0; cursor: pointer; text-align: center; }
+.flash-in { display: block; position: relative; width: 100%; height: 100%; transition: transform .45s cubic-bezier(.3,.7,.3,1); transform-style: preserve-3d; }
+.flash.is-flipped .flash-in { transform: rotateY(180deg); }
+.face { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 22px 18px 34px; border-radius: 16px; border: 1.5px solid var(--line); background: var(--surface); backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 10px 30px -18px rgb(0 0 0 / .35); }
+.face.back { transform: rotateY(180deg); background: var(--surface-2); border-color: var(--hue, var(--sec)); }
+.face .tag { position: absolute; top: 12px; left: 14px; font-size: 0.75rem; font-weight: 700; padding: 2px 9px; border-radius: 99px; background: color-mix(in srgb, var(--hue) 15%, transparent); color: var(--hue); }
+.face .ask { color: var(--muted); font-size: 0.95rem; }
+.face .big-name { font-family: var(--f-display); font-weight: 800; font-size: clamp(1.6rem, 6.5vw, 2.4rem); line-height: 1.1; text-wrap: balance; }
+.face .big-f { font-family: var(--f-mono); font-weight: 600; font-size: clamp(2.3rem, 11vw, 3.4rem); line-height: 1.1; color: var(--hue); }
+.face .big-f sup { font-size: 0.5em; vertical-align: 0.9em; }
+.face .big-f sub { font-size: 0.55em; }
+.face .states { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.face .states b { font-family: var(--f-mono); font-size: clamp(1.3rem, 5.5vw, 1.8rem); border: 2px solid var(--hue); color: var(--hue); border-radius: 10px; padding: 2px 12px; }
+.face .note { font-size: 0.88rem; color: var(--muted); max-width: 40ch; }
+.face .note .f { color: var(--ink); }
+.flip-hint { position: absolute; bottom: 12px; left: 0; right: 0; font-size: 0.78rem; color: var(--muted); }
+.fc-actions { display: flex; gap: 10px; max-width: 560px; width: 100%; margin: 0 auto; }
+.fc-actions .btn { flex: 1; }
+.kbd-tip { text-align: center; font-size: 0.8rem; color: var(--muted); }
+.done { text-align: center; display: grid; gap: 12px; justify-items: center; padding: 18px 4px; }
+.done h2 { font-size: 1.6rem; }
+.stats { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.stat { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 16px; min-width: 120px; }
+.stat b { display: block; font-family: var(--f-display); font-size: 1.8rem; line-height: 1.1; }
+.stat span { font-size: 0.82rem; color: var(--muted); }
+.miss-list { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.miss-list span { border: 1px solid var(--bad); background: var(--bad-soft); border-radius: 8px; padding: 3px 9px; font-size: 0.88rem; }
+@media (prefers-reduced-motion: reduce) { .flash-in, .bar i { transition: none; } }
+
+/* Tabla */
+.search { position: relative; }
+.search input { width: 100%; font: inherit; font-size: 16px; padding: 12px 14px 12px 42px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); min-height: 48px; }
+.search svg { position: absolute; left: 14px; top: 50%; translate: 0 -50%; width: 18px; height: 18px; color: var(--muted); }
+.jump { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.jump::-webkit-scrollbar { display: none; }
+.jump a { flex: none; text-decoration: none; color: var(--ink); border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 12px; font-size: 0.86rem; font-weight: 700; }
+.charge-block + .charge-block { margin-top: 14px; }
+.charge-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.charge-head b { font-family: var(--f-mono); font-size: 0.95rem; padding: 1px 10px; border-radius: 99px; color: var(--surface); background: var(--hue); }
+.charge-head span { font-size: 0.85rem; color: var(--muted); }
+.ion-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.ion { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--hue); border-radius: 8px; padding: 8px 12px; display: flex; flex-direction: column; gap: 1px; position: relative; min-width: 0; }
+.ion .f { font-size: 1.3rem; color: var(--hue); }
+.ion .nm { font-size: 0.92rem; overflow-wrap: anywhere; }
+.ion.known::after { content: "✓"; position: absolute; top: 6px; right: 9px; color: var(--good); font-weight: 700; font-size: 0.85rem; }
+.pairs { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+.pair { display: grid; grid-template-columns: auto 1fr 1fr; gap: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.pair .el { display: grid; place-items: center; padding: 6px 10px; background: var(--cat-soft); color: var(--cat); font-family: var(--f-display); font-weight: 800; font-size: 1.2rem; min-width: 52px; }
+.pair .ion { border: 0; border-left: 1px solid var(--line); border-radius: 0; }
+.pair .ion .f { font-size: 1.15rem; }
+table.ox { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+table.ox th, table.ox td { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align: left; vertical-align: middle; }
+table.ox th { font-size: 0.8rem; color: var(--muted); font-weight: 700; }
+table.ox td .f { color: var(--cat); }
+table.ox td.k { font-family: var(--f-mono); font-weight: 600; color: var(--cat); white-space: nowrap; }
+.ox-rows { display: grid; gap: 8px; }
+.ox-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; background: var(--surface); position: relative; }
+.ox-row .el { font-family: var(--f-display); font-weight: 800; min-width: 7.5em; }
+.ox-row .el small { font-family: var(--f-mono); font-weight: 500; color: var(--cat); margin-left: 4px; }
+.ox-row .st { display: flex; gap: 6px; flex-wrap: wrap; }
+.ox-row .st b { font-family: var(--f-mono); font-size: 0.88rem; border: 1.5px solid var(--cat); color: var(--cat); border-radius: 6px; padding: 0 8px; }
+.ox-row.known::after { content: "✓"; position: absolute; right: 10px; color: var(--good); font-weight: 700; }
+.foot-note { font-size: 0.88rem; color: var(--muted); margin-top: 10px; }
+.empty { text-align: center; color: var(--muted); padding: 20px; }
+@media (max-width: 480px) {
+  .panel { padding: 14px; }
+  main { gap: 14px; padding-top: 16px; }
+  .lede { font-size: 0.95rem; }
+  .ctl { gap: 10px; }
+  .seg button { font-size: 0.86rem; min-height: 44px; }
+  .face { padding: 40px 14px 34px; }
+  .ion-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ion .f { font-size: 1.15rem; }
+  .pairs { grid-template-columns: 1fr; }
+  table.ox { font-size: 0.86rem; }
+}
+</style>
+</head>
+<body>
+<canvas class="bg-deco" id="bgfx" aria-hidden="true"></canvas>
+<canvas class="fx-top" id="bgfx-top" aria-hidden="true"></canvas>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#tarjetas"><span class="brand-tile">SO₄</span><span class="brand-name">Iones</span></a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#tabla" data-v="tabla"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Tabla</a>
+      <a href="#tarjetas" data-v="tarjetas"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="14" height="18" rx="2"/><path d="M3 7v12a2 2 0 0 0 2 2"/></svg>Tarjetas</a>
+    </nav>
+    <button class="fx-btn" id="fx-toggle" type="button" aria-pressed="true">Fondo<span> animado</span>: <b>Sí</b></button>
+  </div>
+</header>
+<main id="view"></main>
+
+<script>
+{
+/* ===== Datos ===== */
+// q: carga con signo. g: grupo. Los nombres y las fórmulas siguen la guía de clase.
+const D = [];
+const add = (set, g, name, f, q, extra) => D.push({ id: set + ':' + name, set, g, name, f, q, ...(extra || {}) });
+
+// Cationes de número de oxidación fijo
+[[1, [['Ion hidrógeno', 'H'], ['Ion litio', 'Li'], ['Ion sodio', 'Na'], ['Ion potasio', 'K'], ['Ion rubidio', 'Rb'], ['Ion cesio', 'Cs'], ['Ion francio', 'Fr'], ['Ion plata', 'Ag']]],
+ [2, [['Ion berilio', 'Be'], ['Ion magnesio', 'Mg'], ['Ion calcio', 'Ca'], ['Ion estroncio', 'Sr'], ['Ion bario', 'Ba'], ['Ion zinc', 'Zn'], ['Ion cadmio', 'Cd']]],
+ [3, [['Ion aluminio', 'Al'], ['Ion boro', 'B'], ['Ion galio', 'Ga'], ['Ion indio', 'In'], ['Ion itrio', 'Y'], ['Ion escandio', 'Sc']]],
+ [4, [['Ion silicio', 'Si'], ['Ion zirconio', 'Zr'], ['Ion hafnio', 'Hf']]]
+].forEach(([q, l]) => l.forEach(([n, f]) => add('mono', 'fijos', n, f, q)));
+
+// Aniones monoatómicos
+[[-1, [['Fluoruro', 'F'], ['Cloruro', 'Cl'], ['Bromuro', 'Br'], ['Yoduro', 'I'], ['Hidruro', 'H']]],
+ [-2, [['Óxido', 'O'], ['Sulfuro', 'S'], ['Seleniuro', 'Se'], ['Telururo', 'Te']]],
+ [-3, [['Nitruro', 'N'], ['Fosfuro', 'P'], ['Arseniuro', 'As'], ['Antimoniuro', 'Sb']]],
+ [-4, [['Carburo', 'C'], ['Silicuro', 'Si']]]
+].forEach(([q, l]) => l.forEach(([n, f]) => add('mono', 'aniones', n, f, q)));
+
+// Cationes de número de oxidación variable: [símbolo, elemento, -oso, -ico]
+const VAR = [
+  ['1+, 2+', 1, 2, [['Hg', 'Mercurio', 'Mercuroso', 'Mercúrico'], ['Cu', 'Cobre', 'Cuproso', 'Cúprico']]],
+  ['1+, 3+', 1, 3, [['Au', 'Oro', 'Auroso', 'Áurico']]],
+  ['2+, 3+', 2, 3, [['Fe', 'Hierro', 'Ferroso', 'Férrico'], ['Co', 'Cobalto', 'Cobaltoso', 'Cobáltico'], ['Ni', 'Níquel', 'Niqueloso', 'Niquélico']]],
+  ['2+, 4+', 2, 4, [['Pb', 'Plomo', 'Plumboso', 'Plúmbico'], ['Sn', 'Estaño', 'Estanoso', 'Estánico'], ['Pt', 'Platino', 'Platinoso', 'Platínico'], ['C', 'Carbono', 'Carbonoso', 'Carbónico'], ['Ge', 'Germanio', 'Germanioso', 'Germánico']]],
+  ['3+, 5+', 3, 5, [['Bi', 'Bismuto', 'Bismutoso', 'Bismútico'], ['As', 'Arsénico', 'Arsenioso', 'Arsénico'], ['Sb', 'Antimonio', 'Antimonioso', 'Antimónico'], ['N', 'Nitrógeno', 'Nitroso', 'Nítrico'], ['P', 'Fósforo', 'Fosforoso', 'Fosfórico']]]
+];
+VAR.forEach(([, lo, hi, l]) => l.forEach(([f, el, oso, ico]) => {
+  add('mono', 'variables', oso, f, lo, { el, pair: [oso, lo, ico, hi] });
+  add('mono', 'variables', ico, f, hi, { el, pair: [oso, lo, ico, hi] });
+}));
+
+// Cloro, bromo y yodo como cationes
+const HALO = [['Cl', 'Cloro', ['Hipocloroso', 'Cloroso', 'Clórico', 'Perclórico']], ['Br', 'Bromo', ['Hipobromoso', 'Bromoso', 'Brómico', 'Perbrómico']], ['I', 'Yodo', ['Hipoyodoso', 'Yodoso', 'Yódico', 'Peryódico']]];
+HALO.forEach(([f, el, ns]) => ns.forEach((n, i) => add('mono', 'halo', n, f, [1, 3, 5, 7][i], { el })));
+
+// Elementos con varios números de oxidación
+const VARIOS = [['V', 'Vanadio', [2, 3, 4, 5]], ['Mn', 'Manganeso', [2, 3, 4, 6, 7]], ['Mo', 'Molibdeno', [2, 3, 4, 5, 6]], ['Cr', 'Cromo', [2, 3, 6]], ['S', 'Azufre', [2, 4, 6]], ['Se', 'Selenio', [2, 4, 6]], ['Te', 'Telurio', [2, 4, 6]]];
+VARIOS.forEach(([f, n, st]) => add('mono', 'varios', n, f, 0, { states: st }));
+
+// Iones poliatómicos
+[[1, [['Amonio', 'NH4']]],
+ [-1, [['Acetato', 'C2H3O2'], ['Hidrógeno carbonato', 'HCO3'], ['Hidrógeno sulfato', 'HSO4'], ['Hidrógeno sulfito', 'HSO3'], ['Fosfato de dihidrógeno', 'H2PO4'], ['Cianuro', 'CN'],
+   ['Hipoclorito', 'ClO'], ['Clorito', 'ClO2'], ['Clorato', 'ClO3'], ['Perclorato', 'ClO4'], ['Hipobromito', 'BrO'], ['Bromito', 'BrO2'], ['Bromato', 'BrO3'], ['Perbromato', 'BrO4'],
+   ['Hipoyodito', 'IO'], ['Yodito', 'IO2'], ['Yodato', 'IO3'], ['Peryodato', 'IO4'], ['Hidróxido', 'OH'], ['Nitrito', 'NO2'], ['Nitrato', 'NO3'], ['Permanganato', 'MnO4'], ['Sulfocianuro', 'CNS'], ['Bismutato', 'BiO3']]],
+ [-2, [['Carbonato', 'CO3'], ['Cromato', 'CrO4'], ['Dicromato', 'Cr2O7'], ['Oxalato', 'C2O4'], ['Fosfato de hidrógeno', 'HPO4'], ['Manganato', 'MnO4'], ['Sulfato', 'SO4'], ['Sulfito', 'SO3'], ['Metasilicato', 'SiO3']]],
+ [-3, [['Arseniato', 'AsO4'], ['Arsenito', 'AsO3'], ['Fosfito', 'PO3'], ['Fosfato', 'PO4'], ['Borato', 'BO3'], ['Bismutito', 'BiO3'], ['Ferricianuro o hexacianoferrato (III)', 'Fe(CN)6']]],
+ [-4, [['Ortosilicato', 'SiO4'], ['Ferrocianuro o hexacianoferrato (II)', 'Fe(CN)6']]]
+].forEach(([q, l]) => l.forEach(([n, f]) => add('poly', 'p' + (q > 0 ? 'c' : -q), n, f, q)));
+
+const GROUPS = {
+  fijos: { label: 'Cationes de n.º de oxidación fijo', short: 'Cationes fijos', hue: 'var(--cat)' },
+  aniones: { label: 'Aniones monoatómicos', short: 'Aniones', hue: 'var(--an)' },
+  variables: { label: 'Cationes de n.º de oxidación variable', short: 'Cationes variables', hue: 'var(--ion)' },
+  halo: { label: 'Cloro, bromo y yodo', short: 'Cl, Br, I', hue: 'var(--t3)' },
+  varios: { label: 'Elementos con varios n.º de oxidación', short: 'Varios n.º de oxidación', hue: 'var(--gold)' },
+  pc: { label: 'Poliatómico 1+', short: '1+', hue: 'var(--cat)' },
+  p1: { label: 'Poliatómico 1−', short: '1−', hue: 'var(--an)' },
+  p2: { label: 'Poliatómico 2−', short: '2−', hue: 'var(--teo)' },
+  p3: { label: 'Poliatómico 3−', short: '3−', hue: 'var(--t2)' },
+  p4: { label: 'Poliatómico 4−', short: '4−', hue: 'var(--vul)' }
+};
+const MONO_G = ['fijos', 'aniones', 'variables', 'halo', 'varios'], POLY_G = ['pc', 'p1', 'p2', 'p3', 'p4'];
+
+/* ===== Utilidades ===== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ch = q => `${Math.abs(q)}${q > 0 ? '+' : '−'}`;
+const fmtF = f => esc(f).replace(/([A-Za-z\)])(\d+)/g, '$1<sub>$2</sub>');
+const ionF = c => `${fmtF(c.f)}<sup>${ch(c.q)}</sup>`;
+const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+const hueOf = c => c.q > 0 ? 'var(--cat)' : c.q < 0 ? 'var(--an)' : 'var(--gold)';
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('iones-' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('iones-' + k, JSON.stringify(v)); } catch (e) { } }
+};
+let known = new Set(store.get('known', []));
+const saveKnown = () => store.set('known', [...known]);
+
+/* ===== Fondo reactivo: átomos que flotan, se enlazan, siguen el dedo y "reaccionan" ===== */
+const FX = (() => {
+  const cv = document.getElementById('bgfx');
+  const noop = { burst() { }, refresh() { }, setOn() { }, on: false };
+  if (!cv || !cv.getContext) return noop;
+  const ctx = cv.getContext('2d');
+  const top = document.getElementById('bgfx-top'), tctx = top.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SYMS = [['H⁺', 1], ['O²⁻', 8], ['Na⁺', 11], ['Cl⁻', 17], ['S²⁻', 16], ['Fe³⁺', 26], ['Cu²⁺', 29], ['Ca²⁺', 20], ['K⁺', 19], ['Mg²⁺', 12], ['N³⁻', 7], ['Al³⁺', 13], ['OH⁻', 8], ['Zn²⁺', 30]];
+  let W = 0, H = 0, dpr = 1, parts = [], sparks = [], waves = [], bubbles = [];
+  let col = {}, raf = 0, last = 0, lastScroll = scrollY;
+  const ptr = { x: -9999, y: -9999, on: false };
+  let on = true;
+  try { on = localStorage.getItem('iones-fondo') !== 'off'; } catch (e) { }
+
+  function readColors() {
+    const cs = getComputedStyle(document.body), g = n => cs.getPropertyValue(n).trim();
+    col = { list: ['--teo', '--ion', '--prac', '--vul', '--gold', '--t2', '--t3'].map(g), sec: g('--sec') || g('--accent'), good: g('--good'), bad: g('--bad'), ink: g('--ink'),
+      alpha: parseFloat(g('--fx-op')) || 0.5 };
+    parts.forEach(p => { p.color = col.list[p.ci % col.list.length]; });
+  }
+  function make(x, y) {
+    const [sym, z] = SYMS[Math.floor(Math.random() * SYMS.length)];
+    const a = Math.random() * Math.PI * 2, sp = 8 + Math.random() * 14;
+    const ci = Math.floor(Math.random() * 7);
+    return { x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: 14 + Math.random() * 8 + (sym.length > 2 ? 3 : 0), sym, z, ci, color: col.list[ci], glow: 0 };
+  }
+  function resize() {
+    W = innerWidth; H = innerHeight; dpr = Math.min(2, devicePixelRatio || 1);
+    for (const [c, x] of [[cv, ctx], [top, tctx]]) { c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    const n = Math.round(Math.max(16, Math.min(44, (W * H) / 24000)));
+    while (parts.length < n) parts.push(make(Math.random() * W, Math.random() * H));
+    parts.length = n;
+  }
+  function burst(x, y, kind) {
+    if (!on || reduce) return;
+    const c = kind === 'good' ? col.good : kind === 'bad' ? col.bad : kind || col.list[Math.floor(Math.random() * col.list.length)];
+    const big = kind !== 'bad';
+    const n = big ? 22 : 10;
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2 + Math.random() * 0.4, sp = (big ? 160 : 90) + Math.random() * 180;
+      sparks.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 0.9 + Math.random() * 0.4, t: 0, c: Math.random() < 0.6 ? c : col.list[Math.floor(Math.random() * 7)], r: 2 + Math.random() * 2.5 });
+    }
+    waves.push({ x, y, t: 0, life: 0.8, c, max: big ? 150 : 80 });
+    if (big) for (let i = 0; i < 7; i++) bubbles.push({ x: x + (Math.random() - 0.5) * 60, y, vy: -(40 + Math.random() * 60), t: 0, life: 1.4 + Math.random() * 0.8, r: 3 + Math.random() * 6, c, w: Math.random() * 6 });
+    for (const p of parts) {
+      const dx = p.x - x, dy = p.y - y, d = Math.hypot(dx, dy) || 1;
+      if (d < 220) { const f = (220 - d) * (big ? 2.4 : 1.2); p.vx += (dx / d) * f; p.vy += (dy / d) * f; p.glow = 1; }
+    }
+    if (!raf) loop(performance.now());
+  }
+  function step(dt) {
+    const sc = scrollY - lastScroll; lastScroll = scrollY;
+    for (const p of parts) {
+      if (sc) p.y -= sc * 0.25;
+      if (ptr.on) {
+        const dx = ptr.x - p.x, dy = ptr.y - p.y, d = Math.hypot(dx, dy) || 1;
+        if (d < 200) {
+          const f = d < 60 ? -260 : 70;
+          p.vx += (dx / d) * f * dt; p.vy += (dy / d) * f * dt;
+          p.vx += (-dy / d) * 40 * dt; p.vy += (dx / d) * 40 * dt; // giran alrededor del dedo
+          p.glow = Math.min(1, p.glow + dt * 3);
+        }
+      }
+      const sp = Math.hypot(p.vx, p.vy);
+      const target = 14;
+      const k = sp > target ? 0.97 : 1.02;
+      p.vx *= Math.pow(k, dt * 60); p.vy *= Math.pow(k, dt * 60);
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      p.glow = Math.max(0, p.glow - dt * 0.8);
+      const m = 40;
+      if (p.x < -m) p.x = W + m; else if (p.x > W + m) p.x = -m;
+      if (p.y < -m) p.y = H + m; else if (p.y > H + m) p.y = -m;
+    }
+    for (const s of sparks) { s.t += dt; s.x += s.vx * dt; s.y += s.vy * dt; s.vx *= 0.94; s.vy = s.vy * 0.94 + 30 * dt; }
+    for (const w of waves) w.t += dt;
+    for (const b of bubbles) { b.t += dt; b.y += b.vy * dt; b.x += Math.sin(b.t * 6 + b.w) * 0.6; }
+    sparks = sparks.filter(s => s.t < s.life); waves = waves.filter(w => w.t < w.life); bubbles = bubbles.filter(b => b.t < b.life);
+  }
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    const A = col.alpha;
+    // enlaces
+    ctx.lineWidth = 1.6;
+    for (let i = 0; i < parts.length; i++) for (let j = i + 1; j < parts.length; j++) {
+      const a = parts[i], b = parts[j], dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
+      if (d2 > 130 * 130) continue;
+      const d = Math.sqrt(d2), al = (1 - d / 130) * 0.55 * A * (1 + Math.max(a.glow, b.glow));
+      ctx.strokeStyle = a.color; ctx.globalAlpha = Math.min(1, al);
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      if (d < 70) { // doble enlace
+        const nx = -dy / d * 4, ny = dx / d * 4;
+        ctx.beginPath(); ctx.moveTo(a.x + nx, a.y + ny); ctx.lineTo(b.x + nx, b.y + ny); ctx.stroke();
+      }
+    }
+    // átomos
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    for (const p of parts) {
+      const g = p.glow;
+      ctx.globalAlpha = (0.16 + g * 0.2) * A * 1.6;
+      ctx.fillStyle = p.color;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r + g * 5, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = Math.min(1, (0.6 + g * 0.4) * A * 1.4);
+      ctx.strokeStyle = p.color; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r + g * 5, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = p.color;
+      ctx.font = `800 ${Math.round(p.r * (p.sym.length > 2 ? 0.72 : 0.9))}px 'Bricolage Grotesque', system-ui, sans-serif`;
+      ctx.fillText(p.sym, p.x, p.y + 1);
+    }
+    ctx.globalAlpha = 1;
+  }
+  function drawTop() {
+    const c = tctx;
+    c.clearRect(0, 0, W, H);
+    for (const w of waves) {
+      const k = w.t / w.life;
+      c.globalAlpha = (1 - k) * 0.8; c.strokeStyle = w.c; c.lineWidth = 3 * (1 - k) + 1;
+      c.beginPath(); c.arc(w.x, w.y, 10 + k * w.max, 0, Math.PI * 2); c.stroke();
+    }
+    for (const s of sparks) {
+      c.globalAlpha = 1 - s.t / s.life; c.fillStyle = s.c;
+      c.beginPath(); c.arc(s.x, s.y, s.r, 0, Math.PI * 2); c.fill();
+    }
+    for (const b of bubbles) {
+      c.globalAlpha = (1 - b.t / b.life) * 0.8; c.strokeStyle = b.c; c.lineWidth = 1.5;
+      c.beginPath(); c.arc(b.x, b.y, b.r, 0, Math.PI * 2); c.stroke();
+    }
+    c.globalAlpha = 1;
+  }
+  function loop(t) {
+    const dt = Math.min(0.05, (t - (last || t)) / 1000); last = t;
+    if (on && !document.hidden && !reduce) { step(dt); draw(); drawTop(); raf = requestAnimationFrame(loop); }
+    else { raf = 0; last = 0; }
+  }
+  function start() { if (!raf && on && !reduce) { last = 0; raf = requestAnimationFrame(loop); } }
+  function setOn(v) {
+    on = v; try { localStorage.setItem('iones-fondo', v ? 'on' : 'off'); } catch (e) { }
+    cv.hidden = top.hidden = !v; if (v) { readColors(); reduce ? draw() : start(); }
+  }
+
+  addEventListener('resize', () => { resize(); if (reduce) draw(); });
+  addEventListener('pointermove', e => { ptr.x = e.clientX; ptr.y = e.clientY; ptr.on = true; }, { passive: true });
+  addEventListener('pointerdown', e => {
+    ptr.x = e.clientX; ptr.y = e.clientY; ptr.on = true;
+    if (!e.target.closest('button, a, input, select, label, textarea, .qcard, .flash, .tile, .grp, .panel, .opt, table, .ion, .pair, .ox-row, .chips, .seg, .jump, .search, .nav, .top, .ctl, details')) burst(e.clientX, e.clientY);
+  }, { passive: true });
+  addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') ptr.on = false; }, { passive: true });
+  addEventListener('pointercancel', () => { ptr.on = false; });
+  document.addEventListener('mouseleave', () => { ptr.on = false; });
+  document.addEventListener('visibilitychange', start);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', readColors);
+
+  readColors(); resize();
+  cv.hidden = top.hidden = !on;
+  if (on) reduce ? draw() : start();
+  return { burst, refresh: readColors, setOn, get on() { return on; } };
+})();
+
+
+/* ===== Vista: tabla ===== */
+const attrs = (names, fs) => `data-s="${esc(norm(names + ' ' + fs))}" data-n="${esc(names)}" data-f="${esc(fs)}"`;
+const ionTile = c => `<div class="ion${known.has(c.id) ? ' known' : ''}" style="--hue:${hueOf(c)}" ${attrs(c.name + ' ' + (c.el || ''), c.f)}><span class="f">${ionF(c)}</span><span class="nm">${esc(c.name)}</span></div>`;
+const byCharge = (g, title, sub) => {
+  const list = D.filter(c => c.g === g || (Array.isArray(g) && g.includes(c.g)));
+  const qs = [...new Set(list.map(c => c.q))];
+  return qs.map(q => `<div class="charge-block"><div class="charge-head" style="--hue:${q > 0 ? 'var(--cat)' : 'var(--an)'}"><b>${ch(q)}</b><span>${list.filter(c => c.q === q).length} iones</span></div>
+    <div class="ion-grid">${list.filter(c => c.q === q).map(ionTile).join('')}</div></div>`).join('');
+};
+
+function viewTabla() {
+  const fijos = D.filter(c => c.g === 'fijos'), an = D.filter(c => c.g === 'aniones'), poly = D.filter(c => c.set === 'poly');
+  const pairBlocks = VAR.map(([lab, lo, hi, l]) => `<div class="charge-block"><div class="charge-head" style="--hue:var(--ion)"><b>${lab}</b><span>-oso: menor · -ico: mayor</span></div>
+    <div class="pairs">${l.map(([f]) => {
+      const a = D.find(c => c.g === 'variables' && c.f === f && c.q === lo), b = D.find(c => c.g === 'variables' && c.f === f && c.q === hi);
+      return `<div class="pair" ${attrs(a.name + ' ' + b.name + ' ' + a.el, f)}><span class="el">${esc(f)}</span>${ionTile(a)}${ionTile(b)}</div>`;
+    }).join('')}</div></div>`).join('');
+  const haloRows = [['hipo- -oso', 1, 0], ['-oso', 3, 1], ['-ico', 5, 2], ['per- -ico', 7, 3]];
+  const halo = `<table class="ox"><thead><tr><th>N.º ox.</th>${HALO.map(([f, el]) => `<th>${esc(el)} (${esc(f)})</th>`).join('')}</tr></thead><tbody>
+    ${haloRows.map(([, q, i]) => `<tr ${attrs(HALO.map(h => h[2][i] + ' ' + h[1]).join(' '), HALO.map(h => h[0]).join(' '))}><td class="k">${q}+</td>${HALO.map(([f, , ns]) => `<td><span class="f">${esc(f)}<sup>${q}+</sup></span><br>${esc(ns[i])}${known.has('mono:' + ns[i]) ? ' <span style="color:var(--good)">✓</span>' : ''}</td>`).join('')}</tr>`).join('')}
+  </tbody></table>`;
+  const varios = `<div class="ox-rows">${D.filter(c => c.g === 'varios').map(c => `<div class="ox-row${known.has(c.id) ? ' known' : ''}" ${attrs(c.name, c.f)}><span class="el">${esc(c.name)}<small>${esc(c.f)}</small></span><span class="st">${c.states.map(s => `<b>${s}+</b>`).join('')}</span></div>`).join('')}</div>`;
+
+  const secs = [
+    ['t-fijos', 'Cationes con número de oxidación invariable', fijos.length, byCharge('fijos')],
+    ['t-aniones', 'Aniones con número de oxidación invariable', an.length, byCharge('aniones')],
+    ['t-variables', 'Cationes con número de oxidación variable', D.filter(c => c.g === 'variables').length, pairBlocks + `<p class="foot-note">Con dos números de oxidación, el nombre termina en <b>-oso</b> para el menor y en <b>-ico</b> para el mayor.</p>`],
+    ['t-varios', 'Cationes con mayor cantidad de números de oxidación', D.filter(c => c.g === 'halo' || c.g === 'varios').length, `<div class="charge-block"><div class="charge-head" style="--hue:var(--t3)"><b>Cl · Br · I</b><span>1+, 3+, 5+, 7+</span></div><div style="overflow-x:auto">${halo}</div></div>
+      <div class="charge-block"><div class="charge-head" style="--hue:var(--gold)"><b>V · Mn · Mo · Cr · S · Se · Te</b></div>${varios}</div>`],
+    ['t-poli', 'Iones poliatómicos', poly.length, byCharge(POLY_G)]
+  ];
+  $('#view').innerHTML = `
+    <section class="page-head"><div><h1>Números de oxidación de especies químicas</h1>
+      <p class="lede">Iones monoatómicos y poliatómicos ordenados por su carga. Los cationes van en naranja y los aniones en azul; la ✓ marca los que ya te sabes en las tarjetas.</p></div>
+      <span class="ptile" aria-hidden="true"><i>16</i><b>S</b><small>2+ 4+ 6+</small></span></section>
+    <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="q" type="search" placeholder="Buscar por nombre o fórmula (sulfato, Fe, NO3…)" autocomplete="off" aria-label="Buscar ion"></div>
+    <nav class="jump" aria-label="Ir a">${secs.map(([id, t]) => `<a href="#${id}">${esc(t.replace('Cationes con número de oxidación ', 'Cationes ').replace('Aniones con número de oxidación invariable', 'Aniones').replace('mayor cantidad de números de oxidación', 'varios n.º ox.').replace('Cationes invariable', 'Cationes fijos').replace('Cationes variable', 'Cationes variables'))}</a>`).join('')}</nav>
+    ${secs.map(([id, t, n, body]) => `<section class="panel" id="${id}" data-sec><div class="sec-title"><h2>${esc(t)}</h2><span class="count">${n}</span></div>${body}</section>`).join('')}
+    <p class="empty" id="no-res" hidden>No hay iones con ese nombre o fórmula.</p>
+    <p class="foot-note">*En cloro, bromo y yodo, el nombre cambia solo en la raíz: hipobromoso, bromoso, brómico y perbrómico; hipoyodoso, yodoso, yódico y peryódico.</p>`;
+  $('#q').addEventListener('input', e => filterTable(e.target.value));
+  document.querySelectorAll('.jump a').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); document.getElementById(a.getAttribute('href').slice(1))?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }));
+}
+function filterTable(v) {
+  const raw = v.trim().replace(/[⁺⁻+\-−\s]/g, ''), t = norm(v).replace(/[⁺⁻+\-−]/g, '');
+  const cs = /[A-Z]/.test(raw); // con mayúsculas, la fórmula se compara respetándolas (SO4 no encuentra AsO4)
+  let total = 0;
+  document.querySelectorAll('[data-sec]').forEach(sec => {
+    let n = 0;
+    sec.querySelectorAll('[data-s]').forEach(el => {
+      if (el.parentElement.closest('[data-s]')) return; // fichas dentro de un par: se filtra el par
+      const hit = !t || (cs ? el.dataset.f.split(' ').some(f => f.includes(raw)) || norm(el.dataset.n).includes(t) : el.dataset.s.includes(t));
+      el.hidden = !hit; if (hit) n++;
+    });
+    sec.querySelectorAll('.charge-block').forEach(b => { b.hidden = !!t && !b.querySelector('[data-s]:not([hidden])'); });
+    sec.hidden = !!t && !n; total += n;
+  });
+  $('#no-res').hidden = total > 0;
+}
+
+/* ===== Vista: tarjetas ===== */
+const cfg = Object.assign({ set: 'ambos', dir: 'nf', groups: [...MONO_G, ...POLY_G] }, store.get('cfg', {}));
+let deck = null;
+const poolFor = c => D.filter(x => (c.set === 'ambos' || x.set === c.set) && c.groups.includes(x.g));
+
+function newDeck(ids) {
+  const list = ids ? ids.map(id => D.find(c => c.id === id)) : shuffle(poolFor(cfg));
+  deck = { queue: list.map(c => c.id), total: list.length, ok: 0, firstTry: 0, missed: new Set(), cur: null, dir: null, flipped: false };
+  nextCard();
+}
+function nextCard() {
+  deck.cur = deck.queue.shift() || null;
+  deck.flipped = false;
+  deck.dir = cfg.dir === 'mix' ? (Math.random() < 0.5 ? 'nf' : 'fn') : cfg.dir;
+  renderCard();
+}
+
+function viewTarjetas() {
+  const nMono = D.filter(c => c.set === 'mono').length, nPoly = D.filter(c => c.set === 'poly').length;
+  const chip = g => `<button class="chip" type="button" data-g="${g}" aria-pressed="${cfg.groups.includes(g)}">${esc(GROUPS[g].short)}<span class="n">${D.filter(c => c.g === g).length}</span></button>`;
+  $('#view').innerHTML = `
+    <section class="page-head"><div><h1>Tarjetas de iones</h1>
+      <p class="lede">Elige qué iones repasar y en qué dirección. Toca la tarjeta para voltearla y marca si la sabías: las que no, vuelven a salir unas tarjetas después.</p></div>
+      <span class="ptile" aria-hidden="true"><i>7</i><b>NO<sub style="font-size:.5em">3</sub></b><small>Nitrato</small></span></section>
+    <section class="panel ctl" aria-label="Opciones">
+      <div class="ctl-row"><span class="ctl-label">Iones</span>
+        <div class="seg" id="set">${[['mono', `Monoatómicos`], ['poly', `Poliatómicos`], ['ambos', 'Ambos']].map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${cfg.set === v}">${l}</button>`).join('')}</div></div>
+      <div class="ctl-row"><span class="ctl-label">Dirección</span>
+        <div class="seg" id="dir">${[['nf', 'Nombre → fórmula'], ['fn', 'Fórmula → nombre'], ['mix', 'Mezclado']].map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${cfg.dir === v}">${l}</button>`).join('')}</div></div>
+      <details class="more" id="more"><summary>Elegir grupos <span class="muted" id="g-sum"></span></summary>
+        <div class="ctl">
+          <div class="chip-group" id="cg-mono"><span>Monoatómicos · ${nMono}</span><div class="chips">${MONO_G.map(chip).join('')}</div></div>
+          <div class="chip-group" id="cg-poly"><span>Poliatómicos por carga · ${nPoly}</span><div class="chips">${POLY_G.map(chip).join('')}</div></div>
+        </div></details>
+    </section>
+    <section class="deck" id="deck" aria-live="polite"></section>
+    <p class="kbd-tip">Teclado: <b>espacio</b> voltea · <b>1</b> no la sabía · <b>2</b> la sabía</p>
+    <div class="row" style="justify-content:center"><button class="btn" type="button" id="reset-known" style="flex:0 1 auto">Borrar progreso guardado</button></div>`;
+
+  $('#set').onclick = e => { const b = e.target.closest('button'); if (!b) return; cfg.set = b.dataset.v; applyCfg(); };
+  $('#dir').onclick = e => { const b = e.target.closest('button'); if (!b) return; cfg.dir = b.dataset.v; applyCfg(true); };
+  $('#more').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    const g = b.dataset.g, has = cfg.groups.includes(g);
+    const inSet = cfg.set === 'mono' ? MONO_G : cfg.set === 'poly' ? POLY_G : [...MONO_G, ...POLY_G];
+    if (has && cfg.groups.filter(x => inSet.includes(x)).length === 1) return; // al menos un grupo
+    cfg.groups = has ? cfg.groups.filter(x => x !== g) : [...cfg.groups, g];
+    applyCfg();
+  });
+  $('#reset-known').onclick = () => {
+    const b = $('#reset-known');
+    if (b.dataset.sure) { known = new Set(); saveKnown(); b.textContent = 'Progreso borrado'; delete b.dataset.sure; renderCard(); }
+    else { b.dataset.sure = '1'; b.textContent = 'Toca otra vez para confirmar'; setTimeout(() => { if (b.isConnected && b.dataset.sure) { delete b.dataset.sure; b.textContent = 'Borrar progreso guardado'; } }, 3000); }
+  };
+  syncCtl();
+  if (!deck) newDeck(); else renderCard();
+}
+function syncCtl() {
+  document.querySelectorAll('#set button').forEach(b => b.setAttribute('aria-pressed', cfg.set === b.dataset.v));
+  document.querySelectorAll('#dir button').forEach(b => b.setAttribute('aria-pressed', cfg.dir === b.dataset.v));
+  document.querySelectorAll('#more .chip').forEach(b => b.setAttribute('aria-pressed', cfg.groups.includes(b.dataset.g)));
+  $('#cg-mono').hidden = cfg.set === 'poly'; $('#cg-poly').hidden = cfg.set === 'mono';
+  $('#g-sum').textContent = `· ${poolFor(cfg).length} tarjetas`;
+}
+function applyCfg(dirOnly) {
+  // si un conjunto se quedó sin grupos, se activan todos los de ese conjunto
+  if (cfg.set !== 'poly' && !MONO_G.some(g => cfg.groups.includes(g))) cfg.groups.push(...MONO_G);
+  if (cfg.set !== 'mono' && !POLY_G.some(g => cfg.groups.includes(g))) cfg.groups.push(...POLY_G);
+  store.set('cfg', cfg); syncCtl();
+  if (dirOnly && deck && deck.cur) { deck.dir = cfg.dir === 'mix' ? (Math.random() < 0.5 ? 'nf' : 'fn') : cfg.dir; deck.flipped = false; renderCard(); }
+  else newDeck();
+}
+
+function faceHTML(c, side) {
+  const g = GROUPS[c.g], hue = c.g === 'varios' ? 'var(--gold)' : hueOf(c);
+  const tag = `<span class="tag" style="--hue:${g.hue}">${esc(g.label)}</span>`;
+  const formula = `<span class="big-f">${ionF(c)}</span>`, name = `<span class="big-name">${esc(c.name)}</span>`;
+  if (c.g === 'varios') {
+    if (side === 'front') return deck.dir === 'nf'
+      ? `${tag}<span class="big-name">${esc(c.name)} <span class="f" style="color:var(--gold)">(${esc(c.f)})</span></span><span class="ask">¿Qué números de oxidación tiene?</span>`
+      : `${tag}<span class="states" style="--hue:var(--gold)">${c.states.map(s => `<b>${s}+</b>`).join('')}</span><span class="ask">¿Qué elemento tiene estos números de oxidación?</span>`;
+    return `${tag}<span class="big-name">${esc(c.name)} <span class="f" style="color:var(--gold)">(${esc(c.f)})</span></span><span class="states" style="--hue:var(--gold)">${c.states.map(s => `<b>${s}+</b>`).join('')}</span>`;
+  }
+  if (side === 'front') return deck.dir === 'nf' ? `${tag}${name}<span class="ask">¿Cuál es su fórmula?</span>` : `${tag}${formula}<span class="ask">¿Cómo se llama?</span>`;
+  let note = '';
+  if (c.pair) { const [a, qa, b, qb] = c.pair; note = `${esc(c.el)}: ${esc(a)} <span class="f">${esc(c.f)}<sup>${qa}+</sup></span> · ${esc(b)} <span class="f">${esc(c.f)}<sup>${qb}+</sup></span>`; }
+  else if (c.g === 'halo') note = `${esc(c.el)} con n.º de oxidación ${ch(c.q)}`;
+  else if (c.set === 'poly') note = `Ion poliatómico · carga ${ch(c.q)}`;
+  else note = c.q > 0 ? `Catión · carga ${ch(c.q)}` : `Anión · carga ${ch(c.q)}`;
+  return `${tag}${deck.dir === 'nf' ? formula + name : name + formula}<span class="note">${note}</span>`;
+}
+
+function renderCard() {
+  const box = $('#deck'); if (!box) return;
+  const prog = `<div class="deck-top"><div class="bar" aria-hidden="true"><i style="width:${deck.total ? (deck.ok / deck.total) * 100 : 0}%"></i></div><span class="deck-count">${deck.ok} / ${deck.total}</span></div>`;
+  if (!deck.cur) {
+    const miss = [...deck.missed].map(id => D.find(c => c.id === id));
+    box.innerHTML = `${prog}<div class="panel done"><h2>Terminaste el mazo</h2>
+      <div class="stats"><div class="stat"><b>${deck.firstTry}</b><span>a la primera</span></div><div class="stat"><b>${miss.length}</b><span>para repasar</span></div></div>
+      ${miss.length ? `<div class="miss-list">${miss.map(c => `<span>${esc(c.name)}${c.g === 'varios' ? '' : ` · <span class="f">${ionF(c)}</span>`}</span>`).join('')}</div>` : '<p class="muted">Te sabías todas a la primera.</p>'}
+      <div class="row" style="width:100%;max-width:520px">${miss.length ? '<button class="btn primary" type="button" id="again-miss">Repasar las que fallé</button>' : ''}<button class="btn" type="button" id="again">Barajar de nuevo</button></div></div>`;
+    $('#again').onclick = () => newDeck();
+    if (miss.length) $('#again-miss').onclick = () => newDeck(shuffle(miss.map(c => c.id)));
+    if (deck.firstTry === deck.total && deck.total) [0, 250, 500].forEach((t, i) => setTimeout(() => FX.burst(innerWidth * (0.25 + 0.25 * i), innerHeight * 0.35, 'good'), t));
+    return;
+  }
+  const c = D.find(x => x.id === deck.cur);
+  box.innerHTML = `${prog}
+    <button class="flash${deck.flipped ? ' is-flipped' : ''}" type="button" id="flash" aria-label="Voltear tarjeta">
+      <span class="flash-in"><span class="face front" style="--hue:${hueOf(c)}">${faceHTML(c, 'front')}<span class="flip-hint">Toca para ver la respuesta</span></span>
+      <span class="face back" style="--hue:${c.g === 'varios' ? 'var(--gold)' : hueOf(c)}">${faceHTML(c, 'back')}</span></span></button>
+    <div class="fc-actions" id="acts">${deck.flipped
+      ? `<button class="btn bad" type="button" id="no"><kbd>1</kbd> No la sabía</button><button class="btn good" type="button" id="si"><kbd>2</kbd> La sabía</button>`
+      : `<button class="btn primary" type="button" id="show"><kbd>espacio</kbd> Ver respuesta</button>`}</div>`;
+  $('#flash').onclick = flip;
+  if (deck.flipped) { $('#no').onclick = () => grade(false); $('#si').onclick = () => grade(true); }
+  else $('#show').onclick = flip;
+}
+function flip() {
+  deck.flipped = !deck.flipped;
+  $('#flash').classList.toggle('is-flipped', deck.flipped);
+  const acts = $('#acts');
+  acts.innerHTML = deck.flipped
+    ? `<button class="btn bad" type="button" id="no"><kbd>1</kbd> No la sabía</button><button class="btn good" type="button" id="si"><kbd>2</kbd> La sabía</button>`
+    : `<button class="btn primary" type="button" id="show"><kbd>espacio</kbd> Ver respuesta</button>`;
+  if (deck.flipped) { $('#no').onclick = () => grade(false); $('#si').onclick = () => grade(true); }
+  else $('#show').onclick = flip;
+}
+function grade(ok) {
+  const id = deck.cur, r = $('#flash').getBoundingClientRect();
+  FX.burst(r.left + r.width / 2, r.top + r.height / 2, ok ? 'good' : 'bad');
+  if (ok) {
+    deck.ok++;
+    if (!deck.missed.has(id)) { deck.firstTry++; known.add(id); } else known.delete(id);
+  } else {
+    deck.missed.add(id); known.delete(id);
+    deck.queue.splice(Math.min(deck.queue.length, 3 + Math.floor(Math.random() * 3)), 0, id);
+  }
+  saveKnown();
+  nextCard();
+}
+document.addEventListener('keydown', e => {
+  if (!deck || !$('#flash') || e.target.closest('input, textarea, select') || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === ' ' || e.key === 'Enter') { if (e.target.closest('button') && e.target.id !== 'flash' && e.key === 'Enter') return; e.preventDefault(); flip(); }
+  else if (deck.flipped && (e.key === '1' || e.key === 'ArrowLeft')) grade(false);
+  else if (deck.flipped && (e.key === '2' || e.key === 'ArrowRight')) grade(true);
+});
+
+/* ===== Navegación ===== */
+const VIEWS = { tabla: [viewTabla, 'var(--teo)'], tarjetas: [viewTarjetas, 'var(--prac)'] };
+function route() {
+  let h = location.hash.slice(1);
+  if (h.startsWith('t-') && $('#' + h)) return; // salto dentro de la tabla
+  if (!VIEWS[h]) h = h.startsWith('t-') ? 'tabla' : 'tarjetas';
+  document.documentElement.style.setProperty('--sec', VIEWS[h][1]);
+  document.querySelectorAll('.nav a').forEach(a => { if (a.dataset.v === h) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  VIEWS[h][0]();
+  FX.refresh();
+  scrollTo(0, 0);
+  if (h === 'tabla' && location.hash.slice(1).startsWith('t-')) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+addEventListener('hashchange', route);
+const fxBtn = $('#fx-toggle');
+const syncFx = () => { fxBtn.setAttribute('aria-pressed', FX.on); fxBtn.querySelector('b').textContent = FX.on ? 'Sí' : 'No'; };
+fxBtn.onclick = () => { FX.setOn(!FX.on); syncFx(); };
+syncFx();
+route();
+}
+</script>
+</body>
+</html>
