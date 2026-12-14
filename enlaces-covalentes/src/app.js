@@ -60,6 +60,10 @@
       const px = -cy, py = cx;
       const nw = o.newBonds && o.newBonds.has(k) ? ' new' : '';
       out.push(`<g class="${nw.trim()}">` + offs.map(d => `<line class="bd" x1="${(x1 + px * d).toFixed(1)}" y1="${(y1 + py * d).toFixed(1)}" x2="${(x2 + px * d).toFixed(1)}" y2="${(y2 + py * d).toFixed(1)}"/>`).join('') + '</g>');
+      if (o.cut ?? o.cf === 'all') { // raya que parte el enlace a la mitad (para la carga formal)
+        const mx = (P[i][0] + P[j][0]) / 2, my = (P[i][1] + P[j][1]) / 2, L = 15;
+        out.push(`<line class="cut" x1="${(mx + px * L).toFixed(1)}" y1="${(my + py * L).toFixed(1)}" x2="${(mx - px * L).toFixed(1)}" y2="${(my - py * L).toFixed(1)}"/>`);
+      }
       if (o.edit) out.push(`<line class="hb" data-b="${k}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"><title>Toca para cambiar el enlace</title></line>`);
     });
     // átomos, electrones y cargas
@@ -153,7 +157,7 @@
         `<div class="lw-box">${svgLewis(m, s3, Object.assign({ newLone: new Set(T) }, big))}</div><p class="small">Puntos afuera: <b>${termLone} e⁻</b>. Llevamos ${bondsE} + ${termLone} = ${bondsE + termLone} de ${an.total}.</p>`],
       ['Lo que sobra va al átomo central', rule('Los electrones que quedan se ponen en el central, aunque quede con más de 8. Revisa que usaste <b>todos</b>.') +
         `<div class="lw-box">${svgLewis(m, an.initial, Object.assign({ newLone: new Set(C) }, big))}</div><p class="small">Sobran ${an.total} − ${bondsE + termLone} = <b>${cenLone} e⁻</b>${cenLone ? ` → van al ${cName}` : ': no se pone nada en el central'}. Total: ${bondsE} + ${termLone}${cenLone ? ' + ' + cenLone : ''} = ${an.total} ✓</p>`],
-      ['Calcula la carga formal', rule('C.F = e⁻ de valencia − (puntos + rayas del átomo). Cada raya cuenta 1.') +
+      ['Calcula la carga formal', rule('C.F = e⁻ de valencia − (puntos + rayas del átomo). Parte cada enlace a la mitad con una raya atravesada: la mitad de cada raya es de cada átomo, así que cada raya cuenta 1.') +
         `<div class="cf-wrap"><div class="lw-box">${svgLewis(m, an.initial, Object.assign({ cf: 'all' }, big))}</div>${cfTable(m, an.initial)}</div>`],
       ['Enlaces múltiples y revisión del octeto', rule('Si el central no tiene 8 e⁻ (o las C.F se pueden hacer más pequeñas), un par de un átomo de afuera <b>se vuelve enlace</b>: doble o triple.') +
         (an.changed ? `<div class="lw-row">${svgLewis(m, an.initial, { cf: 'nz', hl: donors })}<span class="arrow">→</span>${svgLewis(m, an.final, { cf: 'nz', newBonds: nb })}</div>
@@ -381,7 +385,7 @@
           <li>Las C.F deben ser <b>tan pequeñas como sea posible</b>.</li>
           <li>Las C.F negativas deben estar sobre los átomos <b>más electronegativos</b> (los más cercanos al F).</li>
           <li>Estructuras con C.F del <b>mismo signo en átomos vecinos</b> son poco probables.</li></ul></div>
-        <div class="card stack"><h3>Cómo se cuenta</h3><p>Cada punto es 1 electrón y cada raya cuenta como <b>1</b> para el átomo (el enlace tiene 2, uno para cada átomo).</p>
+        <div class="card stack"><h3>Cómo se cuenta</h3><p>Cada punto es 1 electrón y cada raya cuenta como <b>1</b> para el átomo (el enlace tiene 2, uno para cada átomo). Por eso se traza una <b>raya atravesada</b> en medio de cada enlace: separa lo que le toca a cada átomo.</p>
           <div class="lw-row">${svgLewis(an.m, an.final, { cf: 'all' })}${cfTable(an.m, an.final)}</div>
           <p class="small">N: 5 e⁻ de valencia − (2 puntos + 3 rayas) = 0. C: 4 − (0 + 4) = 0.</p></div>
         <div class="card stack"><h3>Para escoger entre dos estructuras</h3><div class="lw-row">${lw('CO2', 'initial', { cf: 'nz' })}<span class="arrow">vs</span>${lw('CO2')}</div><p>La segunda es la correcta: todas sus C.F son 0.</p></div>`;
@@ -618,7 +622,7 @@
       idx.forEach(i => { const s = m.atoms[i].el; cnt[s] = (cnt[s] || 0) + 1; tags[i] = per[s] > 1 ? String(cnt[s]) : ''; });
       const cf = E.cfOf(m, q.use);
       const tagShow = {}; idx.forEach(i => { if (tags[i]) tagShow[i] = tags[i]; });
-      body = `<div class="lw-box">${svgLewis(m, q.use, { tags: tagShow, scale: 1.1 })}</div>
+      body = `<div class="lw-box">${svgLewis(m, q.use, { tags: tagShow, scale: 1.1, cut: true })}</div>
         <div class="cfpick">${idx.map(i => `<div class="cfrow"><span class="a">${m.atoms[i].el}${tags[i] ? `<small> ${tags[i]}</small>` : ''}</span><div class="cfopts">${[-2, -1, 0, 1, 2].map(v => {
           const sel = q.cfSel[i] === v; let cls = '';
           if (q.checked) cls = v === cf[i] ? 'ok' : sel ? 'no' : '';
