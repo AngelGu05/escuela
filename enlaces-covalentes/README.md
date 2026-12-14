@@ -3,8 +3,8 @@
 App de estudio de química sobre enlace covalente y estructuras de Lewis. Sigue el procedimiento de clase: sumar electrones de valencia, átomo central, octetos, carga formal (C.F), enlaces múltiples y regla del octeto.
 
 - **Inicio**: una estructura que se arma sola (de enlaces sencillos a la estructura final), progreso por tema y "para repasar" con las moléculas que más fallas.
-- **Teoría**: lo básico (electrones de valencia, símbolos de Lewis, cuántos enlaces forma cada átomo, electronegatividad), los 6 pasos, enlace sencillo y múltiple, iones poliatómicos, carga formal, resonancia, excepciones al octeto, formas (RPECV) y errores comunes.
-- **Tarjetas**: 4 mazos (electrones de valencia, conceptos, enlaces que forma cada átomo, formas RPECV), en ambas direcciones o mezcladas, con lista para repasar.
+- **Teoría**: lo básico (electrones de valencia, símbolos de Lewis, cuántos enlaces forma cada átomo, electronegatividad vista en la tabla según la cercanía al F), los 6 pasos, enlace sencillo y múltiple, iones poliatómicos, carga formal, resonancia, excepciones al octeto, formas (RPECV) y errores comunes.
+- **Tarjetas**: 3 mazos (conceptos, enlaces que forma cada átomo, formas RPECV), en ambas direcciones o mezcladas, con lista para repasar.
 - **Práctica**: cada molécula se resuelve paso a paso tocando: total de e⁻ (teclado de números), átomo central, armar la estructura (tocar enlaces y átomos), cargas formales y si cumple el octeto. Cada paso se corrige con explicación. Por tema, de mis hojas, nuevas o mezcladas (un tercio de mis hojas). Repetir las que fallé.
 - **Resolver**: escoge una molécula de la guía, la Práctica #2, el libro o más, o escribe una fórmula con el teclado (tipo AXₙ, como SO₂, PCl₄⁺, HNO₃). Sale el procedimiento completo paso a paso.
 - **Formas 3D**: modelos de barras y esferas que se giran con el dedo, con los pares solitarios del central, la forma, el ángulo y un quiz.

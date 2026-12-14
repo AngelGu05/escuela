@@ -245,7 +245,7 @@
     }).join('');
     const weak = Object.entries(store.topics).filter(([, s]) => s.n >= 2 && s.ok / s.n < .7).sort((a, b) => a[1].ok / a[1].n - b[1].ok / b[1].n);
     const wrongM = Object.entries(store.wrong).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]).map(([id]) => BYID[id]).filter(Boolean).slice(0, 8);
-    const cardsKnown = Object.values(store.cards).reduce((a, d) => a + Object.values(d).filter(v => v === 'ok').length, 0);
+    const cardsKnown = Object.entries(store.cards).filter(([k]) => DECKS[k]).map(([, d]) => d).reduce((a, d) => a + Object.values(d).filter(v => v === 'ok').length, 0);
     app.innerHTML = `<div class="view">
       <section class="home-hero">
         <div>
@@ -444,7 +444,6 @@
 
   /* ================= TARJETAS ================= */
   const DECKS = {
-    valencia: { name: 'Electrones de valencia', a: 'Elemento', b: 'e⁻ de valencia', cards: ['H', 'Be', 'B', 'Al', 'C', 'Si', 'N', 'P', 'O', 'S', 'Se', 'F', 'Cl', 'Br', 'I', 'Xe'].map(s => [`${s} <span class="muted" style="font-size:.6em">(${EL[s].name})</span>`, `<b>${EL[s].val}</b> e⁻ de valencia · grupo ${EL[s].ga}`, s]) },
     conceptos: { name: 'Conceptos', a: 'Término', b: 'Definición', cards: [
       ['Enlace covalente', 'Enlace en el que dos átomos <b>comparten</b> pares de electrones (entre no metales).'],
       ['Regla del octeto', 'Los átomos tienden a ganar, perder o compartir electrones hasta tener <b>8 electrones de valencia</b>.'],
@@ -474,8 +473,8 @@
       <div class="seg" role="group" aria-label="Dirección">${[['ab', 'A → B'], ['ba', 'B → A'], ['mix', 'Mezclado']].map(([k, n]) => `<button data-dir="${k}" aria-pressed="${(fc?.dir || 'ab') === k}">${n}</button>`).join('')}</div></div>
       <div id="fcz"></div></div>`;
     app.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { startDeck(b.dataset.d, fc?.dir || 'ab'); vTarjetas(); });
-    app.querySelectorAll('[data-dir]').forEach(b => b.onclick = () => { startDeck(fc?.deck || 'valencia', b.dataset.dir); vTarjetas(); });
-    if (!fc) startDeck('valencia', 'ab');
+    app.querySelectorAll('[data-dir]').forEach(b => b.onclick = () => { startDeck(fc?.deck || 'conceptos', b.dataset.dir); vTarjetas(); });
+    if (!fc || !DECKS[fc.deck]) startDeck('conceptos', 'ab');
     if (!app.querySelector('[data-d][aria-pressed=true]')) app.querySelector(`[data-d=${fc.deck}]`).setAttribute('aria-pressed', 'true');
     paintCard();
   }
@@ -498,7 +497,7 @@
     }
     const cur = fc.q[0], c = d.cards[cur.i];
     const front = cur.rev ? c[1] : c[0], back = cur.rev ? c[0] : c[1];
-    const extra = fc.deck === 'valencia' && fc.flip ? `<div>${atomDots(c[2])}</div>` : '';
+    const extra = '';
     z.innerHTML = `<div class="fc-stage">
       <button class="fc" id="fcCard" aria-label="Voltear tarjeta"><span class="tag c corner-k">${cur.rev ? d.b : d.a}</span>
         <div class="front">${front}</div>${fc.flip ? `<div class="side">${cur.rev ? d.a : d.b}</div><div class="back">${back}</div>${extra}` : '<div class="side">Toca para ver la respuesta</div>'}</button>
