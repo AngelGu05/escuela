@@ -1,7 +1,7 @@
 /* ===== Motor: datos de los elementos, banco de moléculas y solucionador de estructuras de Lewis =====
    Sigue el método de clase:
    1) sumar electrones de valencia (± la carga del ion)
-   2) escoger el átomo central (el menos electronegativo; el H nunca es central)
+   2) escoger el átomo central (el menos electronegativo: el más lejos del F en la tabla; el H nunca es central)
    3) unir con enlaces sencillos, completar los octetos de los átomos de afuera y poner lo que sobra en el central
    4) carga formal (C.F) = electrones de valencia − (electrones no compartidos + número de enlaces)
    5) si el central no cumple el octeto o las C.F son grandes, mover pares para formar enlaces dobles o triples
@@ -128,7 +128,7 @@ const ENGINE = (() => {
     ['C2H4', 0, 'nuevo', null, 'C0,0 H-0.7,-0.7 H-0.7,0.7 C1,0 H1.7,-0.7 H1.7,0.7', '0-1 0-2 0-3 3-4 3-5'],
     ['CH3NH2', 0, 'nuevo', null, 'C0,0 H-1,0 H0,-1 H0,1 N1,0 H1,-1 H2,0', '0-1 0-2 0-3 0-4 4-5 4-6'],
     ['HCOOH', 0, 'nuevo', null, 'H-1,0 C0,0 O0,-1 O1,0 H2,0', '0-1 1-2 1-3 3-4'],
-    ['HOCl', 0, 'nuevo', null, 'H0,0 O1,0 Cl2,0', '0-1 1-2', 'orden H O Cl'],
+    ['HOCl', 0, 'nuevo', null, 'H0,0 O1,0 Cl2,0', '0-1 1-2', 'los átomos van en el orden H–O–Cl'],
     ['NOCl', 0, 'nuevo'], ['COS', 0, 'nuevo'], ['HNO3', 0, 'nuevo'], ['H2CO3', 0, 'nuevo'],
     ['SO2', 0, 'nuevo'], ['SO3', 0, 'nuevo'], ['SO4', -2, 'nuevo'], ['PO4', -3, 'nuevo'], ['ClO', -1, 'nuevo'], ['ClO3', -1, 'nuevo'], ['ClO4', -1, 'nuevo'], ['NO2', -1, 'nuevo'],
     ['CN', 1, 'nuevo', null, null, null, null, true], ['O3', 0, 'nuevo', null, 'O0,0 O1,0 O2,0', '0-1 1-2'],
@@ -342,12 +342,20 @@ const ENGINE = (() => {
     const others = [...new Set(m.atoms.filter((a, i) => i !== an.cMain && a.el !== 'H').map(a => a.el))];
     let t = `El átomo central es ${c} (${EL[c].name}).`;
     if (m.note) t += ` ${m.note}.`;
-    const cmp = others.filter(s => s !== c).map(s => `${s} (${EL[s].en.toFixed(1)})`);
-    if (cmp.length) {
-      const lower = others.filter(s => EL[s].en < EL[c].en);
-      if (lower.length) t += ` Aunque ${lower.join(', ')} es menos electronegativo, hay más de uno de esos átomos; el central suele ser el que aparece una sola vez.`;
-      else if (others.some(s => EL[s].en === EL[c].en)) t += ` ${c} (${EL[c].en.toFixed(1)}) empata en electronegatividad con ${cmp.join(', ')}; va al centro el que forma más enlaces.`;
-      else t += ` Es el MENOS electronegativo: ${c} (${EL[c].en.toFixed(1)}) frente a ${cmp.join(', ')}.`;
+    const rest = others.filter(s => s !== c);
+    const cnt = s => m.atoms.filter(a => a.el === s).length;
+    if (rest.length && c === 'Xe') t += ' El F siempre va afuera.';
+    else if (rest.length) {
+      // posición en la tabla: lugares (columnas + filas) que lo separan del F
+      const lejos = s => (17 - EL[s].group) + (EL[s].period - 2);
+      const masLejos = s => lejos(s) > lejos(c) || (lejos(s) === lejos(c) && EL[s].period > EL[c].period);
+      const pos = s => { const col = 17 - EL[s].group, fil = EL[s].period - 2, p = []; if (col) p.push(`${col} ${col === 1 ? 'columna' : 'columnas'} a la izquierda`); if (fil) p.push(`${fil} ${fil === 1 ? 'fila' : 'filas'} abajo`); return p.length ? `${s}: ${p.join(' y ')}` : 'F: es el más electronegativo'; };
+      const far = rest.filter(masLejos);
+      if (far.length && far.every(s => cnt(s) > 1)) t += ` El ${far.join(', ')} también está lejos del F, pero hay más de uno; el central es el que aparece una sola vez.`;
+      else if (!far.length) {
+        t += ` Es el MENOS electronegativo: el que está más lejos del F en la tabla (más a la izquierda o más abajo). Desde el F → ${[c, ...rest].map(pos).join('; ')}.`;
+        if (rest.some(s => lejos(s) === lejos(c))) t += ` Si dos quedan a la misma distancia, el que está más abajo es el menos electronegativo.`;
+      }
     }
     if (m.atoms.some(a => a.el === 'H')) t += ' El H nunca es central: solo forma un enlace.';
     return t;

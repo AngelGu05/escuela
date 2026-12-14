@@ -117,17 +117,15 @@
 
   /* ---------- tabla periódica pequeña ---------- */
   const PT = [['H', '', '', '', '', '', '', 'He'], ['Li', 'Be', 'B', 'C', 'N', 'O', 'F', 'Ne'], ['Na', 'Mg', 'Al', 'Si', 'P', 'S', 'Cl', 'Ar'], ['K', 'Ca', 'Ga', 'Ge', 'As', 'Se', 'Br', 'Kr'], ['Rb', 'Sr', 'In', 'Sn', 'Sb', 'Te', 'I', 'Xe']];
-  const ENX = { Li: 1.0, Na: .9, K: .8, Rb: .8, Mg: 1.2, Ca: 1.0, Sr: 1.0, Ga: 1.6, In: 1.7, Sb: 1.9 };
   function miniTable(hi = new Set()) {
     const head = [1, 2, 3, 4, 5, 6, 7, 8].map(g => `<span class="pth">${g}A<small>${g} e⁻</small></span>`).join('');
     const cells = PT.map((row, p) => row.map((s, g) => {
       if (!s) return '<span class="ptc empty"></span>';
-      const en = EL[s] ? EL[s].en : ENX[s];
-      const val = s === 'He' ? 2 : g + 1;
-      return `<span class="ptc${hi.has(s) ? ' on' : ''}${EL[s] ? '' : ' dim'}" title="${EL[s] ? EL[s].name : s}"><i>${val}</i><b>${s}</b><em>${en != null ? en.toFixed(1) : '—'}</em></span>`;
+      const val = s === 'He' ? 2 : g + 1, d = g === 7 ? 9 : (6 - g) + p;
+      return `<span class="ptc${hi.has(s) ? ' on' : ''}${s === 'F' ? ' fl' : ''}${EL[s] ? '' : ' dim'}" style="--d:${Math.max(0, 40 - d * 6)}%" title="${EL[s] ? EL[s].name : s}"><i>${val}</i><b>${s}</b></span>`;
     }).join('')).join('');
-    return `<div class="ptm" role="img" aria-label="Tabla periódica de los grupos A con electrones de valencia y electronegatividad">${head}${cells}</div>
-      <p class="small muted">Número de arriba: e⁻ de valencia (igual al grupo A; el He tiene 2). Número de abajo: electronegatividad. El central es el de electronegatividad más baja (nunca el H).</p>`;
+    return `<div class="ptm" role="img" aria-label="Tabla periódica de los grupos A con electrones de valencia; el flúor está marcado">${head}${cells}</div>
+      <p class="small muted">El número es la cantidad de e⁻ de valencia (igual al grupo A; el He tiene 2). El <b>F</b> (marcado) es el más electronegativo: mientras más cerca del F, más color. El central es el que está <b>más lejos del F</b> (más a la izquierda o más abajo), nunca el H.</p>`;
   }
 
   /* ---------- ejemplo dibujado paso a paso ---------- */
@@ -149,7 +147,7 @@
     const rule = t => `<p class="wk-rule">${t}</p>`;
     return [
       ['Suma los electrones de valencia', rule('Cada átomo aporta los e⁻ de su grupo (los puntos de su símbolo de Lewis). Ion negativo: <b>suma</b> la carga; positivo: <b>réstala</b>.') + symbolsRow(m) + calcBlock(an)],
-      ['Escoge el central y une con enlaces sencillos', rule('El central es el <b>menos electronegativo</b> (el H nunca). Cada raya es un enlace de 2 e⁻.') +
+      ['Escoge el central y une con enlaces sencillos', rule('El central es el <b>menos electronegativo</b>: el que está más lejos del F en la tabla (el H nunca). Cada raya es un enlace de 2 e⁻.') +
         `<div class="lw-box">${svgLewis(m, skel(m), Object.assign({ newBonds: allB, hl: new Set(C) }, big))}</div><p class="small">${E.centralText(an)} ${m.bonds.length} ${m.bonds.length === 1 ? 'enlace' : 'enlaces'} × 2 = <b>${bondsE} e⁻</b> usados. Quedan ${an.total} − ${bondsE} = <b>${an.total - bondsE}</b>.</p>`],
       ['Completa los octetos de los átomos de afuera', rule('Ponle pares de puntos a cada átomo de afuera hasta que tenga 8 e⁻ (contando sus rayas). El H se queda con 2.') +
         `<div class="lw-box">${svgLewis(m, s3, Object.assign({ newLone: new Set(T) }, big))}</div><p class="small">Puntos afuera: <b>${termLone} e⁻</b>. Llevamos ${bondsE} + ${termLone} = ${bondsE + termLone} de ${an.total}.</p>`],
@@ -338,8 +336,9 @@
           ${[['H', 1, 0, 'HF'], ['C', 4, 0, 'CH4'], ['N', 3, 1, 'NH3'], ['O', 2, 2, 'H2O'], ['F, Cl, Br, I', 1, 3, 'HF'], ['B', 3, 0, 'BF3']].map(([a, b, p, ex]) => `<tr><td class="t" data-l="Átomo" style="--k:var(--c)">${a}</td><td data-l="Enlaces">${b}</td><td data-l="Pares solitarios">${p}</td><td data-l="Ejemplo">${fm(BYID[ex])}</td></tr>`).join('')}
           </tbody></table></div></div>
         <div class="card stack"><h3>Electronegatividad: quién va en el centro</h3>
-          <p>El átomo central es el <b>MENOS electronegativo</b> (sin contar el H). La electronegatividad aumenta hacia la derecha y hacia arriba de la tabla.</p>
-          <div class="pills">${['H', 'B', 'C', 'Si', 'N', 'P', 'O', 'S', 'Se', 'F', 'Cl', 'Br', 'I'].sort((a, b) => EL[a].en - EL[b].en).map(s => `<span class="pill" style="--k:var(--c)">${s} ${EL[s].en.toFixed(1)}</span>`).join('')}</div>
+          <p>El átomo central es el <b>MENOS electronegativo</b> (sin contar el H). No hay que saberse números: se mira la tabla periódica. El <b>flúor (F)</b>, arriba a la derecha, es el más electronegativo. <b>Mientras más lejos del F</b> esté un átomo (más a la izquierda o más abajo), menos electronegativo es.</p>
+          ${miniTable()}
+          <ul class="clean"><li>CCl<sub>4</sub>: el C está más a la izquierda que el Cl → C en el centro.</li><li>IO<sub>3</sub><sup>−</sup>: el I está muchas filas más abajo que el O → I en el centro.</li><li>Si un átomo aparece una sola vez en la fórmula, casi siempre ese es el central.</li></ul>
           <p class="small muted">Átomos con forma diatómica (siempre en pares): H₂, N₂, O₂, F₂, Cl₂, Br₂, I₂.</p></div>`,
       pasos: () => `<div class="th-head"><div><h2>Cómo se dibuja una estructura de Lewis</h2><p class="def">Siempre los mismos 6 pasos. Escoge una molécula y toca <b>Siguiente paso</b>: se va dibujando como en tu cuaderno.</p></div><div class="lw-box">${lw(WK.id)}</div></div>
         <div class="card stack"><span class="field-l">Ejemplo</span><div class="chips">${WKX.map(id => `<button class="chip" data-wk="${id}" aria-pressed="${WK.id === id}">${fm(BYID[id])}</button>`).join('')}</div></div>
@@ -380,7 +379,7 @@
           <li>En una <b>molécula neutra</b> la suma de las C.F es <b>0</b>.</li>
           <li>En un <b>ion</b> la suma de las C.F es igual a la <b>carga del ion</b>.</li>
           <li>Las C.F deben ser <b>tan pequeñas como sea posible</b>.</li>
-          <li>Las C.F negativas deben estar sobre los átomos <b>más electronegativos</b>.</li>
+          <li>Las C.F negativas deben estar sobre los átomos <b>más electronegativos</b> (los más cercanos al F).</li>
           <li>Estructuras con C.F del <b>mismo signo en átomos vecinos</b> son poco probables.</li></ul></div>
         <div class="card stack"><h3>Cómo se cuenta</h3><p>Cada punto es 1 electrón y cada raya cuenta como <b>1</b> para el átomo (el enlace tiene 2, uno para cada átomo).</p>
           <div class="lw-row">${svgLewis(an.m, an.final, { cf: 'all' })}${cfTable(an.m, an.final)}</div>
@@ -418,7 +417,7 @@
           ['Restar o sumar la carga al revés', 'NO<sub>2</sub><sup>+</sup>: 5 + 12 = 17, y como es <b>positivo</b> se resta: 17 − 1 = <b>16</b> e⁻ (no 18).', 'NO2p1'],
           ['Contar mal los átomos', 'HNO<sub>2</sub> tiene <b>2</b> oxígenos: O = 6 × 2 = 12. Total 1 + 5 + 12 = <b>18</b> e⁻.', 'HNO2'],
           ['Usar mal los e⁻ de valencia', 'El S está en el grupo 6A: tiene <b>6</b> e⁻ de valencia. SO<sub>3</sub><sup>2−</sup>: 6 + 18 + 2 = <b>26</b> e⁻.', 'SO3m2'],
-          ['Poner afuera el átomo central', 'En IO<sub>3</sub><sup>−</sup> el I es el menos electronegativo: va <b>en el centro</b> con los tres O unidos a él (no O=O=O).', 'IO3m1'],
+          ['Poner afuera el átomo central', 'En IO<sub>3</sub><sup>−</sup> el I es el menos electronegativo (está más lejos del F, varias filas abajo): va <b>en el centro</b> con los tres O unidos a él (no O=O=O).', 'IO3m1'],
           ['Poner el H en el centro', 'El H solo forma un enlace, siempre va afuera: H–C≡N.', 'HCN'],
           ['Olvidar los corchetes del ion', 'Los iones van entre corchetes con la carga afuera.', 'CNm1'],
           ['Contar las rayas como 2 en la C.F', 'Para la carga formal cada raya vale 1 para el átomo. En el CO: C = 4 − (2 + 3) = 1−.', 'CO']];
@@ -448,7 +447,7 @@
       ['Electrones de valencia', 'Los electrones del <b>último nivel</b>; en los grupos A son el número del grupo.'],
       ['Estructura de Lewis', 'Dibujo con todos los átomos y sus electrones de valencia: <b>pares compartidos</b> (rayas) y <b>no compartidos</b> (puntos).'],
       ['Par solitario', 'Par de electrones que <b>no se comparte</b> (no enlazante); se dibuja con dos puntos.'],
-      ['Átomo central', 'El <b>menos electronegativo</b> (sin contar el H, que nunca es central).'],
+      ['Átomo central', 'El <b>menos electronegativo</b>: el que está más lejos del F en la tabla (sin contar el H, que nunca es central).'],
       ['Enlace doble', 'Se comparten <b>dos pares</b> de electrones (4 e⁻).'],
       ['Enlace triple', 'Se comparten <b>tres pares</b> de electrones (6 e⁻).'],
       ['Carga formal', 'e⁻ de valencia − (puntos + rayas del átomo). Debe ser <b>lo más pequeña posible</b>.'],
@@ -576,7 +575,7 @@
     const { m, an } = q;
     return {
       total: `Multiplica los e⁻ de valencia de cada elemento por cuántos átomos hay (${an.counts.map(c => `${c.el}: grupo ${EL[c.el].ga}`).join(', ')}).${m.q ? (m.q < 0 ? ' Es un ion negativo: suma la carga.' : ' Es un ion positivo: resta la carga.') : ''}`,
-      central: 'Busca el menos electronegativo. El H nunca va en el centro.',
+      central: 'Busca en la tabla el que está más lejos del F (más a la izquierda o más abajo). El H nunca va en el centro.',
       armar: `Usa ${an.total} e⁻ en total. Primero completa los octetos de los átomos de afuera; lo que sobre va al central. Si el central no llega a 8, convierte pares en enlaces dobles o triples.`,
       cf: 'C.F = e⁻ de valencia − (puntos + rayas de ese átomo). Cada raya cuenta 1.',
       octeto: 'Cuenta los electrones alrededor del central: cada punto vale 1 y cada raya vale 2.'
@@ -778,7 +777,7 @@
         <p class="small">${an.ocOf(an.initial) === 'si' && !an.changed ? 'Todo cuadra.' : an.ocOf(an.initial) !== 'si' && an.ocOf(an.initial) !== 'mas' ? `El central tiene menos de 8 e⁻${an.final !== an.initial && an.changed ? ': hay que formar enlaces múltiples.' : '.'}` : an.changed ? 'Las cargas formales se pueden hacer más pequeñas.' : ''}</p>`],
       ['Enlaces múltiples (si hacen falta)', `<p>${E.multipleText(an)}</p>${an.changed ? `<div class="cf-wrap"><div class="lw-box">${svgLewis(m, an.final, { cf: 'all', newBonds: nb, newLone: nl })}</div>${cfTable(m, an.final, 'C.F')}</div>` : ''}`],
       ['Estructura final', `<div class="lw-box">${resRow(m, an.finals, { scale: 1.1 })}</div>
-        ${an.resonance ? `<p class="small">${an.finals.length} estructuras de resonancia${an.finals.some(s => !s.best) ? '; la primera es la más estable (C.F negativa en el átomo más electronegativo)' : ''}.</p>` : ''}
+        ${an.resonance ? `<p class="small">${an.finals.length} estructuras de resonancia${an.finals.some(s => !s.best) ? '; la primera es la más estable (C.F negativa en el átomo más cercano al F)' : ''}.</p>` : ''}
         ${an.expandedByChoice ? `<p class="small">Si tu profe pide que el central cumpla el octeto, esta también es válida:</p><div class="lw-box">${resRow(m, an.octetSet, { max: 2, scale: .9 })}</div>` : ''}
         <div class="verdict ${an.octet === 'si' ? 'si' : 'no'}"><i>${an.octet === 'si' ? '✓' : '!'}</i><span>${E.octetText(an)}${an.octet !== 'si' ? `<br><span class="small">Excepción: ${EXC[an.octet]}.</span>` : ''}</span></div>
         ${an.shape ? `<p>Forma: ${an.shape.groups} grupos de electrones en el central → <b>${an.shape.name}</b> (${an.shape.angle}). <a href="#formas/${m.id}">Verla en 3D</a></p>` : ''}`]

@@ -28,7 +28,7 @@ R: Miras su grupo en la tabla periódica: grupo 1A = 1, 2A = 2, 3A = 3, 4A = 4, 
 
 P: ¿Cuáles son los pasos para hacer una estructura de Lewis?
 O: cómo se hace una estructura de Lewis; procedimiento de Lewis; pasos
-R: 1. Suma los electrones de valencia (± la carga si es ion). 2. Pon el átomo central (el menos electronegativo, nunca el H) y únelo con enlaces sencillos. 3. Completa los octetos de los átomos de afuera. 4. Pon los electrones que sobren en el central. 5. Calcula la carga formal. 6. Revisa si el central cumple el octeto; si no, forma enlaces dobles o triples.
+R: 1. Suma los electrones de valencia (± la carga si es ion). 2. Pon el átomo central (el menos electronegativo: el más lejos del F en la tabla, nunca el H) y únelo con enlaces sencillos. 3. Completa los octetos de los átomos de afuera. 4. Pon los electrones que sobren en el central. 5. Calcula la carga formal. 6. Revisa si el central cumple el octeto; si no, forma enlaces dobles o triples.
 
 P: ¿Cómo sumo los electrones de valencia de una molécula?
 O: total de electrones; cómo cuento los electrones; suma de electrones de valencia
@@ -36,7 +36,7 @@ R: Multiplica los electrones de valencia de cada elemento por cuántos átomos h
 
 P: ¿Cómo escojo el átomo central?
 O: cuál va en el centro; átomo central; quién es el central
-R: El átomo central es el MENOS electronegativo (sin contar el H). Casi siempre es el que aparece una sola vez en la fórmula. En CCl₄ es el C; en NH₃ es el N; en Cl₂O es el O porque hay dos Cl.
+R: El átomo central es el MENOS electronegativo (sin contar el H): el que está más lejos del flúor en la tabla periódica, o sea más a la izquierda o más abajo. Casi siempre es el que aparece una sola vez en la fórmula. En CCl₄ es el C; en NH₃ es el N; en Cl₂O es el O porque hay dos Cl.
 
 P: ¿Por qué el hidrógeno nunca es el átomo central?
 O: H en el centro; por qué el H va afuera
@@ -44,7 +44,7 @@ R: Porque el H solo puede formar un enlace (se llena con 2 electrones). El átom
 
 P: ¿Qué es la electronegatividad?
 O: EN; qué significa electronegativo
-R: Es la capacidad de un átomo para atraer los electrones de un enlace. Aumenta hacia la derecha y hacia arriba de la tabla. El F es el más electronegativo (4.0).
+R: Es la capacidad de un átomo para atraer los electrones de un enlace. Aumenta hacia la derecha y hacia arriba de la tabla. El F es el más electronegativo; mientras más lejos del F esté un átomo, menos electronegativo es.
 
 P: ¿Qué es un par solitario?
 O: par no enlazante; par libre; par no compartido; puntos
@@ -220,7 +220,7 @@ R: Si cambian solo dónde está el enlace doble, son estructuras de resonancia y
 
 P: ¿Dónde se pone la carga negativa en una estructura?
 O: carga negativa en el más electronegativo
-R: En el átomo más electronegativo. Por ejemplo, en OCN⁻ la mejor estructura tiene el 1− sobre el O.
+R: En el átomo más electronegativo (el más cercano al F en la tabla). Por ejemplo, en OCN⁻ la mejor estructura tiene el 1− sobre el O.
 
 P: ¿Qué significa que el central tenga más de 8 para bajar la carga formal?
 O: octeto expandido con carga formal; SO3 2-; ClO2-; IO3-
