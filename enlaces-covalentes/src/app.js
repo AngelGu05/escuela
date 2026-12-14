@@ -134,15 +134,16 @@
     }
     return pos;
   })();
-  const CAT = { a: 'Metales alcalinos', t: 'Alcalinotérreos', tr: 'Metales de transición', pt: 'Otros metales', md: 'Metaloides', nm: 'No metales', h: 'Halógenos', g: 'Gases nobles', la: 'Lantánidos', ac: 'Actínidos' };
+  const CAT = { m: 'Metales', nm: 'No metales', md: 'Metaloides' };
+  const tipo = (s, c) => s === 'At' || s === 'Ts' || c === 'md' ? 'md' : c === 'nm' || c === 'h' || c === 'g' ? 'nm' : 'm';
   function ptGrid(hi, big) {
     const cells = PTD.map(([s, mass, c, name], k) => {
       const [r, col] = PTPOS[k + 1];
-      const cls = `ptc k-${c}${hi.has(s) ? ' on' : ''}${s === 'F' ? ' fl' : ''}`;
+      const cls = `ptc k-${tipo(s, c)}${hi.has(s) ? ' on' : ''}${s === 'F' ? ' fl' : ''}`;
       const area = `grid-area:${r <= 7 ? r : r + 1}/${col}`;
       return big ? `<span class="${cls}" style="${area}"><i>${k + 1}</i><b>${s}</b><em>${name}</em><u>${mass}</u></span>` : `<span class="${cls}" style="${area}"></span>`;
     });
-    if (big) cells.push('<span class="ptlnk k-la" style="grid-area:6/3">57–71</span><span class="ptlnk k-ac" style="grid-area:7/3">89–103</span>');
+    if (big) cells.push('<span class="ptlnk k-m" style="grid-area:6/3">57–71</span><span class="ptlnk k-m" style="grid-area:7/3">89–103</span>');
     return `<div class="ptm${big ? ' big' : ''}">${cells.join('')}</div>`;
   }
   function ptThumb(hi = new Set()) {
