@@ -57,7 +57,7 @@ button { font: inherit; color: inherit; }
 .f { font-family: var(--f-mono); font-weight: 600; white-space: nowrap; }
 
 /* Fondo animado */
-.bg-deco { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.bg-deco { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; filter: blur(2px); }
 .fx-top { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 30; pointer-events: none; }
 .top, main { position: relative; z-index: 1; }
 
@@ -304,101 +304,164 @@ const store = {
 let known = new Set(store.get('known', []));
 const saveKnown = () => store.set('known', [...known]);
 
-/* ===== Fondo: pared de casillas de la tabla periódica que se iluminan alrededor del dedo y con cada respuesta ===== */
+/* ===== Fondo: prueba a la llama. Humo y fuego de colores (WebGL); cada metal tiñe la llama con su color ===== */
 const FX = (() => {
-  const cv = document.getElementById('bgfx');
-  const noop = { burst() { }, refresh() { }, setOn() { }, on: false };
-  if (!cv || !cv.getContext) return noop;
-  const ctx = cv.getContext('2d');
-  const top = document.getElementById('bgfx-top'), tctx = top.getContext('2d');
+  const cv = document.getElementById('bgfx'), top = document.getElementById('bgfx-top');
+  const noop = { burst() { }, refresh() { }, setOn() { }, tint() { }, on: false };
+  if (!cv || !top) return noop;
+  const gl = cv.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false });
+  if (!gl) { cv.hidden = top.hidden = true; return noop; }
+  const tctx = top.getContext('2d');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const ELS = [['H', 1], ['Li', 3], ['Be', 4], ['B', 5], ['C', 6], ['N', 7], ['O', 8], ['F', 9], ['Na', 11], ['Mg', 12], ['Al', 13], ['Si', 14], ['P', 15], ['S', 16], ['Cl', 17], ['K', 19], ['Ca', 20], ['Sc', 21], ['V', 23], ['Cr', 24], ['Mn', 25], ['Fe', 26], ['Co', 27], ['Ni', 28], ['Cu', 29], ['Zn', 30], ['Ga', 31], ['Ge', 32], ['As', 33], ['Se', 34], ['Br', 35], ['Rb', 37], ['Sr', 38], ['Y', 39], ['Zr', 40], ['Mo', 42], ['Ag', 47], ['Cd', 48], ['In', 49], ['Sn', 50], ['Sb', 51], ['Te', 52], ['I', 53], ['Cs', 55], ['Ba', 56], ['Hf', 72], ['Pt', 78], ['Au', 79], ['Hg', 80], ['Pb', 82], ['Bi', 83], ['Fr', 87]];
-  const S = 70, GAP = 8; // tamaño y separación de las casillas
-  let W = 0, H = 0, dpr = 1, cols = 0, rows = 0, tiles = [], waves = [], col = {}, raf = 0, last = 0, time = 0;
+  // colores de la prueba a la llama
+  const FLAME = {
+    Li: ['litio', 'rojo carmín', '#ff2448'], Na: ['sodio', 'amarillo', '#ffb300'], K: ['potasio', 'lila', '#b57bff'], Rb: ['rubidio', 'rojo violeta', '#e0307a'],
+    Cs: ['cesio', 'azul violeta', '#7b6bff'], Ca: ['calcio', 'rojo anaranjado', '#ff5a1f'], Sr: ['estroncio', 'rojo carmesí', '#ff1f3a'], Ba: ['bario', 'verde manzana', '#a5e83a'],
+    Cu: ['cobre', 'verde azulado', '#16e0a4'], B: ['boro', 'verde brillante', '#3ee05a'], In: ['indio', 'azul índigo', '#4a63ff'], Pb: ['plomo', 'azul pálido', '#8fb6ff']
+  };
+  const KEYS = Object.keys(FLAME);
+  const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+  const VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+  const FS = `precision mediump float;
+uniform vec2 R;uniform float T,FL,DK;uniform vec3 C1,C2,FC,P;uniform vec3 SP[4];uniform vec3 SC[4];
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+void main(){
+  vec2 u=gl_FragCoord.xy/R.y;float y=gl_FragCoord.y/R.y;
+  vec2 pp=P.xy/R.y,dv=u-pp;float sw=P.z*exp(-dot(dv,dv)*16.);float an=sw*2.2;
+  vec2 w=pp+mat2(cos(an),-sin(an),sin(an),cos(an))*dv;
+  vec2 q=vec2(w.x*2.2,w.y*1.5-T*.42);
+  float a=fbm(q+vec2(0.,T*.1));float b=fbm(q*1.3+a*1.8+vec2(T*.05,-T*.2));
+  float fl=clamp(b*1.9-y*1.4-.03+FL*.3+sw*.35,0.,1.);
+  float sm=fbm(w*1.4+vec2(T*.03,-T*.07))*.14;
+  vec3 col=mix(C1,C2,smoothstep(.3,.72,a));
+  for(int i=0;i<4;i++){float age=SP[i].z;if(age<3.5){vec2 d=u-SP[i].xy/R.y;d.y-=age*.09;float k=exp(-dot(d,d)*40.)*(1.-age/3.5);col=mix(col,SC[i],clamp(k*2.2,0.,1.));fl=clamp(fl+k*.8*b,0.,1.);}}
+  col=mix(col,FC,FL*.65);
+  float I=clamp(fl*fl*(3.-2.*fl)+sm,0.,1.);
+  vec3 hot=mix(col,vec3(1.,.96,.9),pow(fl,4.)*.45*DK);
+  float A=I*mix(.45,.7,DK);
+  gl_FragColor=vec4(hot*A,A);
+}`;
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
+  const prog = gl.createProgram();
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { cv.hidden = top.hidden = true; return noop; }
+  gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const al = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(al); gl.vertexAttribPointer(al, 2, gl.FLOAT, false, 0, 0);
+  const U = {}; ['R', 'T', 'FL', 'DK', 'C1', 'C2', 'FC', 'P', 'SP', 'SC'].forEach(k => U[k] = gl.getUniformLocation(prog, k));
+
+  // etiqueta que dice qué metal colorea la llama
+  const tag = document.createElement('div');
+  tag.setAttribute('aria-hidden', 'true');
+  tag.style.cssText = 'position:fixed;right:max(12px,env(safe-area-inset-right,0px));top:calc(64px + env(safe-area-inset-top,0px));z-index:2;pointer-events:none;font:600 12px/1.2 var(--f-mono);padding:5px 11px;border-radius:99px;background:color-mix(in srgb,var(--surface) 80%,transparent);border:1px solid var(--line);color:var(--muted);opacity:0;transition:opacity .5s;white-space:nowrap;backdrop-filter:blur(6px)';
+  document.body.appendChild(tag);
+  let tagTimer = 0;
+  const showTag = (k, keep) => {
+    const [n, c, hx] = FLAME[k];
+    tag.innerHTML = `<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${hx};margin-right:7px;box-shadow:0 0 8px ${hx}"></span>Llama de ${n}: ${c}`;
+    tag.style.opacity = 1; clearTimeout(tagTimer);
+    if (!keep) tagTimer = setTimeout(() => tag.style.opacity = 0, 2600);
+  };
+
+  const SCALE = 0.4;
+  let W = 0, H = 0, dpr = 1, raf = 0, last = 0, time = Math.random() * 50, dark = 1;
+  let c1 = rgb(FLAME.Na[2]), c2 = rgb(FLAME.K[2]), t1 = c1, t2 = c2, idle = 0, idleT = 0, tinted = null;
+  let flare = 0, flareC = [0, 1, 0.5], ptrAmt = 0, salts = [], embers = [];
   const ptr = { x: -9999, y: -9999, on: false };
   let on = true;
-  try { on = localStorage.getItem('iones-fondo2') !== 'off'; } catch (e) { }
+  try { on = localStorage.getItem('iones-fondo3') !== 'off'; } catch (e) { }
 
-  function readColors() {
-    const cs = getComputedStyle(document.body), g = n => cs.getPropertyValue(n).trim();
-    col = { sec: g('--sec') || g('--accent'), cat: g('--cat'), an: g('--an'), good: g('--good'), bad: g('--bad'), line: g('--line'), ink: g('--ink'), alpha: parseFloat(g('--fx-op')) || 0.5 };
-    if (reduce || !raf) draw();
-  }
+  function refresh() { dark = document.documentElement.dataset.theme === 'light' ? 0 : 1; if (!raf) frame(0); }
   function resize() {
     W = innerWidth; H = innerHeight; dpr = Math.min(2, devicePixelRatio || 1);
-    for (const [c, x] of [[cv, ctx], [top, tctx]]) { c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); }
-    cols = Math.ceil(W / (S + GAP)) + 1; rows = Math.ceil(H / (S + GAP)) + 2;
-    while (tiles.length < cols * rows) { const [sym, z] = ELS[Math.floor(Math.random() * ELS.length)]; tiles.push({ sym, z, glow: 0, hue: Math.random() < 0.5 ? 'cat' : 'an', ph: Math.random() * 6.28 }); }
+    cv.width = Math.max(1, Math.round(W * SCALE)); cv.height = Math.max(1, Math.round(H * SCALE));
+    gl.viewport(0, 0, cv.width, cv.height);
+    top.width = W * dpr; top.height = H * dpr; tctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
-  const pos = i => {
-    const off = (scrollY * 0.15) % (S + GAP);
-    const c = i % cols, r = Math.floor(i / cols);
-    return [c * (S + GAP) - ((W % (S + GAP)) / 2), r * (S + GAP) - off - (S + GAP) / 2];
-  };
-  function burst(x, y, kind) {
-    if (!on) return;
-    waves.push({ x, y, t: 0, c: kind === 'good' ? col.good : kind === 'bad' ? col.bad : col.sec });
-    start();
-  }
-  function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
-  function draw() {
-    ctx.clearRect(0, 0, W, H); tctx.clearRect(0, 0, W, H);
-    const A = col.alpha;
-    for (let i = 0; i < cols * rows; i++) {
-      const t = tiles[i], [x, y] = pos(i), cx = x + S / 2, cy = y + S / 2;
-      if (y > H || y + S < 0) continue;
-      let g = 0, gc = col.sec;
-      if (ptr.on) { const d = Math.hypot(cx - ptr.x, cy - ptr.y); if (d < 190) g = (1 - d / 190) ** 1.5; }
-      for (const w of waves) { // anillo que se expande
-        const d = Math.hypot(cx - w.x, cy - w.y), rad = w.t * 520, k = Math.max(0, 1 - Math.abs(d - rad) / 70) * Math.max(0, 1 - w.t / 1.2);
-        if (k > g) { g = k; gc = w.c; }
-      }
-      const shimmer = reduce ? 0 : (Math.sin(time * 0.6 + t.ph) + 1) * 0.04;
-      t.glow += (g - t.glow) * 0.25;
-      const base = col[t.hue], c = t.glow > 0.05 ? gc : base;
-      ctx.globalAlpha = (0.10 + shimmer + t.glow * 0.5) * A;
-      ctx.lineWidth = 1.5; ctx.strokeStyle = c;
-      rr(ctx, x, y, S, S, 8); ctx.stroke();
-      if (t.glow > 0.05) { ctx.globalAlpha = t.glow * 0.22 * A; ctx.fillStyle = c; ctx.fill(); }
-      ctx.globalAlpha = (0.13 + shimmer + t.glow * 0.55) * A; ctx.fillStyle = c;
-      ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.font = `500 10px 'Spline Sans Mono', monospace`;
-      ctx.fillText(t.z, x + 7, y + 6);
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `800 ${t.sym.length > 1 ? 24 : 28}px 'Bricolage Grotesque', system-ui, sans-serif`;
-      ctx.fillText(t.sym, cx, cy + 5);
+  const pickIdle = () => { idle = (idle + 1 + Math.floor(Math.random() * (KEYS.length - 1))) % KEYS.length; return rgb(FLAME[KEYS[idle]][2]); };
+  function frame(dt) {
+    time += dt;
+    if (!tinted) { idleT += dt; if (idleT > 7) { idleT = 0; t1 = t2; t2 = pickIdle(); } }
+    const k = 1 - Math.exp(-dt * 1.6);
+    c1 = c1.map((v, i) => v + (t1[i] - v) * k); c2 = c2.map((v, i) => v + (t2[i] - v) * k);
+    flare = Math.max(0, flare - dt * 1.4);
+    ptrAmt += ((ptr.on ? 1 : 0) - ptrAmt) * (1 - Math.exp(-dt * 4));
+    salts.forEach(s => s.t += dt); salts = salts.filter(s => s.t < 3.5);
+    gl.uniform2f(U.R, cv.width, cv.height); gl.uniform1f(U.T, time); gl.uniform1f(U.FL, flare); gl.uniform1f(U.DK, dark);
+    gl.uniform3fv(U.C1, c1); gl.uniform3fv(U.C2, c2); gl.uniform3fv(U.FC, flareC);
+    gl.uniform3f(U.P, ptr.x * SCALE, (H - ptr.y) * SCALE, ptrAmt);
+    const sp = [], sc = [];
+    for (let i = 0; i < 4; i++) { const s = salts[i]; sp.push(...(s ? [s.x * SCALE, (H - s.y) * SCALE, s.t] : [0, 0, 9])); sc.push(...(s ? s.c : [0, 0, 0])); }
+    gl.uniform3fv(U.SP, sp); gl.uniform3fv(U.SC, sc);
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    // chispas encima del contenido
+    tctx.clearRect(0, 0, W, H);
+    for (const e of embers) {
+      e.t += dt; e.x += e.vx * dt + Math.sin(e.t * 9 + e.w) * 0.6; e.y += e.vy * dt; e.vy -= 60 * dt; e.vx *= 0.97;
+      const k2 = 1 - e.t / e.life; if (k2 <= 0) continue;
+      tctx.globalAlpha = k2 * (0.6 + 0.4 * Math.sin(e.t * 30 + e.w)); tctx.fillStyle = e.c;
+      tctx.shadowColor = e.c; tctx.shadowBlur = 8;
+      tctx.beginPath(); tctx.arc(e.x, e.y, e.r * (0.5 + k2 * 0.5), 0, 6.283); tctx.fill();
     }
-    ctx.globalAlpha = 1;
-    // destello encima del contenido, solo en el centro del anillo
-    for (const w of waves) { const k = w.t / 0.6; if (k < 1) { tctx.globalAlpha = (1 - k) * 0.7; tctx.strokeStyle = w.c; tctx.lineWidth = 3; rr(tctx, w.x - 20 - k * 60, w.y - 20 - k * 60, 40 + k * 120, 40 + k * 120, 14 + k * 20); tctx.stroke(); } }
-    tctx.globalAlpha = 1;
+    tctx.globalAlpha = 1; tctx.shadowBlur = 0;
+    embers = embers.filter(e => e.t < e.life);
   }
   function loop(t) {
-    const dt = Math.min(0.05, (t - (last || t)) / 1000); last = t; time += dt;
-    for (const w of waves) w.t += dt; waves = waves.filter(w => w.t < 1.3);
-    draw();
-    const busy = waves.length || ptr.on || tiles.some(x => x.glow > 0.02);
-    if (on && !document.hidden && (!reduce || busy)) raf = requestAnimationFrame(loop); else { raf = 0; last = 0; }
+    const dt = Math.min(0.05, (t - (last || t)) / 1000); last = t;
+    if (!on || document.hidden) { raf = 0; last = 0; return; }
+    frame(dt);
+    if (reduce && !embers.length && flare <= 0 && !salts.length) { raf = 0; last = 0; return; }
+    raf = requestAnimationFrame(loop);
   }
   function start() { if (!raf && on) { last = 0; raf = requestAnimationFrame(loop); } }
-  function setOn(v) {
-    on = v; try { localStorage.setItem('iones-fondo2', v ? 'on' : 'off'); } catch (e) { }
-    cv.hidden = top.hidden = !v; if (v) { readColors(); start(); }
+  function burst(x, y, kind) {
+    if (!on) return;
+    const hx = kind === 'good' ? FLAME.Cu[2] : kind === 'bad' ? FLAME.Sr[2] : null;
+    if (hx) { flare = 1; flareC = rgb(hx); }
+    const n = kind === 'bad' ? 12 : 26;
+    for (let i = 0; i < n && !reduce; i++) {
+      const a = -Math.PI / 2 + (Math.random() - 0.5) * 2.4, sp = 80 + Math.random() * 220;
+      embers.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, t: 0, life: 0.7 + Math.random() * 0.7, r: 1.5 + Math.random() * 2.5, w: Math.random() * 6, c: hx || '#ffd27a' });
+    }
+    start();
   }
-  addEventListener('resize', () => { resize(); draw(); });
-  addEventListener('scroll', () => { if (reduce) draw(); }, { passive: true });
-  addEventListener('pointermove', e => { ptr.x = e.clientX; ptr.y = e.clientY; ptr.on = true; start(); }, { passive: true });
+  function salt(x, y) {
+    const key = KEYS[Math.floor(Math.random() * KEYS.length)], hx = FLAME[key][2];
+    salts.unshift({ x, y, t: 0, c: rgb(hx) }); salts.length = Math.min(salts.length, 4);
+    for (let i = 0; i < 14 && !reduce; i++) { const a = -Math.PI / 2 + (Math.random() - 0.5) * 2, sp = 60 + Math.random() * 160; embers.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, t: 0, life: 0.6 + Math.random() * 0.6, r: 1.5 + Math.random() * 2, w: Math.random() * 6, c: hx }); }
+    if (!tinted) showTag(key);
+    start();
+  }
+  // la llama toma el color del metal de la tarjeta, si tiene uno conocido
+  function tint(sym) {
+    const k = sym && FLAME[sym] ? sym : null;
+    if (k === tinted) return;
+    tinted = k;
+    if (k) { const c = rgb(FLAME[k][2]); t1 = c; t2 = c.map(v => Math.min(1, v * 0.75 + 0.25)); showTag(k); }
+    else { t1 = pickIdle(); t2 = pickIdle(); idleT = 0; tag.style.opacity = 0; }
+    start();
+  }
+  function setOn(v) {
+    on = v; try { localStorage.setItem('iones-fondo3', v ? 'on' : 'off'); } catch (e) { }
+    cv.hidden = top.hidden = !v; if (!v) tag.style.opacity = 0; else { if (tinted) showTag(tinted); start(); }
+  }
+  addEventListener('resize', () => { resize(); if (!raf) frame(0); });
+  addEventListener('pointermove', e => { ptr.x = e.clientX; ptr.y = e.clientY; ptr.on = true; if (reduce) return; start(); }, { passive: true });
   addEventListener('pointerdown', e => {
     ptr.x = e.clientX; ptr.y = e.clientY; ptr.on = true;
-    if (!e.target.closest('button, a, input, label, .ion, .pair, .ox-row, .panel, .chips, .seg, .jump, .search, .top, details, table')) burst(e.clientX, e.clientY);
-    start();
+    if (on && !e.target.closest('button, a, input, label, .ion, .pair, .ox-row, .panel, .chips, .seg, .jump, .search, .top, details, table')) salt(e.clientX, e.clientY);
   }, { passive: true });
   addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') ptr.on = false; }, { passive: true });
   addEventListener('pointercancel', () => { ptr.on = false; });
   document.addEventListener('mouseleave', () => { ptr.on = false; });
   document.addEventListener('visibilitychange', start);
-  resize(); readColors();
+  resize(); refresh();
   cv.hidden = top.hidden = !on;
-  if (on) start();
-  return { burst, refresh: readColors, setOn, get on() { return on; } };
+  if (on) { frame(0.016); start(); }
+  return { burst, refresh, setOn, tint, get on() { return on; } };
 })();
 
 
@@ -559,6 +622,7 @@ function renderCard() {
   const box = $('#deck'); if (!box) return;
   const prog = `<div class="deck-top"><div class="bar" aria-hidden="true"><i style="width:${deck.total ? (deck.ok / deck.total) * 100 : 0}%"></i></div><span class="deck-count">${deck.ok} / ${deck.total}</span></div>`;
   if (!deck.cur) {
+    FX.tint(null);
     const miss = [...deck.missed].map(id => D.find(c => c.id === id));
     box.innerHTML = `${prog}<div class="panel done"><h2>Terminaste el mazo</h2>
       <div class="stats"><div class="stat"><b>${deck.firstTry}</b><span>a la primera</span></div><div class="stat"><b>${miss.length}</b><span>para repasar</span></div></div>
@@ -570,6 +634,7 @@ function renderCard() {
     return;
   }
   const c = D.find(x => x.id === deck.cur);
+  FX.tint(c.set === 'mono' && c.q >= 0 ? c.f : null);
   box.innerHTML = `${prog}
     <button class="flash${deck.flipped ? ' is-flipped' : ''}" type="button" id="flash" aria-label="Voltear tarjeta">
       <span class="flash-in"><span class="face front" style="--hue:${hueOf(c)}">${faceHTML(c, 'front')}<span class="flip-hint">Toca para ver la respuesta</span></span>
@@ -619,6 +684,7 @@ function route() {
   if (!VIEWS[h]) h = h.startsWith('t-') ? 'tabla' : 'tarjetas';
   document.documentElement.style.setProperty('--sec', VIEWS[h][1]);
   document.querySelectorAll('.nav a').forEach(a => { if (a.dataset.v === h) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (h === 'tabla') FX.tint(null);
   VIEWS[h][0]();
   FX.refresh();
   scrollTo(0, 0);
