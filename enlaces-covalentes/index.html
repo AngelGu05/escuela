@@ -411,25 +411,37 @@ footer { max-width: 1240px; margin: 0 auto; padding: 0 16px 32px; color: var(--m
 .ldots { font-family: var(--f-d); font-weight: 800; }
 
 /* tabla periódica */
-.pt-wrap { display: grid; gap: 6px; padding: 10px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); container-type: inline-size; }
+.k-a { --k: #ff8a80; } .k-t { --k: #ffc46b; } .k-tr { --k: #ffe38a; } .k-pt { --k: #b8c4cc; } .k-md { --k: #9fd8a2; }
+.k-nm { --k: #8fd3fa; } .k-h { --k: #5fd6e0; } .k-g { --k: #d3a3e0; } .k-la { --k: #f7a1c0; } .k-ac { --k: #dfe89a; }
+.ptm { display: grid; grid-template-columns: repeat(18, minmax(0, 1fr)); grid-template-rows: repeat(7, auto) 8px auto auto; gap: 1px; }
+.ptc { background: var(--k); border-radius: 1px; aspect-ratio: 1; }
+.ptc.fl { outline: 1.5px solid var(--ink); outline-offset: 0; }
+.ptc.on { outline: 1.5px solid var(--ink); outline-offset: 0; filter: saturate(1.4) brightness(.85); }
+.ptthumb { display: flex; align-items: center; gap: 12px; width: 100%; max-width: 420px; padding: 8px 12px 8px 8px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-align: start; cursor: zoom-in; }
+.ptthumb .ptm { flex: none; width: 150px; }
+.ptthumb:hover { border-color: var(--c); }
+.ptt-l { display: grid; gap: 2px; }
+.ptt-l span { font-size: 13px; color: var(--muted); }
+.ptmod { position: fixed; inset: 0; z-index: 100; background: rgb(0 0 0 / .6); display: grid; place-items: center; padding: 12px; }
+.ptmod[hidden] { display: none; }
+.ptpanel { width: min(1120px, 100%); max-height: 100%; overflow-y: auto; background: var(--bg); color: var(--ink); border-radius: 16px; border: 1px solid var(--line); padding: 14px; display: grid; gap: 10px; }
+.pthead { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.pthead h2 { margin: 0; }
 .pt-scroll { overflow-x: auto; overscroll-behavior-x: contain; }
-.pt-hint { display: none; }
-@media (max-width: 640px) { .pt-hint { display: block; margin: 0; } }
-.ptm { width: 100%; min-width: 560px; max-width: 760px; margin-inline: auto; display: grid; grid-template-columns: repeat(18, minmax(0, 1fr)); grid-template-rows: auto repeat(7, auto) 6px auto auto; gap: 2px; font-size: clamp(11px, 2.3cqi, 13px); }
-.card:has(> .ptm) { container-type: inline-size; }
-.pth { text-align: center; font-size: .78em; font-weight: 700; line-height: 1.05; color: var(--muted); align-self: end; padding-bottom: 2px; }
-.pth.a { color: var(--ink); font-weight: 800; }
-.pth small { display: block; font-weight: 500; color: var(--muted); font-size: .85em; }
-.ptc { display: grid; justify-items: center; align-content: center; aspect-ratio: 1 / 1.05; border-radius: 4px; border: 1px solid var(--line); background: color-mix(in srgb, var(--neg) var(--d, 0%), var(--bg)); line-height: 1.02; opacity: .6; }
-.ptc.a { opacity: 1; }
-.ptc i { font-style: normal; font-size: .72em; color: var(--muted); }
-.ptc b { font-family: var(--f-d); font-size: 1em; font-weight: 800; }
-.ptc.lnk { opacity: .5; color: var(--muted); }
-.ptlbl { display: grid; place-items: center end; padding-right: 4px; color: var(--muted); }
-.ptc.fl { outline: 2px solid var(--neg); outline-offset: -2px; }
-.ptc.on { border: 2px solid var(--ink); opacity: 1; }
-.ptc.on b { text-decoration: underline; text-underline-offset: 2px; }
-.ptc.on i { color: var(--ink); }
+.ptm.big { min-width: 820px; gap: 3px; }
+.ptm.big .ptc { aspect-ratio: auto; min-height: 58px; border-radius: 4px; display: grid; align-content: center; justify-items: center; padding: 3px 1px; color: #15151a; line-height: 1.1; outline-width: 3px; outline-offset: -1px; }
+.ptm.big .ptc.on { filter: none; outline: 3px solid var(--ink); }
+.ptm.big .ptc.fl { outline: 3px solid #c3292e; }
+.ptm.big i { font-style: normal; font-size: 10px; justify-self: start; padding-left: 3px; }
+.ptm.big b { font-family: var(--f-d); font-size: 17px; font-weight: 800; }
+.ptm.big em { font-style: normal; font-size: 8.5px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ptm.big u { text-decoration: none; font-size: 9px; opacity: .8; }
+.ptlnk { display: grid; place-items: center; font-size: 10px; font-weight: 700; color: #15151a; background: var(--k); border-radius: 4px; opacity: .75; }
+.ptleg { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; }
+.ptleg span { display: inline-flex; align-items: center; gap: 6px; }
+.ptleg i { width: 14px; height: 14px; border-radius: 3px; background: var(--k); }
+.pt-hint { display: none; margin: 0; }
+@media (max-width: 860px) { .pt-hint { display: block; } }
 /* ejemplos dibujados */
 .wk-rule { font-weight: 600; }
 .syms { align-items: center; }
@@ -1211,8 +1223,8 @@ const FX = (() => {
   }
 
   /* ---------- tabla periódica pequeña ---------- */
-  const SYM = 'H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og'.split(' ');
-  // posición de cada elemento: [fila, columna] (filas 8 y 9 = lantánidos y actínidos)
+  // tabla periódica: símbolo|masa atómica|categoría|nombre
+  const PTD = 'H|1.008|nm|Hidrógeno;He|4.00|g|Helio;Li|6.94|a|Litio;Be|9.01|t|Berilio;B|10.81|md|Boro;C|12.01|nm|Carbono;N|14.01|nm|Nitrógeno;O|16.00|nm|Oxígeno;F|19.00|h|Flúor;Ne|20.18|g|Neón;Na|22.99|a|Sodio;Mg|24.30|t|Magnesio;Al|26.98|pt|Aluminio;Si|28.09|md|Silicio;P|30.97|nm|Fósforo;S|32.06|nm|Azufre;Cl|35.45|h|Cloro;Ar|39.95|g|Argón;K|39.10|a|Potasio;Ca|40.08|t|Calcio;Sc|44.96|tr|Escandio;Ti|47.87|tr|Titanio;V|50.94|tr|Vanadio;Cr|52.00|tr|Cromo;Mn|54.94|tr|Manganeso;Fe|55.85|tr|Hierro;Co|58.93|tr|Cobalto;Ni|58.69|tr|Níquel;Cu|63.55|tr|Cobre;Zn|65.38|tr|Zinc;Ga|69.72|pt|Galio;Ge|72.63|md|Germanio;As|74.92|md|Arsénico;Se|78.97|nm|Selenio;Br|79.90|h|Bromo;Kr|83.80|g|Kriptón;Rb|85.47|a|Rubidio;Sr|87.62|t|Estroncio;Y|88.91|tr|Itrio;Zr|91.22|tr|Circonio;Nb|92.91|tr|Niobio;Mo|95.95|tr|Molibdeno;Tc|[98]|tr|Tecnecio;Ru|101.07|tr|Rutenio;Rh|102.91|tr|Rodio;Pd|106.42|tr|Paladio;Ag|107.87|tr|Plata;Cd|112.41|tr|Cadmio;In|114.82|pt|Indio;Sn|118.71|pt|Estaño;Sb|121.76|md|Antimonio;Te|127.60|md|Telurio;I|126.90|h|Yodo;Xe|131.29|g|Xenón;Cs|132.91|a|Cesio;Ba|137.33|t|Bario;La|138.91|la|Lantano;Ce|140.12|la|Cerio;Pr|140.91|la|Praseodimio;Nd|144.24|la|Neodimio;Pm|[145]|la|Prometio;Sm|150.36|la|Samario;Eu|151.96|la|Europio;Gd|157.25|la|Gadolinio;Tb|158.93|la|Terbio;Dy|162.50|la|Disprosio;Ho|164.93|la|Holmio;Er|167.26|la|Erbio;Tm|168.93|la|Tulio;Yb|173.05|la|Iterbio;Lu|174.97|la|Lutecio;Hf|178.49|tr|Hafnio;Ta|180.95|tr|Tántalo;W|183.84|tr|Wolframio;Re|186.21|tr|Renio;Os|190.23|tr|Osmio;Ir|192.22|tr|Iridio;Pt|195.08|tr|Platino;Au|196.97|tr|Oro;Hg|200.59|tr|Mercurio;Tl|204.38|pt|Talio;Pb|207.21|pt|Plomo;Bi|208.98|pt|Bismuto;Po|[209]|pt|Polonio;At|[210]|h|Astato;Rn|[222]|g|Radón;Fr|[223]|a|Francio;Ra|[226]|t|Radio;Ac|[227]|ac|Actinio;Th|232.04|ac|Torio;Pa|231.04|ac|Protactinio;U|238.03|ac|Uranio;Np|[237]|ac|Neptunio;Pu|[244]|ac|Plutonio;Am|[243]|ac|Americio;Cm|[247]|ac|Curio;Bk|[247]|ac|Berkelio;Cf|[251]|ac|Californio;Es|[252]|ac|Einstenio;Fm|[257]|ac|Fermio;Md|[258]|ac|Mendelevio;No|[259]|ac|Nobelio;Lr|[266]|ac|Lawrencio;Rf|[267]|tr|Rutherfordio;Db|[268]|tr|Dubnio;Sg|[269]|tr|Seaborgio;Bh|[270]|tr|Bohrio;Hs|[269]|tr|Hassio;Mt|[278]|tr|Meitnerio;Ds|[281]|tr|Darmstadtio;Rg|[282]|tr|Roentgenio;Cn|[285]|tr|Copernicio;Nh|[286]|tr|Nihonio;Fl|[289]|pt|Flerovio;Mc|[289]|pt|Moscovio;Lv|[293]|pt|Livermorio;Ts|[294]|h|Teneso;Og|[294]|g|Oganesón'.split(';').map(r => r.split('|'));
   const PTPOS = (() => {
     const pos = {}, starts = [[1, 1, 2], [2, 3, 10], [3, 11, 18], [4, 19, 36], [5, 37, 54]];
     pos[1] = [1, 1]; pos[2] = [1, 18];
@@ -1225,30 +1237,43 @@ const FX = (() => {
     }
     return pos;
   })();
-  const GH = ['1A', '2A', '3B', '4B', '5B', '6B', '7B', '8B', '8B', '8B', '1B', '2B', '3A', '4A', '5A', '6A', '7A', '8A'];
-  function miniTable(hi = new Set()) {
-    const cells = [];
-    GH.forEach((g, c) => cells.push(`<span class="pth${g.endsWith('A') ? ' a' : ''}" style="grid-area:1/${c + 1}">${g}${g.endsWith('A') ? `<small>${g === '8A' ? 8 : parseInt(g)} e⁻</small>` : ''}</span>`));
-    SYM.forEach((s, k) => {
-      const [r, c] = PTPOS[k + 1], gA = r > 7 ? 0 : c <= 2 ? c : c >= 13 ? c - 10 : 0;
-      const val = s === 'He' ? 2 : gA;
-      const d = gA && gA < 8 && r <= 7 ? (7 - gA) + Math.max(0, r - 2) : null;
-      const row = r <= 7 ? r + 1 : r + 1.5;
-      cells.push(`<span class="ptc${val ? ' a' : ''}${hi.has(s) ? ' on' : ''}${s === 'F' ? ' fl' : ''}" style="grid-area:${r <= 7 ? r + 1 : r + 2}/${c};--d:${d == null ? 0 : Math.max(0, 40 - d * 6)}%" title="${EL[s] ? EL[s].name : s}">${val ? `<i>${val}</i>` : ''}<b>${s}</b></span>`);
+  const CAT = { a: 'Metales alcalinos', t: 'Alcalinotérreos', tr: 'Metales de transición', pt: 'Otros metales', md: 'Metaloides', nm: 'No metales', h: 'Halógenos', g: 'Gases nobles', la: 'Lantánidos', ac: 'Actínidos' };
+  function ptGrid(hi, big) {
+    const cells = PTD.map(([s, mass, c, name], k) => {
+      const [r, col] = PTPOS[k + 1];
+      const cls = `ptc k-${c}${hi.has(s) ? ' on' : ''}${s === 'F' ? ' fl' : ''}`;
+      const area = `grid-area:${r <= 7 ? r : r + 1}/${col}`;
+      return big ? `<span class="${cls}" style="${area}"><i>${k + 1}</i><b>${s}</b><em>${name}</em><u>${mass}</u></span>` : `<span class="${cls}" style="${area}"></span>`;
     });
-    cells.push('<span class="ptc lnk" style="grid-area:7/3">*</span><span class="ptc lnk" style="grid-area:8/3">**</span><span class="ptgap" style="grid-area:9/1/10/19"></span><span class="ptlbl" style="grid-area:10/1/11/3">*</span><span class="ptlbl" style="grid-area:11/1/12/3">**</span>');
-    return `<div class="pt-scroll"><div class="ptm" role="img" aria-label="Tabla periódica; el flúor está marcado y los grupos A muestran sus electrones de valencia">${cells.join('')}</div></div>
+    if (big) cells.push('<span class="ptlnk k-la" style="grid-area:6/3">57–71</span><span class="ptlnk k-ac" style="grid-area:7/3">89–103</span>');
+    return `<div class="ptm${big ? ' big' : ''}">${cells.join('')}</div>`;
+  }
+  function ptThumb(hi = new Set()) {
+    return `<button class="ptthumb" data-pt="${[...hi].join(' ')}" aria-label="Ver la tabla periódica grande">${ptGrid(hi, false)}<span class="ptt-l"><b>Tabla periódica</b><span>Toca para verla grande</span></span></button>`;
+  }
+  let ptX = null;
+  function openPT(hi) {
+    let mod = document.getElementById('ptmod');
+    if (!mod) { mod = document.createElement('div'); mod.id = 'ptmod'; mod.className = 'ptmod'; document.body.appendChild(mod); }
+    mod.innerHTML = `<div class="ptpanel" role="dialog" aria-modal="true" aria-label="Tabla periódica">
+      <div class="pthead"><h2>Tabla periódica</h2><button class="btn" id="ptclose" aria-label="Cerrar">Cerrar ✕</button></div>
+      <div class="pt-scroll">${ptGrid(hi, true)}</div>
       <p class="small muted pt-hint">← Desliza la tabla para ver el lado izquierdo.</p>
-      <p class="small muted">En los grupos A, el número de cada casilla son sus e⁻ de valencia (el He tiene 2). El <b>F</b> (marcado) es el más electronegativo: mientras más cerca del F, más color. El central es el que está <b>más lejos del F</b> (más a la izquierda o más abajo), nunca el H.</p>`;
+      <div class="ptleg">${Object.entries(CAT).map(([k, n]) => `<span><i class="k-${k}"></i>${n}</span>`).join('')}</div>
+      <p class="small">El <b>F</b> (con borde) es el más electronegativo. Mientras más lejos del F esté un átomo (más a la izquierda o más abajo), menos electronegativo es: ese va en el centro (nunca el H).${hi.size ? ' Los átomos de esta molécula tienen el borde grueso.' : ''}</p></div>`;
+    mod.hidden = false; document.body.style.overflow = 'hidden';
+    const sc = mod.querySelector('.pt-scroll'); sc.scrollLeft = ptX == null ? sc.scrollWidth : ptX;
+    sc.addEventListener('scroll', () => { ptX = sc.scrollLeft; }, { passive: true });
+    const close = () => { mod.hidden = true; document.body.style.overflow = ''; document.removeEventListener('keydown', esc); };
+    const esc = e => { if (e.key === 'Escape') close(); };
+    document.addEventListener('keydown', esc);
+    mod.onclick = e => { if (e.target === mod) close(); };
+    const cb = document.getElementById('ptclose'); cb.onclick = close; cb.focus();
+  }
+  function ptScroll() {
+    document.querySelectorAll('.ptthumb').forEach(b => b.onclick = () => openPT(new Set(b.dataset.pt.split(' ').filter(Boolean))));
   }
 
-  let ptX = null;
-  function ptScroll() {
-    document.querySelectorAll('.pt-scroll').forEach(e => {
-      e.scrollLeft = ptX == null ? e.scrollWidth : ptX;
-      e.addEventListener('scroll', () => { ptX = e.scrollLeft; }, { passive: true });
-    });
-  }
   /* ---------- ejemplo dibujado paso a paso ---------- */
   const around = (m, st, i) => st.lone[i] + 2 * E.bondSum(m, st.ord)[i];
   function symbolsRow(m) {
@@ -1458,7 +1483,7 @@ const FX = (() => {
           </tbody></table></div></div>
         <div class="card stack"><h3>Electronegatividad: quién va en el centro</h3>
           <p>El átomo central es el <b>MENOS electronegativo</b> (sin contar el H). No hay que saberse números: se mira la tabla periódica. El <b>flúor (F)</b>, arriba a la derecha, es el más electronegativo. <b>Mientras más lejos del F</b> esté un átomo (más a la izquierda o más abajo), menos electronegativo es.</p>
-          ${miniTable()}
+          ${ptThumb()}
           <ul class="clean"><li>CCl<sub>4</sub>: el C está más a la izquierda que el Cl → C en el centro.</li><li>IO<sub>3</sub><sup>−</sup>: el I está muchas filas más abajo que el O → I en el centro.</li><li>Si un átomo aparece una sola vez en la fórmula, casi siempre ese es el central.</li></ul>
           <p class="small muted">Átomos con forma diatómica (siempre en pares): H₂, N₂, O₂, F₂, Cl₂, Br₂, I₂.</p></div>`,
       pasos: () => `<div class="th-head"><div><h2>Cómo se dibuja una estructura de Lewis</h2><p class="def">Siempre los mismos 6 pasos. Escoge una molécula y toca <b>Siguiente paso</b>: se va dibujando como en tu cuaderno.</p></div><div class="lw-box">${lw(WK.id)}</div></div>
@@ -1702,12 +1727,11 @@ const FX = (() => {
       octeto: 'Cuenta los electrones alrededor del central: cada punto vale 1 y cada raya vale 2.'
     }[st];
   }
-  let ptOpen = true; try { ptOpen = localStorage.getItem('enlaces-tabla') !== '0'; } catch (e) { }
   function paintQ() {
     const q = prac.q, { m, an } = q, st = q.steps[q.k];
     const stepper = `<div class="stepper">${q.steps.map((s, i) => `<span class="${i === q.k && !q.checked ? 'on' : q.ok[s] === true ? 'ok' : q.ok[s] === false ? 'no' : i === q.k ? 'on' : ''}">${i + 1}. ${STEPN[s]}</span>`).join('')}</div>`;
-    const head = `<div class="q-top"><span class="tag c">Molécula ${prac.i + 1} de ${prac.qs.length}${m.num ? ' · ' + m.num : m.src !== 'nuevo' ? ' · ' + SRC[m.src] : ''}</span><span class="row"><button class="btn" id="ptbtn" aria-expanded="${ptOpen}">${ptOpen ? 'Ocultar tabla' : 'Tabla periódica'}</button><button class="btn" id="quit">Terminar</button></span></div>
-      ${ptOpen ? `<div class="pt-wrap">${miniTable(new Set(m.atoms.map(a => a.el)))}</div>` : ''}
+    const head = `<div class="q-top"><span class="tag c">Molécula ${prac.i + 1} de ${prac.qs.length}${m.num ? ' · ' + m.num : m.src !== 'nuevo' ? ' · ' + SRC[m.src] : ''}</span><button class="btn" id="quit">Terminar</button></div>
+      ${ptThumb(new Set(m.atoms.map(a => a.el)))}
       <div class="pbar"><i style="width:${(prac.i + q.k / q.steps.length) / prac.qs.length * 100}%"></i></div>`;
     let body = '', fb = '';
     const title = `<div class="q-text">${{ total: '¿Cuántos electrones de valencia hay en total en', central: '¿Cuál es el átomo central de', armar: 'Arma la estructura de Lewis de', cf: 'Escoge la carga formal de cada átomo en', octeto: '¿El átomo central cumple la regla del octeto en' }[st]} ${fm(m)}${st === 'armar' || st === 'cf' ? '.' : '?'}${m.note && st !== 'total' ? ` <span class="muted small">(${m.note})</span>` : ''}</div>`;
@@ -1762,7 +1786,6 @@ const FX = (() => {
     ptScroll();
     // eventos
     document.getElementById('quit').onclick = () => { finishRound(true); };
-    document.getElementById('ptbtn').onclick = () => { ptOpen = !ptOpen; try { localStorage.setItem('enlaces-tabla', ptOpen ? '1' : '0'); } catch (e) { } paintQ(); };
     const hb = document.getElementById('hint'); if (hb) hb.onclick = () => { q.hint = true; paintQ(); };
     app.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { const k = b.dataset.k; if (k === 'del') q.num = q.num.slice(0, -1); else if (k === 'clr') q.num = ''; else if (q.num.length < 3) q.num += k; paintQ(); });
     app.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { q.choice = b.dataset.c; app.querySelectorAll('[data-c]').forEach(x => x.style.borderColor = x === b ? 'var(--c)' : ''); });
