@@ -120,18 +120,44 @@
   }
 
   /* ---------- tabla periódica pequeña ---------- */
-  const PT = [['H', '', '', '', '', '', '', 'He'], ['Li', 'Be', 'B', 'C', 'N', 'O', 'F', 'Ne'], ['Na', 'Mg', 'Al', 'Si', 'P', 'S', 'Cl', 'Ar'], ['K', 'Ca', 'Ga', 'Ge', 'As', 'Se', 'Br', 'Kr'], ['Rb', 'Sr', 'In', 'Sn', 'Sb', 'Te', 'I', 'Xe']];
+  const SYM = 'H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og'.split(' ');
+  // posición de cada elemento: [fila, columna] (filas 8 y 9 = lantánidos y actínidos)
+  const PTPOS = (() => {
+    const pos = {}, starts = [[1, 1, 2], [2, 3, 10], [3, 11, 18], [4, 19, 36], [5, 37, 54]];
+    pos[1] = [1, 1]; pos[2] = [1, 18];
+    const put = (z0, z1, per) => { for (let z = z0, k = 0; z <= z1; z++, k++) { const col = k < 2 ? k + 1 : (z1 - z0 === 7 ? k + 11 : k + 1); pos[z] = [per, col]; } };
+    put(3, 10, 2); put(11, 18, 3); put(19, 36, 4); put(37, 54, 5);
+    for (const [per, a0, f0, f1, b0, b1] of [[6, 55, 57, 71, 72, 86], [7, 87, 89, 103, 104, 118]]) {
+      pos[a0] = [per, 1]; pos[a0 + 1] = [per, 2];
+      for (let z = f0; z <= f1; z++) pos[z] = [per + 2, z - f0 + 3];
+      for (let z = b0; z <= b1; z++) pos[z] = [per, z - b0 + 4];
+    }
+    return pos;
+  })();
+  const GH = ['1A', '2A', '3B', '4B', '5B', '6B', '7B', '8B', '8B', '8B', '1B', '2B', '3A', '4A', '5A', '6A', '7A', '8A'];
   function miniTable(hi = new Set()) {
-    const head = [1, 2, 3, 4, 5, 6, 7, 8].map(g => `<span class="pth">${g}A<small>${g} e⁻</small></span>`).join('');
-    const cells = PT.map((row, p) => row.map((s, g) => {
-      if (!s) return '<span class="ptc empty"></span>';
-      const val = s === 'He' ? 2 : g + 1, d = g === 7 ? 9 : (6 - g) + p;
-      return `<span class="ptc${hi.has(s) ? ' on' : ''}${s === 'F' ? ' fl' : ''}${EL[s] ? '' : ' dim'}" style="--d:${Math.max(0, 40 - d * 6)}%" title="${EL[s] ? EL[s].name : s}"><i>${val}</i><b>${s}</b></span>`;
-    }).join('')).join('');
-    return `<div class="ptm" role="img" aria-label="Tabla periódica de los grupos A con electrones de valencia; el flúor está marcado">${head}${cells}</div>
-      <p class="small muted">El número es la cantidad de e⁻ de valencia (igual al grupo A; el He tiene 2). El <b>F</b> (marcado) es el más electronegativo: mientras más cerca del F, más color. El central es el que está <b>más lejos del F</b> (más a la izquierda o más abajo), nunca el H.</p>`;
+    const cells = [];
+    GH.forEach((g, c) => cells.push(`<span class="pth${g.endsWith('A') ? ' a' : ''}" style="grid-area:1/${c + 1}">${g}${g.endsWith('A') ? `<small>${g === '8A' ? 8 : parseInt(g)} e⁻</small>` : ''}</span>`));
+    SYM.forEach((s, k) => {
+      const [r, c] = PTPOS[k + 1], gA = r > 7 ? 0 : c <= 2 ? c : c >= 13 ? c - 10 : 0;
+      const val = s === 'He' ? 2 : gA;
+      const d = gA && gA < 8 && r <= 7 ? (7 - gA) + Math.max(0, r - 2) : null;
+      const row = r <= 7 ? r + 1 : r + 1.5;
+      cells.push(`<span class="ptc${val ? ' a' : ''}${hi.has(s) ? ' on' : ''}${s === 'F' ? ' fl' : ''}" style="grid-area:${r <= 7 ? r + 1 : r + 2}/${c};--d:${d == null ? 0 : Math.max(0, 40 - d * 6)}%" title="${EL[s] ? EL[s].name : s}">${val ? `<i>${val}</i>` : ''}<b>${s}</b></span>`);
+    });
+    cells.push('<span class="ptc lnk" style="grid-area:7/3">*</span><span class="ptc lnk" style="grid-area:8/3">**</span><span class="ptgap" style="grid-area:9/1/10/19"></span><span class="ptlbl" style="grid-area:10/1/11/3">*</span><span class="ptlbl" style="grid-area:11/1/12/3">**</span>');
+    return `<div class="pt-scroll"><div class="ptm" role="img" aria-label="Tabla periódica; el flúor está marcado y los grupos A muestran sus electrones de valencia">${cells.join('')}</div></div>
+      <p class="small muted pt-hint">← Desliza la tabla para ver el lado izquierdo.</p>
+      <p class="small muted">En los grupos A, el número de cada casilla son sus e⁻ de valencia (el He tiene 2). El <b>F</b> (marcado) es el más electronegativo: mientras más cerca del F, más color. El central es el que está <b>más lejos del F</b> (más a la izquierda o más abajo), nunca el H.</p>`;
   }
 
+  let ptX = null;
+  function ptScroll() {
+    document.querySelectorAll('.pt-scroll').forEach(e => {
+      e.scrollLeft = ptX == null ? e.scrollWidth : ptX;
+      e.addEventListener('scroll', () => { ptX = e.scrollLeft; }, { passive: true });
+    });
+  }
   /* ---------- ejemplo dibujado paso a paso ---------- */
   const around = (m, st, i) => st.lone[i] + 2 * E.bondSum(m, st.ord)[i];
   function symbolsRow(m) {
@@ -430,6 +456,7 @@
       }
     };
     th.innerHTML = C[thTab]();
+    ptScroll();
     const mountW = () => { const w = document.getElementById('walk'); if (w) walkUI(w, walkSteps(BYID[WK.id]), WK); const r = document.getElementById('rwalk'); if (r) walkUI(r, resWalk(BYID[RW.id]), RW); };
     th.querySelectorAll('[data-wk]').forEach(b => b.onclick = () => { WK.id = b.dataset.wk; WK.shown = 1; paintTh(); });
     th.querySelectorAll('[data-rw]').forEach(b => b.onclick = () => { RW.id = b.dataset.rw; RW.shown = 1; paintTh(); });
@@ -641,6 +668,7 @@
       ${q.checked ? `<div class="fbk${okNow ? '' : ' no'}"><h3>${okNow ? '¡Correcto!' : 'No es correcto'}</h3>${fb}</div>` : ''}
       <div class="row">${q.checked ? `<button class="btn c" id="next">${isLast ? (prac.i + 1 < prac.qs.length ? 'Siguiente molécula' : 'Ver resultado') : 'Siguiente paso'}</button>` : `<button class="btn c" id="check">Comprobar</button><button class="btn" id="hint">Pista</button>`}</div>
     </div></div>`;
+    ptScroll();
     // eventos
     document.getElementById('quit').onclick = () => { finishRound(true); };
     document.getElementById('ptbtn').onclick = () => { ptOpen = !ptOpen; try { localStorage.setItem('enlaces-tabla', ptOpen ? '1' : '0'); } catch (e) { } paintQ(); };
