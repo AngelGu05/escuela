@@ -25,7 +25,7 @@ Cuando el átomo central es del periodo 3 en adelante (S, P, Cl, Br, I) y tiene 
 - `src/app.js`: vistas, dibujo de las estructuras (SVG), práctica y modelos 3D.
 - `src/shell.html`: estilos y estructura.
 - `build.py`: junta todo en `index.html` (la página que publica Vercel).
-- `preguntas-ebullo.txt`: 127 preguntas y respuestas para Ebullo en el portal escolar (se pegan en Admin → lección → Preguntas → pegar en bloque).
+- `preguntas-ebullo.txt`: 135 preguntas y respuestas para Ebullo en el portal escolar (se pegan en Admin → lección → Preguntas → pegar en bloque).
 - `pruebas/verificar.js`: resuelve todas las moléculas y compara los totales de electrones con la clave.
 - `pruebas/generar-ebullo.js`: genera y revisa `preguntas-ebullo.txt`.
 

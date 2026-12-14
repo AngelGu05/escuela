@@ -126,6 +126,38 @@ P: ¿Por qué los iones van entre corchetes?
 O: corchetes en Lewis; para qué los corchetes
 R: Para mostrar que la carga es de todo el grupo de átomos y no de un solo átomo. La carga se escribe afuera del corchete, arriba a la derecha.
 
+P: ¿Cómo se hacen las estructuras de resonancia paso a paso?
+O: pasos de la resonancia; cómo dibujo la resonancia; procedimiento de resonancia
+R: 1. Dibuja la estructura como siempre (suma los e⁻, enlaces sencillos, octetos afuera, lo que sobre al central). 2. Busca al átomo que no completa el octeto. 3. Forma un enlace doble con un par de un átomo de afuera. 4. Pregúntate si el doble podía ir con otro átomo igual: dibuja una estructura por cada lugar posible, sin mover los átomos. 5. Únelas con ↔. 6. La molécula real es una mezcla (híbrido) de todas.
+
+P: ¿Puede haber resonancia en una molécula sin carga?
+O: resonancia en molécula neutra; ejemplo de resonancia sin carga; ozono
+R: Sí. Ejemplos: O₃ (O=O–O ↔ O–O=O), HNO₃ y ClNO₂. En esas moléculas la suma de las cargas formales es 0 y no se ponen corchetes.
+
+P: ¿Cómo son los enlaces en una molécula con resonancia?
+O: híbrido de resonancia; enlaces iguales; 1 y medio enlace
+R: Son iguales entre sí: ni sencillos ni dobles, algo en medio. En O₃ los 2 enlaces O–O son como 1½ enlaces; en NO₃⁻ los 3 enlaces N–O son como 1⅓.
+
+P: ¿Cuándo NO hay resonancia?
+O: no es resonancia; cuándo no se dibuja resonancia
+R: Cuando el enlace doble solo puede ir en un lugar (como en CO₂ o HCN), o cuando para cambiar la estructura tendrías que mover un átomo: eso ya sería otra molécula.
+
+P: ¿Para qué se traza una raya que atraviesa el enlace al calcular la carga formal?
+O: línea perpendicular en el enlace; partir el enlace a la mitad; separar los átomos
+R: Para partir cada enlace a la mitad: un electrón del enlace es de cada átomo. Por eso cada raya cuenta 1 cuando calculas C.F = e⁻ de valencia − (puntos + rayas).
+
+P: ¿Cómo sé cuál átomo es el menos electronegativo sin saberme los números?
+O: electronegatividad en la tabla; cercanía al flúor; quién es menos electronegativo
+R: Míralo en la tabla periódica: el F (arriba a la derecha) es el más electronegativo. Mientras más lejos del F esté un átomo (más a la izquierda o más abajo), menos electronegativo es. Ejemplo: en CCl₄ el C está más a la izquierda → va en el centro.
+
+P: ¿Cuáles son los metaloides?
+O: semimetales; elementos metaloides
+R: B, Si, Ge, As, Sb, Te (y At). Están en la escalera entre los metales (a la izquierda) y los no metales (a la derecha).
+
+P: ¿Cuáles elementos son no metales?
+O: no metales de la tabla; elementos no metálicos
+R: H, C, N, O, F, P, S, Se, Cl, Br, I y los gases nobles. Están arriba a la derecha de la tabla. Los enlaces covalentes se forman entre no metales.
+
 P: ¿Qué es la resonancia?
 O: estructuras de resonancia; qué significa resonancia
 R: Cuando una molécula o ion se puede dibujar con más de una estructura de Lewis válida, cambiando solo dónde va el enlace múltiple (sin mover los átomos). Se unen con una flecha de dos puntas ↔. Ejemplo: O₃, NO₃⁻, CO₃²⁻.
