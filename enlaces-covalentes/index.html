@@ -1312,7 +1312,7 @@ const FX = (() => {
     const an = analyze(m), F = an.finals, c = an.cMain, cs = m.atoms[c].el;
     const diff = st => new Set(m.atoms.map((a, i) => i).filter(i => st.lone[i] < an.initial.lone[i]));
     const nbOf = st => { const s = new Set(); st.ord.forEach((o, k) => { if (o !== an.initial.ord[k]) s.add(k); }); return s; };
-    const cb = m.bonds.map((b, k) => k).filter(k => m.bonds[k].includes(c));
+    const cb = m.bonds.map((b, k) => k).filter(k => m.bonds[k].includes(c) && F.some(st => st.ord[k] !== F[0].ord[k])); // enlaces que cambian entre estructuras
     const others = cb.map(k => m.atoms[m.bonds[k][0] === c ? m.bonds[k][1] : m.bonds[k][0]].el);
     const same = F.length > 1 && others.every(e => e === others[0]) && F.every(st => cb.reduce((a, k) => a + st.ord[k], 0) === cb.reduce((a, k) => a + F[0].ord[k], 0));
     const avg = same ? cb.reduce((a, k) => a + F[0].ord[k], 0) / cb.length : 0;
@@ -1329,7 +1329,7 @@ const FX = (() => {
       ['Pregúntate: ¿podía ir en otro lugar?', rule(`El par lo podía prestar <b>cualquiera</b> de los átomos equivalentes. Dibuja una estructura por cada lugar posible. <b>Los átomos no se mueven</b>: solo cambian de lugar la raya doble y los puntos.`) +
         `<div class="opts-res">${F.map((st, k) => `<div class="card"><span class="tag c">Opción ${k + 1}</span>${svgLewis(m, st, { cf: 'nz', newBonds: nbOf(st), scale: .85 })}</div>`).join('')}</div>`],
       ['Únelas con la flecha de dos puntas', rule('Las estructuras de resonancia se escriben una al lado de la otra con <b>↔</b> entre ellas.') +
-        `<div class="lw-box">${resRow(m, F, { scale: .85 })}</div><p class="small">${F.length} estructuras de resonancia. Todas tienen ${an.total} e⁻ y las mismas cargas formales${m.q ? `, y la suma de las C.F es ${cfTxt(m.q)}` : ''}.</p>`],
+        `<div class="lw-box">${resRow(m, F, { scale: .85 })}</div><p class="small">${F.length} estructuras de resonancia. Todas tienen ${an.total} e⁻ y las mismas cargas formales${m.q ? `, y la suma de las C.F es ${cfTxt(m.q)}` : ', y la suma de las C.F es 0 (no tiene carga)'}.</p>`],
       ['La molécula real es una mezcla', rule('La molécula no salta de una forma a otra: es un <b>híbrido</b>, una mezcla de todas a la vez.') +
         (same ? `<p>Por eso los ${cb.length} enlaces ${cs}–${others[0]} son <b>iguales</b>: ni sencillos ni dobles, algo en medio${frac ? ` (como ${frac} enlaces cada uno)` : ''}.</p>` : '<p>Por eso los enlaces quedan con una longitud intermedia entre sencillo y doble.</p>') +
         `<div class="note">¿Cuántas estructuras dibujas? Tantas como lugares <b>distintos pero equivalentes</b> haya para el enlace doble.</div>`]
@@ -1440,8 +1440,8 @@ const FX = (() => {
   /* ================= TEORÍA ================= */
   const TH = [['basico', 'Lo básico'], ['pasos', 'Los pasos'], ['multiple', 'Sencillo y múltiple'], ['iones', 'Iones poliatómicos'], ['cf', 'Carga formal'], ['resonancia', 'Resonancia'], ['excepciones', 'Excepciones'], ['rpecv', 'Formas (RPECV)'], ['errores', 'Cuidado con…']];
   let thTab = 'basico';
-  const WKX = ['CO2', 'CCl4', 'H2O', 'NH4p1', 'HCN', 'SO3m2'], RWX = ['NO3m1', 'O3', 'CO3m2', 'NO2m1', 'HCO2m1'];
-  const WK = { id: 'CO2', shown: 1 }, RW = { id: 'NO3m1', shown: 1 };
+  const WKX = ['CO2', 'CCl4', 'H2O', 'NH4p1', 'HCN', 'SO3m2'], RWX = ['O3', 'ClNO2', 'HNO3', 'NO3m1', 'CO3m2', 'NO2m1', 'HCO2m1'];
+  const WK = { id: 'CO2', shown: 1 }, RW = { id: 'O3', shown: 1 };
   const lw = (id, st = 'final', o = {}) => { const m = BYID[id], an = analyze(m); return svgLewis(m, st === 'final' ? an.final : st === 'initial' ? an.initial : st, Object.assign({ cf: 'nz' }, o)); };
   function atomDots(s) {
     // símbolo de Lewis del átomo: primero un electrón por lado, luego se aparean
@@ -1536,7 +1536,7 @@ const FX = (() => {
         const o3 = analyze(BYID.O3);
         return `<div class="th-head"><div><h2>Estructuras de resonancia</h2><p class="def">A veces se puede dibujar <b>más de una estructura de Lewis</b> correcta para la misma molécula: los átomos están en el mismo lugar y solo cambia dónde va el enlace doble. Se unen con una flecha de dos puntas (↔).</p></div>
           <div class="lw-box">${resRow(o3.m, o3.finals, { scale: .85 })}<p class="lw-cap">Ozono, O<sub>3</sub></p></div></div>
-        <div class="card stack"><h3>Cómo se hace, paso a paso</h3><span class="field-l">Ejemplo</span><div class="chips">${RWX.map(id => `<button class="chip" data-rw="${id}" aria-pressed="${RW.id === id}">${fm(BYID[id])}</button>`).join('')}</div></div>
+        <div class="card stack"><h3>Cómo se hace, paso a paso</h3><span class="field-l">Moléculas sin carga</span><div class="chips">${RWX.filter(id => !BYID[id].q).map(id => `<button class="chip" data-rw="${id}" aria-pressed="${RW.id === id}">${fm(BYID[id])}</button>`).join('')}</div><span class="field-l">Iones</span><div class="chips">${RWX.filter(id => BYID[id].q).map(id => `<button class="chip" data-rw="${id}" aria-pressed="${RW.id === id}">${fm(BYID[id])}</button>`).join('')}</div></div>
         <div id="rwalk" style="--c:var(--c-teoria)"></div>
         <div class="card stack"><h3>¿Cuándo hay resonancia?</h3><ul class="clean"><li>Hace falta un enlace doble y hay <b>varios átomos iguales</b> que lo pueden formar con el central.</li><li>Se pasa de una estructura a otra moviendo solo electrones, <b>nunca átomos</b>.</li><li>Las estructuras tienen las mismas (o casi las mismas) cargas formales.</li><li>Ejemplos: ${['O3', 'NO3m1', 'CO3m2', 'NO2m1', 'HCO2m1', 'SCNm1', 'OCNm1', 'N2O'].map(id => fm(BYID[id])).join(', ')}.</li></ul></div>
         <div class="card stack"><h3>Cuidado</h3><ul class="clean"><li>No es resonancia si cambias de lugar un átomo (eso es otra molécula).</li><li>Cada estructura debe tener el mismo total de electrones.</li><li>Cuando el doble enlace no puede ir en otro lugar (como en CO<sub>2</sub> o HCN), no hay resonancia.</li></ul></div>`;
