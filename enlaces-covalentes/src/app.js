@@ -628,7 +628,7 @@
   function paintQ() {
     const q = prac.q, { m, an } = q, st = q.steps[q.k];
     const stepper = `<div class="stepper">${q.steps.map((s, i) => `<span class="${i === q.k && !q.checked ? 'on' : q.ok[s] === true ? 'ok' : q.ok[s] === false ? 'no' : i === q.k ? 'on' : ''}">${i + 1}. ${STEPN[s]}</span>`).join('')}</div>`;
-    const head = `<div class="q-top"><span class="tag c">Molécula ${prac.i + 1} de ${prac.qs.length}${m.num ? ' · ' + m.num : m.src !== 'nuevo' ? ' · ' + SRC[m.src] : ''}</span><button class="btn" id="quit">Terminar</button></div>
+    const head = `<div class="q-top"><span class="tag c">Molécula ${prac.i + 1} de ${prac.qs.length}${m.src !== 'nuevo' ? ' · ' + SRC[m.src] : ''}</span><button class="btn" id="quit">Terminar</button></div>
       ${ptThumb(new Set(m.atoms.map(a => a.el)))}
       <div class="pbar"><i style="width:${(prac.i + q.k / q.steps.length) / prac.qs.length * 100}%"></i></div>`;
     let body = '', fb = '';
@@ -775,7 +775,7 @@
   let rs = { m: null, shown: 1, txt: '', q: 0, err: '' };
   function vResolver(arg) {
     if (arg && BYID[arg]) { rs.m = BYID[arg]; rs.shown = 6; }
-    const groups = ['guia', 'hoja', 'libro', 'nuevo'].map(g => `<details class="ref" ${g === 'guia' || g === 'hoja' ? 'open' : ''}><summary>${SRC[g]}</summary><div class="mol-grid" style="margin-top:10px">${uniqByKeyIn(g).map(m => `<button class="mchip" data-m="${m.id}" aria-pressed="${rs.m?.key === m.key}">${fm(m)}${m.num ? `<small>${m.num}</small>` : ''}</button>`).join('')}</div></details>`).join('');
+    const groups = ['guia', 'hoja', 'libro', 'nuevo'].map(g => `<details class="ref" ${g === 'guia' || g === 'hoja' ? 'open' : ''}><summary>${SRC[g]}</summary><div class="mol-grid" style="margin-top:10px">${uniqByKeyIn(g).map(m => `<button class="mchip" data-m="${m.id}" aria-pressed="${rs.m?.key === m.key}">${fm(m)}</button>`).join('')}</div></details>`).join('');
     const kb = ['H', 'B', 'C', 'N', 'O', 'F', 'Si', 'P', 'S', 'Cl', 'Se', 'Br', 'I', 'Xe', 'Be', 'Al', 'As', 'Sn'].map(s => `<button data-e="${s}">${s}</button>`).join('') + [2, 3, 4, 5, 6].map(n => `<button class="alt" data-e="${n}">${n}</button>`).join('') + '<button class="alt" data-e="del" aria-label="Borrar uno">⌫</button>';
     app.innerHTML = `<div class="view"><div class="hero-h"><h1>Resolver</h1><p>Escoge una molécula o escribe una fórmula. Sale todo el procedimiento, paso a paso.</p></div>
       <div class="grid2" style="align-items:start">
@@ -825,7 +825,7 @@
         <div class="verdict ${an.octet === 'si' ? 'si' : 'no'}"><i>${an.octet === 'si' ? '✓' : '!'}</i><span>${E.octetText(an)}${an.octet !== 'si' ? `<br><span class="small">Excepción: ${EXC[an.octet]}.</span>` : ''}</span></div>
         ${an.shape ? `<p>Forma: ${an.shape.groups} grupos de electrones en el central → <b>${an.shape.name}</b> (${an.shape.angle}). <a href="#formas/${m.id}">Verla en 3D</a></p>` : ''}`]
     ];
-    sol.innerHTML = `<div class="hero-h"><h2>${fm(m)}${m.num ? ` <span class="tag">${m.num}</span>` : ''}</h2><div class="row"><button class="btn" id="prevS" ${rs.shown <= 1 ? 'disabled' : ''}>Paso anterior</button><button class="btn c" id="nextS" ${rs.shown >= 6 ? 'disabled' : ''}>Siguiente paso</button><button class="btn" id="allS">Ver todo</button></div></div>
+    sol.innerHTML = `<div class="hero-h"><h2>${fm(m)}</h2><div class="row"><button class="btn" id="prevS" ${rs.shown <= 1 ? 'disabled' : ''}>Paso anterior</button><button class="btn c" id="nextS" ${rs.shown >= 6 ? 'disabled' : ''}>Siguiente paso</button><button class="btn" id="allS">Ver todo</button></div></div>
       <div class="steps-v" style="--c:var(--c-resolver)">${S.map(([t, b], i) => i < rs.shown ? `<div class="stp"><span class="n">${i + 1}</span><div class="body"><h3>${t}</h3>${b}</div></div>` : '').join('')}</div>`;
     document.getElementById('nextS').onclick = () => { rs.shown = Math.min(6, rs.shown + 1); paintSol(); const st = sol.querySelectorAll('.stp'); st[st.length - 1].scrollIntoView({ behavior: 'smooth', block: 'center' }); };
     document.getElementById('prevS').onclick = () => { rs.shown = Math.max(1, rs.shown - 1); paintSol(); };
