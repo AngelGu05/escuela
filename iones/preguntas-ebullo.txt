@@ -1,0 +1,613 @@
+P: ¿Qué es un ion?
+O: qué significa ion; definición de ion; qué son los iones
+R: Es un átomo o grupo de átomos con carga eléctrica porque ganó o perdió electrones. Si perdió electrones queda positivo (catión); si ganó electrones queda negativo (anión).
+
+P: ¿Qué es un catión?
+O: definición de catión; ion positivo; qué son los cationes
+R: Es un ion con carga positiva: perdió electrones. Ejemplos: Na¹⁺ (ion sodio), Ca²⁺ (ion calcio), Fe³⁺ (férrico), NH₄¹⁺ (amonio).
+
+P: ¿Qué es un anión?
+O: definición de anión; ion negativo; qué son los aniones
+R: Es un ion con carga negativa: ganó electrones. Ejemplos: Cl¹⁻ (cloruro), O²⁻ (óxido), SO₄²⁻ (sulfato), PO₄³⁻ (fosfato).
+
+P: ¿Qué es el número de oxidación?
+O: qué es el estado de oxidación; n.o.; número de oxidación definición; valencia
+R: Es la carga que tiene (o que se le asigna) un átomo en un ion o compuesto. Se escribe arriba a la derecha del símbolo: en Fe³⁺ el hierro tiene número de oxidación 3+; en S²⁻ el azufre tiene 2−.
+
+P: ¿Qué diferencia hay entre un ion monoatómico y uno poliatómico?
+O: monoatómico vs poliatómico; qué es un ion monoatómico; qué es un ion poliatómico; diferencia mono y poli
+R: Un ion monoatómico tiene un solo átomo (Na¹⁺, Cl¹⁻, Fe³⁺). Un ion poliatómico es un grupo de átomos unidos que en conjunto tiene una carga (SO₄²⁻, NO₃¹⁻, NH₄¹⁺, OH¹⁻).
+
+P: ¿Cómo se escribe la carga de un ion?
+O: dónde va la carga; cómo escribo el número de oxidación; superíndice; subíndice
+R: La carga va arriba a la derecha (superíndice): primero el número y luego el signo, por ejemplo Al³⁺ o SO₄²⁻. Los números pequeños de abajo (subíndices) dicen cuántos átomos hay de cada elemento: en SO₄²⁻ hay 1 azufre y 4 oxígenos.
+
+P: ¿Cuáles son los cationes de número de oxidación fijo?
+O: cationes invariables; número de oxidación invariable; cationes con un solo número de oxidación; lista de cationes fijos
+R: Son los que siempre tienen la misma carga:
+• 1+: H, Li, Na, K, Rb, Cs, Fr, Ag
+• 2+: Be, Mg, Ca, Sr, Ba, Zn, Cd
+• 3+: Al, B, Ga, In, Y, Sc
+• 4+: Si, Zr, Hf
+Se nombran "ion" + nombre del elemento: ion sodio Na¹⁺, ion calcio Ca²⁺.
+
+P: ¿Cómo se nombran los cationes de número de oxidación fijo?
+O: nombre de cationes fijos; cómo se llama Na+; ion sodio; ion calcio
+R: Se dice "ion" y el nombre del elemento: Na¹⁺ es ion sodio, Mg²⁺ es ion magnesio, Al³⁺ es ion aluminio, Zr⁴⁺ es ion zirconio.
+
+P: ¿Cómo se nombran los aniones monoatómicos?
+O: terminación uro; aniones terminan en uro; nombre de aniones; cómo se llama Cl-
+R: Con la raíz del elemento y la terminación -uro: Cl¹⁻ cloruro, S²⁻ sulfuro, N³⁻ nitruro, C⁴⁻ carburo. La excepción es el oxígeno: O²⁻ se llama óxido.
+
+P: ¿Cuáles son los aniones monoatómicos?
+O: lista de aniones; aniones invariables; aniones con número de oxidación invariable
+R: • 1−: fluoruro F, cloruro Cl, bromuro Br, yoduro I, hidruro H
+• 2−: óxido O, sulfuro S, seleniuro Se, telururo Te
+• 3−: nitruro N, fosfuro P, arseniuro As, antimoniuro Sb
+• 4−: carburo C, silicuro Si
+
+P: ¿Qué significan las terminaciones -oso e -ico?
+O: oso e ico; terminación oso; terminación ico; cuándo se usa oso; cuándo se usa ico
+R: Se usan con los cationes que tienen dos números de oxidación. -oso es el menor y -ico el mayor. Ejemplo: hierro 2+ es ferroso (Fe²⁺) y hierro 3+ es férrico (Fe³⁺).
+
+P: ¿Cuáles son los cationes de número de oxidación variable?
+O: lista de cationes variables; cationes con dos números de oxidación; oso ico lista
+R: • 1+ y 2+: mercurio (Hg), cobre (Cu)
+• 1+ y 3+: oro (Au)
+• 2+ y 3+: hierro (Fe), cobalto (Co), níquel (Ni)
+• 2+ y 4+: plomo (Pb), estaño (Sn), platino (Pt), carbono (C), germanio (Ge)
+• 3+ y 5+: bismuto (Bi), arsénico (As), antimonio (Sb), nitrógeno (N), fósforo (P)
+El menor termina en -oso y el mayor en -ico.
+
+P: ¿Cómo se nombran el cloro, el bromo y el yodo cuando son cationes?
+O: hipo oso; per ico; cloro 1+ 3+ 5+ 7+; prefijos hipo y per; cuatro números de oxidación
+R: Tienen cuatro números de oxidación y usan prefijos y terminaciones:
+• 1+: hipo- …-oso (hipocloroso Cl¹⁺)
+• 3+: …-oso (cloroso Cl³⁺)
+• 5+: …-ico (clórico Cl⁵⁺)
+• 7+: per- …-ico (perclórico Cl⁷⁺)
+Con bromo: hipobromoso, bromoso, brómico, perbrómico. Con yodo: hipoyodoso, yodoso, yódico, peryódico.
+
+P: ¿Qué elementos tienen más números de oxidación?
+O: mayor cantidad de números de oxidación; vanadio manganeso molibdeno cromo; elementos con muchos números de oxidación
+R: • Cloro, bromo, yodo: 1+, 3+, 5+, 7+
+• Vanadio (V): 2+, 3+, 4+, 5+
+• Manganeso (Mn): 2+, 3+, 4+, 6+, 7+
+• Molibdeno (Mo): 2+, 3+, 4+, 5+, 6+
+• Cromo (Cr): 2+, 3+, 6+
+• Azufre (S), selenio (Se), telurio (Te): 2+, 4+, 6+
+
+P: ¿Cómo se nombran los iones poliatómicos con oxígeno?
+O: terminación ato; terminación ito; ato e ito; hipo ito; per ato
+R: Los que tienen más oxígeno terminan en -ato y los que tienen menos en -ito. Ejemplos: NO₃¹⁻ nitrato y NO₂¹⁻ nitrito; SO₄²⁻ sulfato y SO₃²⁻ sulfito. Con cloro, bromo y yodo hay cuatro: hipoclorito ClO¹⁻, clorito ClO₂¹⁻, clorato ClO₃¹⁻, perclorato ClO₄¹⁻.
+
+P: ¿Qué relación hay entre -oso/-ico y -ito/-ato?
+O: oso ito ico ato; relación entre terminaciones; clórico clorato; cloroso clorito
+R: El catión -oso corresponde al anión -ito y el -ico al -ato. Por ejemplo, con cloro: hipocloroso → hipoclorito, cloroso → clorito, clórico → clorato, perclórico → perclorato.
+
+P: ¿Qué significa "hidrógeno" o "dihidrógeno" en el nombre de un ion?
+O: hidrógeno carbonato; hidrógeno sulfato; fosfato de dihidrógeno; iones con hidrógeno; bicarbonato
+R: Indica que el ion tiene uno o dos H. Cada H le quita una carga negativa: SO₄²⁻ sulfato → HSO₄¹⁻ hidrógeno sulfato; PO₄³⁻ fosfato → HPO₄²⁻ fosfato de hidrógeno → H₂PO₄¹⁻ fosfato de dihidrógeno.
+
+P: ¿Cuál es el único ion poliatómico positivo?
+O: poliatómico positivo; catión poliatómico; amonio
+R: El amonio, NH₄¹⁺. Todos los demás iones poliatómicos de la tabla son negativos.
+
+P: ¿Cuál es la diferencia entre ferricianuro y ferrocianuro?
+O: ferricianuro vs ferrocianuro; hexacianoferrato III y II; Fe(CN)6
+R: Los dos son Fe(CN)₆. El ferricianuro o hexacianoferrato (III) tiene carga 3− (hierro 3+). El ferrocianuro o hexacianoferrato (II) tiene carga 4− (hierro 2+).
+
+P: ¿Cuál es la diferencia entre permanganato y manganato?
+O: permanganato vs manganato; MnO4 1- y 2-
+R: Los dos son MnO₄, pero cambia la carga: permanganato MnO₄¹⁻ y manganato MnO₄²⁻.
+
+P: ¿Cuál es la diferencia entre bismutato y bismutito?
+O: bismutato vs bismutito; BiO3
+R: Los dos son BiO₃, pero cambia la carga: bismutato BiO₃¹⁻ y bismutito BiO₃³⁻.
+
+P: ¿Cuál es la diferencia entre ortosilicato y metasilicato?
+O: orto y meta silicato; SiO4 y SiO3
+R: Ortosilicato es SiO₄⁴⁻ y metasilicato es SiO₃²⁻.
+
+P: ¿Qué elementos aparecen como catión y como anión?
+O: hidrógeno positivo y negativo; H+ y H-; silicio 4+ y 4-; mismo elemento dos cargas
+R: • Hidrógeno: ion hidrógeno H¹⁺ e hidruro H¹⁻
+• Silicio: ion silicio Si⁴⁺ y silicuro Si⁴⁻
+• Carbono: carbonoso C²⁺, carbónico C⁴⁺ y carburo C⁴⁻
+• Nitrógeno: nitroso N³⁺, nítrico N⁵⁺ y nitruro N³⁻
+• Fósforo, arsénico y antimonio: -oso 3+, -ico 5+ y -uro 3−
+• Cloro, bromo y yodo: cationes 1+, 3+, 5+, 7+ y anión -uro 1−
+
+P: ¿Cómo uso las tarjetas de la app?
+O: cómo funcionan las flashcards; tarjetas de iones; cómo practico; app de iones
+R: En Tarjetas eliges Monoatómicos, Poliatómicos o Ambos, y la dirección: nombre → fórmula, fórmula → nombre o mezclado. En "Elegir grupos" puedes dejar solo algunos. Toca la tarjeta para ver la respuesta y marca "La sabía" o "No la sabía": las que no sabías vuelven a salir unas tarjetas después. Al final puedes repasar solo las que fallaste.
+
+P: ¿Cómo busco un ion en la tabla?
+O: buscador; buscar ion; tabla de iones; dónde está la tabla
+R: En la sección Tabla escribe el nombre o la fórmula en el buscador (por ejemplo "sulfato", "fe" o "SO4"). La ✓ marca los iones que ya te sabes en las tarjetas.
+
+P: ¿Cómo memorizo los iones más rápido?
+O: truco para memorizar iones; cómo estudiar iones; consejos
+R: 1. Aprende primero los grupos por carga (cationes 1+, 2+…).
+2. Usa las reglas: -uro para aniones, -oso/-ico para el menor y el mayor, -ito/-ato para menos y más oxígeno, hipo- y per- en los extremos.
+3. Practica en las tarjetas por grupos y después mezcla todo.
+4. Repasa al final solo las que fallaste.
+
+P: ¿Cuál es la fórmula del ion hidrógeno?
+O: fórmula del hidrógeno; cómo se escribe hidrógeno; cómo se llama H; H 1+; carga del hidrógeno
+R: Ion hidrógeno es H¹⁺: catión con carga 1+. Es un catión de número de oxidación fijo.
+
+P: ¿Cuál es la fórmula del ion litio?
+O: fórmula del litio; cómo se escribe litio; cómo se llama Li; Li 1+; carga del litio
+R: Ion litio es Li¹⁺: catión con carga 1+. Es un catión de número de oxidación fijo.
+
+P: ¿Cuál es la fórmula del ion sodio?
+O: fórmula del sodio; cómo se escribe sodio; cómo se llama Na; Na 1+; carga del sodio
+R: Ion sodio es Na¹⁺: catión con carga 1+. Es un catión de número de oxidación fijo.
+
+P: ¿Cuál es la fórmula del ion potasio?
+O: fórmula del potasio; cómo se escribe potasio; cómo se llama K; K 1+; carga del potasio
+R: Ion potasio es K¹⁺: catión con carga 1+. Es un catión de número de oxidación fijo.
+
+P: ¿Cuál es la fórmula del ion rubidio?
+O: fórmula del rubidio; cómo se escribe rubidio; cómo se llama Rb; Rb 1+; carga del rubidio
+R: Ion rubidio es Rb¹⁺: catión con carga 1+. Es un catión de número de oxidación fijo.
+
+P: ¿Cuál es la fórmula del ion cesio?
+O: fórmula del cesio; cómo se escribe cesio; cómo se llama Cs; Cs 1+; carga del cesio
+R: Ion cesio es Cs¹⁺: catión con carga 1+. Es un catión de número de oxidación fijo.
+
+P: ¿Cuál es la fórmula del ion francio?
+O: fórmula del francio; cómo se escribe francio; cómo se llama Fr; Fr 1+; carga del francio
+R: Ion francio es Fr¹⁺: catión con carga 1+. Es un catión de número de oxidación fijo.
+
+P: ¿Cuál es la fórmula del ion plata?
+O: fórmula del plata; cómo se escribe plata; cómo se llama Ag; Ag 1+; carga del plata
+R: Ion plata es Ag¹⁺: catión con carga 1+. Es un catión de número de oxidación fijo.
+
+P: ¿Cuál es la fórmula del ion berilio?
+O: fórmula del berilio; cómo se escribe berilio; cómo se llama Be; Be 2+; carga del berilio
+R: Ion berilio es Be²⁺: catión con carga 2+. Es un catión de número de oxidación fijo.
+
+P: ¿Cuál es la fórmula del ion magnesio?
+O: fórmula del magnesio; cómo se escribe magnesio; cómo se llama Mg; Mg 2+; carga del magnesio
+R: Ion magnesio es Mg²⁺: catión con carga 2+. Es un catión de número de oxidación fijo.
+
+P: ¿Cuál es la fórmula del ion calcio?
+O: fórmula del calcio; cómo se escribe calcio; cómo se llama Ca; Ca 2+; carga del calcio
+R: Ion calcio es Ca²⁺: catión con carga 2+. Es un catión de número de oxidación fijo.
+
+P: ¿Cuál es la fórmula del ion estroncio?
+O: fórmula del estroncio; cómo se escribe estroncio; cómo se llama Sr; Sr 2+; carga del estroncio
+R: Ion estroncio es Sr²⁺: catión con carga 2+. Es un catión de número de oxidación fijo.
+
+P: ¿Cuál es la fórmula del ion bario?
+O: fórmula del bario; cómo se escribe bario; cómo se llama Ba; Ba 2+; carga del bario
+R: Ion bario es Ba²⁺: catión con carga 2+. Es un catión de número de oxidación fijo.
+
+P: ¿Cuál es la fórmula del ion zinc?
+O: fórmula del zinc; cómo se escribe zinc; cómo se llama Zn; Zn 2+; carga del zinc
+R: Ion zinc es Zn²⁺: catión con carga 2+. Es un catión de número de oxidación fijo.
+
+P: ¿Cuál es la fórmula del ion cadmio?
+O: fórmula del cadmio; cómo se escribe cadmio; cómo se llama Cd; Cd 2+; carga del cadmio
+R: Ion cadmio es Cd²⁺: catión con carga 2+. Es un catión de número de oxidación fijo.
+
+P: ¿Cuál es la fórmula del ion aluminio?
+O: fórmula del aluminio; cómo se escribe aluminio; cómo se llama Al; Al 3+; carga del aluminio
+R: Ion aluminio es Al³⁺: catión con carga 3+. Es un catión de número de oxidación fijo.
+
+P: ¿Cuál es la fórmula del ion boro?
+O: fórmula del boro; cómo se escribe boro; cómo se llama B; B 3+; carga del boro
+R: Ion boro es B³⁺: catión con carga 3+. Es un catión de número de oxidación fijo.
+
+P: ¿Cuál es la fórmula del ion galio?
+O: fórmula del galio; cómo se escribe galio; cómo se llama Ga; Ga 3+; carga del galio
+R: Ion galio es Ga³⁺: catión con carga 3+. Es un catión de número de oxidación fijo.
+
+P: ¿Cuál es la fórmula del ion indio?
+O: fórmula del indio; cómo se escribe indio; cómo se llama In; In 3+; carga del indio
+R: Ion indio es In³⁺: catión con carga 3+. Es un catión de número de oxidación fijo.
+
+P: ¿Cuál es la fórmula del ion itrio?
+O: fórmula del itrio; cómo se escribe itrio; cómo se llama Y; Y 3+; carga del itrio
+R: Ion itrio es Y³⁺: catión con carga 3+. Es un catión de número de oxidación fijo.
+
+P: ¿Cuál es la fórmula del ion escandio?
+O: fórmula del escandio; cómo se escribe escandio; cómo se llama Sc; Sc 3+; carga del escandio
+R: Ion escandio es Sc³⁺: catión con carga 3+. Es un catión de número de oxidación fijo.
+
+P: ¿Cuál es la fórmula del ion silicio?
+O: fórmula del silicio; cómo se escribe silicio; cómo se llama Si; Si 4+; carga del silicio
+R: Ion silicio es Si⁴⁺: catión con carga 4+. Es un catión de número de oxidación fijo.
+
+P: ¿Cuál es la fórmula del ion zirconio?
+O: fórmula del zirconio; cómo se escribe zirconio; cómo se llama Zr; Zr 4+; carga del zirconio
+R: Ion zirconio es Zr⁴⁺: catión con carga 4+. Es un catión de número de oxidación fijo.
+
+P: ¿Cuál es la fórmula del ion hafnio?
+O: fórmula del hafnio; cómo se escribe hafnio; cómo se llama Hf; Hf 4+; carga del hafnio
+R: Ion hafnio es Hf⁴⁺: catión con carga 4+. Es un catión de número de oxidación fijo.
+
+P: ¿Cuál es la fórmula del fluoruro?
+O: fórmula del fluoruro; cómo se escribe fluoruro; cómo se llama F; F 1-; carga del fluoruro
+R: Fluoruro es F¹⁻: anión con carga 1−. Es un anión monoatómico.
+
+P: ¿Cuál es la fórmula del cloruro?
+O: fórmula del cloruro; cómo se escribe cloruro; cómo se llama Cl; Cl 1-; carga del cloruro
+R: Cloruro es Cl¹⁻: anión con carga 1−. Es un anión monoatómico.
+
+P: ¿Cuál es la fórmula del bromuro?
+O: fórmula del bromuro; cómo se escribe bromuro; cómo se llama Br; Br 1-; carga del bromuro
+R: Bromuro es Br¹⁻: anión con carga 1−. Es un anión monoatómico.
+
+P: ¿Cuál es la fórmula del yoduro?
+O: fórmula del yoduro; cómo se escribe yoduro; cómo se llama I; I 1-; carga del yoduro
+R: Yoduro es I¹⁻: anión con carga 1−. Es un anión monoatómico.
+
+P: ¿Cuál es la fórmula del hidruro?
+O: fórmula del hidruro; cómo se escribe hidruro; cómo se llama H; H 1-; carga del hidruro
+R: Hidruro es H¹⁻: anión con carga 1−. Es un anión monoatómico.
+
+P: ¿Cuál es la fórmula del óxido?
+O: fórmula del óxido; cómo se escribe óxido; cómo se llama O; O 2-; carga del óxido
+R: Óxido es O²⁻: anión con carga 2−. Es un anión monoatómico.
+
+P: ¿Cuál es la fórmula del sulfuro?
+O: fórmula del sulfuro; cómo se escribe sulfuro; cómo se llama S; S 2-; carga del sulfuro
+R: Sulfuro es S²⁻: anión con carga 2−. Es un anión monoatómico.
+
+P: ¿Cuál es la fórmula del seleniuro?
+O: fórmula del seleniuro; cómo se escribe seleniuro; cómo se llama Se; Se 2-; carga del seleniuro
+R: Seleniuro es Se²⁻: anión con carga 2−. Es un anión monoatómico.
+
+P: ¿Cuál es la fórmula del telururo?
+O: fórmula del telururo; cómo se escribe telururo; cómo se llama Te; Te 2-; carga del telururo
+R: Telururo es Te²⁻: anión con carga 2−. Es un anión monoatómico.
+
+P: ¿Cuál es la fórmula del nitruro?
+O: fórmula del nitruro; cómo se escribe nitruro; cómo se llama N; N 3-; carga del nitruro
+R: Nitruro es N³⁻: anión con carga 3−. Es un anión monoatómico.
+
+P: ¿Cuál es la fórmula del fosfuro?
+O: fórmula del fosfuro; cómo se escribe fosfuro; cómo se llama P; P 3-; carga del fosfuro
+R: Fosfuro es P³⁻: anión con carga 3−. Es un anión monoatómico.
+
+P: ¿Cuál es la fórmula del arseniuro?
+O: fórmula del arseniuro; cómo se escribe arseniuro; cómo se llama As; As 3-; carga del arseniuro
+R: Arseniuro es As³⁻: anión con carga 3−. Es un anión monoatómico.
+
+P: ¿Cuál es la fórmula del antimoniuro?
+O: fórmula del antimoniuro; cómo se escribe antimoniuro; cómo se llama Sb; Sb 3-; carga del antimoniuro
+R: Antimoniuro es Sb³⁻: anión con carga 3−. Es un anión monoatómico.
+
+P: ¿Cuál es la fórmula del carburo?
+O: fórmula del carburo; cómo se escribe carburo; cómo se llama C; C 4-; carga del carburo
+R: Carburo es C⁴⁻: anión con carga 4−. Es un anión monoatómico.
+
+P: ¿Cuál es la fórmula del silicuro?
+O: fórmula del silicuro; cómo se escribe silicuro; cómo se llama Si; Si 4-; carga del silicuro
+R: Silicuro es Si⁴⁻: anión con carga 4−. Es un anión monoatómico.
+
+P: ¿Cuál es la fórmula del amonio?
+O: fórmula del amonio; cómo se escribe amonio; cómo se llama NH4; NH4 1+; carga del amonio
+R: Amonio es NH₄¹⁺: catión con carga 1+. Es un ion poliatómico.
+
+P: ¿Cuál es la fórmula del acetato?
+O: fórmula del acetato; cómo se escribe acetato; cómo se llama C2H3O2; C2H3O2 1-; carga del acetato
+R: Acetato es C₂H₃O₂¹⁻: anión con carga 1−. Es un ion poliatómico.
+
+P: ¿Cuál es la fórmula del hidrógeno carbonato?
+O: fórmula del hidrógeno carbonato; cómo se escribe hidrógeno carbonato; cómo se llama HCO3; HCO3 1-; carga del hidrógeno carbonato
+R: Hidrógeno carbonato es HCO₃¹⁻: anión con carga 1−. Es un ion poliatómico.
+
+P: ¿Cuál es la fórmula del hidrógeno sulfato?
+O: fórmula del hidrógeno sulfato; cómo se escribe hidrógeno sulfato; cómo se llama HSO4; HSO4 1-; carga del hidrógeno sulfato
+R: Hidrógeno sulfato es HSO₄¹⁻: anión con carga 1−. Es un ion poliatómico.
+
+P: ¿Cuál es la fórmula del hidrógeno sulfito?
+O: fórmula del hidrógeno sulfito; cómo se escribe hidrógeno sulfito; cómo se llama HSO3; HSO3 1-; carga del hidrógeno sulfito
+R: Hidrógeno sulfito es HSO₃¹⁻: anión con carga 1−. Es un ion poliatómico.
+
+P: ¿Cuál es la fórmula del fosfato de dihidrógeno?
+O: fórmula del fosfato de dihidrógeno; cómo se escribe fosfato de dihidrógeno; cómo se llama H2PO4; H2PO4 1-; carga del fosfato de dihidrógeno
+R: Fosfato de dihidrógeno es H₂PO₄¹⁻: anión con carga 1−. Es un ion poliatómico.
+
+P: ¿Cuál es la fórmula del cianuro?
+O: fórmula del cianuro; cómo se escribe cianuro; cómo se llama CN; CN 1-; carga del cianuro
+R: Cianuro es CN¹⁻: anión con carga 1−. Es un ion poliatómico.
+
+P: ¿Cuál es la fórmula del hipoclorito?
+O: fórmula del hipoclorito; cómo se escribe hipoclorito; cómo se llama ClO; ClO 1-; carga del hipoclorito
+R: Hipoclorito es ClO¹⁻: anión con carga 1−. Es un ion poliatómico.
+
+P: ¿Cuál es la fórmula del clorito?
+O: fórmula del clorito; cómo se escribe clorito; cómo se llama ClO2; ClO2 1-; carga del clorito
+R: Clorito es ClO₂¹⁻: anión con carga 1−. Es un ion poliatómico.
+
+P: ¿Cuál es la fórmula del clorato?
+O: fórmula del clorato; cómo se escribe clorato; cómo se llama ClO3; ClO3 1-; carga del clorato
+R: Clorato es ClO₃¹⁻: anión con carga 1−. Es un ion poliatómico.
+
+P: ¿Cuál es la fórmula del perclorato?
+O: fórmula del perclorato; cómo se escribe perclorato; cómo se llama ClO4; ClO4 1-; carga del perclorato
+R: Perclorato es ClO₄¹⁻: anión con carga 1−. Es un ion poliatómico.
+
+P: ¿Cuál es la fórmula del hipobromito?
+O: fórmula del hipobromito; cómo se escribe hipobromito; cómo se llama BrO; BrO 1-; carga del hipobromito
+R: Hipobromito es BrO¹⁻: anión con carga 1−. Es un ion poliatómico.
+
+P: ¿Cuál es la fórmula del bromito?
+O: fórmula del bromito; cómo se escribe bromito; cómo se llama BrO2; BrO2 1-; carga del bromito
+R: Bromito es BrO₂¹⁻: anión con carga 1−. Es un ion poliatómico.
+
+P: ¿Cuál es la fórmula del bromato?
+O: fórmula del bromato; cómo se escribe bromato; cómo se llama BrO3; BrO3 1-; carga del bromato
+R: Bromato es BrO₃¹⁻: anión con carga 1−. Es un ion poliatómico.
+
+P: ¿Cuál es la fórmula del perbromato?
+O: fórmula del perbromato; cómo se escribe perbromato; cómo se llama BrO4; BrO4 1-; carga del perbromato
+R: Perbromato es BrO₄¹⁻: anión con carga 1−. Es un ion poliatómico.
+
+P: ¿Cuál es la fórmula del hipoyodito?
+O: fórmula del hipoyodito; cómo se escribe hipoyodito; cómo se llama IO; IO 1-; carga del hipoyodito
+R: Hipoyodito es IO¹⁻: anión con carga 1−. Es un ion poliatómico.
+
+P: ¿Cuál es la fórmula del yodito?
+O: fórmula del yodito; cómo se escribe yodito; cómo se llama IO2; IO2 1-; carga del yodito
+R: Yodito es IO₂¹⁻: anión con carga 1−. Es un ion poliatómico.
+
+P: ¿Cuál es la fórmula del yodato?
+O: fórmula del yodato; cómo se escribe yodato; cómo se llama IO3; IO3 1-; carga del yodato
+R: Yodato es IO₃¹⁻: anión con carga 1−. Es un ion poliatómico.
+
+P: ¿Cuál es la fórmula del peryodato?
+O: fórmula del peryodato; cómo se escribe peryodato; cómo se llama IO4; IO4 1-; carga del peryodato
+R: Peryodato es IO₄¹⁻: anión con carga 1−. Es un ion poliatómico.
+
+P: ¿Cuál es la fórmula del hidróxido?
+O: fórmula del hidróxido; cómo se escribe hidróxido; cómo se llama OH; OH 1-; carga del hidróxido
+R: Hidróxido es OH¹⁻: anión con carga 1−. Es un ion poliatómico.
+
+P: ¿Cuál es la fórmula del nitrito?
+O: fórmula del nitrito; cómo se escribe nitrito; cómo se llama NO2; NO2 1-; carga del nitrito
+R: Nitrito es NO₂¹⁻: anión con carga 1−. Es un ion poliatómico.
+
+P: ¿Cuál es la fórmula del nitrato?
+O: fórmula del nitrato; cómo se escribe nitrato; cómo se llama NO3; NO3 1-; carga del nitrato
+R: Nitrato es NO₃¹⁻: anión con carga 1−. Es un ion poliatómico.
+
+P: ¿Cuál es la fórmula del permanganato?
+O: fórmula del permanganato; cómo se escribe permanganato; cómo se llama MnO4; MnO4 1-; carga del permanganato
+R: Permanganato es MnO₄¹⁻: anión con carga 1−. Es un ion poliatómico.
+
+P: ¿Cuál es la fórmula del sulfocianuro?
+O: fórmula del sulfocianuro; cómo se escribe sulfocianuro; cómo se llama CNS; CNS 1-; carga del sulfocianuro
+R: Sulfocianuro es CNS¹⁻: anión con carga 1−. Es un ion poliatómico.
+
+P: ¿Cuál es la fórmula del bismutato?
+O: fórmula del bismutato; cómo se escribe bismutato; cómo se llama BiO3; BiO3 1-; carga del bismutato
+R: Bismutato es BiO₃¹⁻: anión con carga 1−. Es un ion poliatómico.
+
+P: ¿Cuál es la fórmula del carbonato?
+O: fórmula del carbonato; cómo se escribe carbonato; cómo se llama CO3; CO3 2-; carga del carbonato
+R: Carbonato es CO₃²⁻: anión con carga 2−. Es un ion poliatómico.
+
+P: ¿Cuál es la fórmula del cromato?
+O: fórmula del cromato; cómo se escribe cromato; cómo se llama CrO4; CrO4 2-; carga del cromato
+R: Cromato es CrO₄²⁻: anión con carga 2−. Es un ion poliatómico.
+
+P: ¿Cuál es la fórmula del dicromato?
+O: fórmula del dicromato; cómo se escribe dicromato; cómo se llama Cr2O7; Cr2O7 2-; carga del dicromato
+R: Dicromato es Cr₂O₇²⁻: anión con carga 2−. Es un ion poliatómico.
+
+P: ¿Cuál es la fórmula del oxalato?
+O: fórmula del oxalato; cómo se escribe oxalato; cómo se llama C2O4; C2O4 2-; carga del oxalato
+R: Oxalato es C₂O₄²⁻: anión con carga 2−. Es un ion poliatómico.
+
+P: ¿Cuál es la fórmula del fosfato de hidrógeno?
+O: fórmula del fosfato de hidrógeno; cómo se escribe fosfato de hidrógeno; cómo se llama HPO4; HPO4 2-; carga del fosfato de hidrógeno
+R: Fosfato de hidrógeno es HPO₄²⁻: anión con carga 2−. Es un ion poliatómico.
+
+P: ¿Cuál es la fórmula del manganato?
+O: fórmula del manganato; cómo se escribe manganato; cómo se llama MnO4; MnO4 2-; carga del manganato
+R: Manganato es MnO₄²⁻: anión con carga 2−. Es un ion poliatómico.
+
+P: ¿Cuál es la fórmula del sulfato?
+O: fórmula del sulfato; cómo se escribe sulfato; cómo se llama SO4; SO4 2-; carga del sulfato
+R: Sulfato es SO₄²⁻: anión con carga 2−. Es un ion poliatómico.
+
+P: ¿Cuál es la fórmula del sulfito?
+O: fórmula del sulfito; cómo se escribe sulfito; cómo se llama SO3; SO3 2-; carga del sulfito
+R: Sulfito es SO₃²⁻: anión con carga 2−. Es un ion poliatómico.
+
+P: ¿Cuál es la fórmula del metasilicato?
+O: fórmula del metasilicato; cómo se escribe metasilicato; cómo se llama SiO3; SiO3 2-; carga del metasilicato
+R: Metasilicato es SiO₃²⁻: anión con carga 2−. Es un ion poliatómico.
+
+P: ¿Cuál es la fórmula del arseniato?
+O: fórmula del arseniato; cómo se escribe arseniato; cómo se llama AsO4; AsO4 3-; carga del arseniato
+R: Arseniato es AsO₄³⁻: anión con carga 3−. Es un ion poliatómico.
+
+P: ¿Cuál es la fórmula del arsenito?
+O: fórmula del arsenito; cómo se escribe arsenito; cómo se llama AsO3; AsO3 3-; carga del arsenito
+R: Arsenito es AsO₃³⁻: anión con carga 3−. Es un ion poliatómico.
+
+P: ¿Cuál es la fórmula del fosfito?
+O: fórmula del fosfito; cómo se escribe fosfito; cómo se llama PO3; PO3 3-; carga del fosfito
+R: Fosfito es PO₃³⁻: anión con carga 3−. Es un ion poliatómico.
+
+P: ¿Cuál es la fórmula del fosfato?
+O: fórmula del fosfato; cómo se escribe fosfato; cómo se llama PO4; PO4 3-; carga del fosfato
+R: Fosfato es PO₄³⁻: anión con carga 3−. Es un ion poliatómico.
+
+P: ¿Cuál es la fórmula del borato?
+O: fórmula del borato; cómo se escribe borato; cómo se llama BO3; BO3 3-; carga del borato
+R: Borato es BO₃³⁻: anión con carga 3−. Es un ion poliatómico.
+
+P: ¿Cuál es la fórmula del bismutito?
+O: fórmula del bismutito; cómo se escribe bismutito; cómo se llama BiO3; BiO3 3-; carga del bismutito
+R: Bismutito es BiO₃³⁻: anión con carga 3−. Es un ion poliatómico.
+
+P: ¿Cuál es la fórmula del ferricianuro o hexacianoferrato (III)?
+O: fórmula del ferricianuro; hexacianoferrato (III); Fe(CN)6 3-; cómo se llama Fe(CN)6 3−
+R: Ferricianuro o hexacianoferrato (III) es Fe(CN)₆³⁻: anión con carga 3−. Es un ion poliatómico.
+
+P: ¿Cuál es la fórmula del ortosilicato?
+O: fórmula del ortosilicato; cómo se escribe ortosilicato; cómo se llama SiO4; SiO4 4-; carga del ortosilicato
+R: Ortosilicato es SiO₄⁴⁻: anión con carga 4−. Es un ion poliatómico.
+
+P: ¿Cuál es la fórmula del ferrocianuro o hexacianoferrato (II)?
+O: fórmula del ferrocianuro; hexacianoferrato (II); Fe(CN)6 4-; cómo se llama Fe(CN)6 4−
+R: Ferrocianuro o hexacianoferrato (II) es Fe(CN)₆⁴⁻: anión con carga 4−. Es un ion poliatómico.
+
+P: ¿Qué es mercuroso y mercúrico?
+O: fórmula del mercuroso; fórmula del mercúrico; números de oxidación del mercurio; Hg 1+; Hg 2+; cómo se llama Hg
+R: El mercurio (Hg) tiene números de oxidación 1+ y 2+.
+• Mercuroso: Hg¹⁺ (el menor, -oso)
+• Mercúrico: Hg²⁺ (el mayor, -ico)
+
+P: ¿Qué es cuproso y cúprico?
+O: fórmula del cuproso; fórmula del cúprico; números de oxidación del cobre; Cu 1+; Cu 2+; cómo se llama Cu
+R: El cobre (Cu) tiene números de oxidación 1+ y 2+.
+• Cuproso: Cu¹⁺ (el menor, -oso)
+• Cúprico: Cu²⁺ (el mayor, -ico)
+
+P: ¿Qué es auroso y áurico?
+O: fórmula del auroso; fórmula del áurico; números de oxidación del oro; Au 1+; Au 3+; cómo se llama Au
+R: El oro (Au) tiene números de oxidación 1+ y 3+.
+• Auroso: Au¹⁺ (el menor, -oso)
+• Áurico: Au³⁺ (el mayor, -ico)
+
+P: ¿Qué es ferroso y férrico?
+O: fórmula del ferroso; fórmula del férrico; números de oxidación del hierro; Fe 2+; Fe 3+; cómo se llama Fe
+R: El hierro (Fe) tiene números de oxidación 2+ y 3+.
+• Ferroso: Fe²⁺ (el menor, -oso)
+• Férrico: Fe³⁺ (el mayor, -ico)
+
+P: ¿Qué es cobaltoso y cobáltico?
+O: fórmula del cobaltoso; fórmula del cobáltico; números de oxidación del cobalto; Co 2+; Co 3+; cómo se llama Co
+R: El cobalto (Co) tiene números de oxidación 2+ y 3+.
+• Cobaltoso: Co²⁺ (el menor, -oso)
+• Cobáltico: Co³⁺ (el mayor, -ico)
+
+P: ¿Qué es niqueloso y niquélico?
+O: fórmula del niqueloso; fórmula del niquélico; números de oxidación del níquel; Ni 2+; Ni 3+; cómo se llama Ni
+R: El níquel (Ni) tiene números de oxidación 2+ y 3+.
+• Niqueloso: Ni²⁺ (el menor, -oso)
+• Niquélico: Ni³⁺ (el mayor, -ico)
+
+P: ¿Qué es plumboso y plúmbico?
+O: fórmula del plumboso; fórmula del plúmbico; números de oxidación del plomo; Pb 2+; Pb 4+; cómo se llama Pb
+R: El plomo (Pb) tiene números de oxidación 2+ y 4+.
+• Plumboso: Pb²⁺ (el menor, -oso)
+• Plúmbico: Pb⁴⁺ (el mayor, -ico)
+
+P: ¿Qué es estanoso y estánico?
+O: fórmula del estanoso; fórmula del estánico; números de oxidación del estaño; Sn 2+; Sn 4+; cómo se llama Sn
+R: El estaño (Sn) tiene números de oxidación 2+ y 4+.
+• Estanoso: Sn²⁺ (el menor, -oso)
+• Estánico: Sn⁴⁺ (el mayor, -ico)
+
+P: ¿Qué es platinoso y platínico?
+O: fórmula del platinoso; fórmula del platínico; números de oxidación del platino; Pt 2+; Pt 4+; cómo se llama Pt
+R: El platino (Pt) tiene números de oxidación 2+ y 4+.
+• Platinoso: Pt²⁺ (el menor, -oso)
+• Platínico: Pt⁴⁺ (el mayor, -ico)
+
+P: ¿Qué es carbonoso y carbónico?
+O: fórmula del carbonoso; fórmula del carbónico; números de oxidación del carbono; C 2+; C 4+; cómo se llama C
+R: El carbono (C) tiene números de oxidación 2+ y 4+.
+• Carbonoso: C²⁺ (el menor, -oso)
+• Carbónico: C⁴⁺ (el mayor, -ico)
+
+P: ¿Qué es germanioso y germánico?
+O: fórmula del germanioso; fórmula del germánico; números de oxidación del germanio; Ge 2+; Ge 4+; cómo se llama Ge
+R: El germanio (Ge) tiene números de oxidación 2+ y 4+.
+• Germanioso: Ge²⁺ (el menor, -oso)
+• Germánico: Ge⁴⁺ (el mayor, -ico)
+
+P: ¿Qué es bismutoso y bismútico?
+O: fórmula del bismutoso; fórmula del bismútico; números de oxidación del bismuto; Bi 3+; Bi 5+; cómo se llama Bi
+R: El bismuto (Bi) tiene números de oxidación 3+ y 5+.
+• Bismutoso: Bi³⁺ (el menor, -oso)
+• Bismútico: Bi⁵⁺ (el mayor, -ico)
+
+P: ¿Qué es arsenioso y arsénico?
+O: fórmula del arsenioso; fórmula del arsénico; números de oxidación del arsénico; As 3+; As 5+; cómo se llama As
+R: El arsénico (As) tiene números de oxidación 3+ y 5+.
+• Arsenioso: As³⁺ (el menor, -oso)
+• Arsénico: As⁵⁺ (el mayor, -ico)
+
+P: ¿Qué es antimonioso y antimónico?
+O: fórmula del antimonioso; fórmula del antimónico; números de oxidación del antimonio; Sb 3+; Sb 5+; cómo se llama Sb
+R: El antimonio (Sb) tiene números de oxidación 3+ y 5+.
+• Antimonioso: Sb³⁺ (el menor, -oso)
+• Antimónico: Sb⁵⁺ (el mayor, -ico)
+
+P: ¿Qué es nitroso y nítrico?
+O: fórmula del nitroso; fórmula del nítrico; números de oxidación del nitrógeno; N 3+; N 5+; cómo se llama N
+R: El nitrógeno (N) tiene números de oxidación 3+ y 5+.
+• Nitroso: N³⁺ (el menor, -oso)
+• Nítrico: N⁵⁺ (el mayor, -ico)
+
+P: ¿Qué es fosforoso y fosfórico?
+O: fórmula del fosforoso; fórmula del fosfórico; números de oxidación del fósforo; P 3+; P 5+; cómo se llama P
+R: El fósforo (P) tiene números de oxidación 3+ y 5+.
+• Fosforoso: P³⁺ (el menor, -oso)
+• Fosfórico: P⁵⁺ (el mayor, -ico)
+
+P: ¿Cuáles son los números de oxidación del cloro?
+O: hipocloroso; cloroso; clórico; perclórico; cloro como catión; Cl 1+ 3+ 5+ 7+
+R: El cloro (Cl) como catión tiene 1+, 3+, 5+ y 7+:
+• Hipocloroso: Cl¹⁺
+• Cloroso: Cl³⁺
+• Clórico: Cl⁵⁺
+• Perclórico: Cl⁷⁺
+Como anión es Cl¹⁻.
+
+P: ¿Cuáles son los números de oxidación del bromo?
+O: hipobromoso; bromoso; brómico; perbrómico; bromo como catión; Br 1+ 3+ 5+ 7+
+R: El bromo (Br) como catión tiene 1+, 3+, 5+ y 7+:
+• Hipobromoso: Br¹⁺
+• Bromoso: Br³⁺
+• Brómico: Br⁵⁺
+• Perbrómico: Br⁷⁺
+Como anión es Br¹⁻.
+
+P: ¿Cuáles son los números de oxidación del yodo?
+O: hipoyodoso; yodoso; yódico; peryódico; yodo como catión; I 1+ 3+ 5+ 7+
+R: El yodo (I) como catión tiene 1+, 3+, 5+ y 7+:
+• Hipoyodoso: I¹⁺
+• Yodoso: I³⁺
+• Yódico: I⁵⁺
+• Peryódico: I⁷⁺
+Como anión es I¹⁻.
+
+P: ¿Cuáles son los números de oxidación del vanadio?
+O: números de oxidación de V; estados de oxidación del vanadio; vanadio V
+R: El vanadio (V) tiene números de oxidación 2+, 3+, 4+ y 5+.
+
+P: ¿Cuáles son los números de oxidación del manganeso?
+O: números de oxidación de Mn; estados de oxidación del manganeso; manganeso Mn
+R: El manganeso (Mn) tiene números de oxidación 2+, 3+, 4+, 6+ y 7+.
+
+P: ¿Cuáles son los números de oxidación del molibdeno?
+O: números de oxidación de Mo; estados de oxidación del molibdeno; molibdeno Mo
+R: El molibdeno (Mo) tiene números de oxidación 2+, 3+, 4+, 5+ y 6+.
+
+P: ¿Cuáles son los números de oxidación del cromo?
+O: números de oxidación de Cr; estados de oxidación del cromo; cromo Cr
+R: El cromo (Cr) tiene números de oxidación 2+, 3+ y 6+.
+
+P: ¿Cuáles son los números de oxidación del azufre?
+O: números de oxidación de S; estados de oxidación del azufre; azufre S
+R: El azufre (S) tiene números de oxidación 2+, 4+ y 6+.
+
+P: ¿Cuáles son los números de oxidación del selenio?
+O: números de oxidación de Se; estados de oxidación del selenio; selenio Se
+R: El selenio (Se) tiene números de oxidación 2+, 4+ y 6+.
+
+P: ¿Cuáles son los números de oxidación del telurio?
+O: números de oxidación de Te; estados de oxidación del telurio; telurio Te
+R: El telurio (Te) tiene números de oxidación 2+, 4+ y 6+.
