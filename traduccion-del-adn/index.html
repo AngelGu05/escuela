@@ -548,22 +548,48 @@ body{background:var(--bg)}
  .spd{width:100%;justify-content:space-between}
  .seg button{padding:9px 12px;font-size:.85rem}
  #quizBtn{width:100%;justify-content:center;padding:11px}
- /* la explicación de cada pieza sale como hoja desde abajo */
- #defCard:not(:empty){position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:25;padding:0 8px 8px;max-height:58vh;overflow:auto;animation:sheetIn .22s ease-out}
- #defCard .card.def{border-radius:16px;box-shadow:0 -18px 40px -12px rgba(0,0,0,.85);background:rgba(15,19,25,.98);padding-top:22px}
- #defCard .card.def::before{content:"";position:absolute;top:8px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:var(--rule)}
- #defCard .def .close{top:8px;right:8px;width:40px;height:40px;font-size:1.5rem}
  /* toques más cómodos */
  .chip{padding:8px 13px}
  .cacts .btn{flex:1 1 auto;justify-content:center;padding:10px 12px}
  .pq .ob button{padding:13px 14px}
  .toc{top:var(--hh)}
 }
-@keyframes sheetIn{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
-@media (prefers-reduced-motion:reduce){#defCard:not(:empty){animation:none}}
 /* celular acostado: la cabecera no se queda fija */
 @media (max-height:500px) and (orientation:landscape){header{position:static}.toc{top:0}}
 body.fslock header{display:none}
+
+/* ===== celular: tarjeta desde abajo, dibujo y explicación lado a lado, pieza resaltada ===== */
+#dia.dim .hit:not(.sel){filter:brightness(.42) saturate(.7)}
+.morebtn{display:none}
+@media (max-width:719px) and (orientation:portrait){
+ #defCard:not(:empty){position:fixed;left:0;right:0;bottom:var(--navh,0px);z-index:40;padding:0 8px calc(8px + env(safe-area-inset-bottom,0px));animation:sheetIn .22s ease-out}
+ #defCard .card.def{border-radius:16px;box-shadow:0 -18px 40px -12px rgba(0,0,0,.85);background:rgba(15,19,25,.98);padding:24px 16px 12px;max-height:40vh;overflow:hidden;transition:transform .15s}
+ #defCard.full .card.def{max-height:78vh;overflow:auto}
+ #defCard .card.def::before{content:"";position:absolute;top:8px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:var(--rule)}
+ #defCard .def .close{top:4px;right:4px;width:42px;height:42px;font-size:1.5rem}
+ #defCard:not(.full) .def .lab.h,#defCard:not(.full) .def .lab.h+p,#defCard:not(.full) .def .lab.n,#defCard:not(.full) .def .lab.n+p,#defCard:not(.full) .def .warn{display:none}
+ #defCard:not(.full) .def .lab.q+p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+ #defCard .morebtn{display:flex;width:100%;justify-content:center;margin-top:10px;padding:10px}
+}
+@keyframes sheetIn{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){#defCard:not(:empty){animation:none}}
+@media (orientation:landscape) and (max-height:520px){
+ header{position:static}
+ .proc{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px}
+ .panel{position:sticky;top:8px;max-height:calc(100vh - 16px);overflow:auto;gap:10px}
+ #dia{min-width:620px}
+ .panel .card{padding:14px}.panel h2{font-size:1.15rem}
+}
+@media (orientation:landscape){
+ .stagecard.fs.hasdef{padding-right:calc(min(340px,36vw) + env(safe-area-inset-right,0px))}
+ .stagecard.fs.hasdef .fsdef{top:0;right:0;bottom:0;width:calc(min(340px,36vw) + env(safe-area-inset-right,0px));max-height:none;height:100%;padding:10px calc(10px + env(safe-area-inset-right,0px)) 10px 10px;background:var(--surface);border-left:1px solid var(--line)}
+ .stagecard.fs.hasdef .fsdef .card{border:0;padding:6px 4px;background:transparent}
+}
+@media (orientation:portrait) and (max-width:719px){.stagecard.fs .fsdef{top:auto;bottom:0;left:0;right:0;width:auto;max-height:45%}}
+.rotToast{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:70;display:flex;gap:8px;align-items:center;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:8px 8px 8px 14px;box-shadow:0 10px 30px -10px rgba(0,0,0,.8);font-weight:700;max-width:calc(100% - 24px)}
+
+:root{--navh:0px}
+@media (max-width:640px){:root{--navh:calc(66px + env(safe-area-inset-bottom,0px))}}
 
 </style>
 
@@ -1333,7 +1359,7 @@ function renderPanel(){
 function pick(id){
  if(quiz){quizAnswer(id);return}
  pause();sel=sel===id?null:id;draw();renderPanel();
- if(sel&&window.innerWidth<1020&&window.innerWidth>720)$('#defCard').scrollIntoView({behavior:'smooth',block:'nearest'});
+ if(sel&&window.innerWidth<1020&&!matchMedia('(max-width:719px) and (orientation:portrait)').matches&&!matchMedia('(orientation:landscape) and (max-height:520px)').matches)$('#defCard').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 $('#dia').addEventListener('pointerdown',e=>{const g=e.target.closest('.hit');if(g){e.preventDefault();pick(g.dataset.id)}});
 $('#dia').addEventListener('keydown',e=>{const g=e.target.closest('.hit');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(g.dataset.id)}});
@@ -1910,6 +1936,42 @@ function stepActs(c){return `<div class="cacts"><button class="btn sm" type="but
  b.onclick=()=>{const on=!card.classList.contains('zoom');card.classList.toggle('zoom',on);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Ver el dibujo completo':'Acercar el dibujo');b.title=on?'Ver completo':'Acercar';draw();
   if(on){const sc=$('#scroller');sc.scrollLeft=focusX(T)/1000*sc.scrollWidth-sc.clientWidth/2}};
 })();
+
+/* ---------- celular: tarjeta desde abajo, dibujo y explicación lado a lado, pieza centrada ---------- */
+(function(){
+ const dc=$('#defCard'),card=$('.stagecard'),sc=$('#scroller'),fd=$('#fsDef');
+ const mqP=matchMedia('(max-width:719px) and (orientation:portrait)'),mqL=matchMedia('(orientation:landscape) and (max-height:520px)');
+ let lastSel=null,pend=null,pendY=null;
+ const moreTxt=()=>{const mb=dc.querySelector('.morebtn');if(mb)mb.textContent=dc.classList.contains('full')?'Ver menos':'Ver más'};
+ const r0=renderPanel;renderPanel=function(){r0();
+  if(sel!==lastSel){dc.classList.remove('full');lastSel=sel}
+  const d=dc.querySelector('.card.def');if(d&&!d.querySelector('.morebtn'))d.insertAdjacentHTML('beforeend','<button class="btn morebtn" type="button" data-more>Ver más</button>');moreTxt();};
+ const d0=draw;draw=function(){d0();$('#dia').classList.toggle('dim',!!sel&&!quiz)};
+ new MutationObserver(()=>card.classList.toggle('hasdef',card.classList.contains('fs')&&!fd.hidden)).observe(fd,{attributes:true,attributeFilter:['hidden']});
+ dc.addEventListener('click',e=>{if(e.target.closest('[data-more]')){dc.classList.toggle('full');moreTxt()}});
+ let y0=null;
+ dc.addEventListener('touchstart',e=>{if(!mqP.matches)return;const d=dc.querySelector('.card.def');if(!d||d.scrollTop>0)return;y0=e.touches[0].clientY},{passive:true});
+ dc.addEventListener('touchmove',e=>{if(y0==null)return;const dy=e.touches[0].clientY-y0,d=dc.querySelector('.card.def');if(d)d.style.transform=dy>0?`translateY(${dy}px)`:''},{passive:true});
+ dc.addEventListener('touchend',e=>{if(y0==null)return;const dy=e.changedTouches[0].clientY-y0;y0=null;const d=dc.querySelector('.card.def');if(d)d.style.transform='';
+  if(dy>70){sel=null;draw();renderPanel()}else if(dy<-50&&!dc.classList.contains('full')){dc.classList.add('full');moreTxt()}});
+ $('#dia').addEventListener('pointerdown',e=>{const g=e.target.closest('.hit');if(!g){pend=pendY=null;return}const r=g.getBoundingClientRect();pend=r.left+r.width/2;pendY=r.top+r.height/2},{capture:true});
+ const p0=pick;pick=function(id){p0(id);if(!sel||quiz){pend=pendY=null;return}
+  if(sc.scrollWidth>sc.clientWidth+4){let cx=pend;if(cx==null){const g=$('#dia .hit.sel');if(g){const r=g.getBoundingClientRect();cx=r.left+r.width/2}}
+   if(cx!=null){const s=sc.getBoundingClientRect();sc.scrollTo({left:sc.scrollLeft+cx-(s.left+s.width/2),behavior:'smooth'})}}
+  let cy=pendY;pend=pendY=null;
+  if(mqP.matches&&!card.classList.contains('fs')){
+   if(cy==null){const g=$('#dia .hit.sel');if(g){const r=g.getBoundingClientRect();cy=r.top+r.height/2}}
+   if(cy!=null){const hh=$('header').offsetHeight,st=dc.getBoundingClientRect().top,target=hh+(st-hh)/2,d=cy-target;
+    if(Math.abs(d)>24)window.scrollBy({top:d,behavior:'smooth'})}}
+  else if(mqL.matches&&!card.classList.contains('fs')){const t=card.getBoundingClientRect().top-4;if(Math.abs(t)>16)window.scrollBy({top:t,behavior:'smooth'})}};
+ let shown=false;
+ function toast(){if(shown||$('#v-proceso').hidden||card.classList.contains('fs')||!mqL.matches)return;shown=true;
+  const t=document.createElement('div');t.className='rotToast';t.setAttribute('role','status');
+  t.innerHTML='<span>¿Ver la animación en pantalla completa?</span><button class="btn pri" type="button">Sí</button><button class="btn" type="button" aria-label="Cerrar">✕</button>';
+  document.body.appendChild(t);const [a,b]=t.querySelectorAll('button');const kill=()=>t.remove();a.onclick=()=>{kill();$('#fsBtn').click()};b.onclick=kill;setTimeout(kill,7000)}
+ const onL=e=>{if(e.matches)toast()};mqL.addEventListener?mqL.addEventListener('change',onL):mqL.addListener(onL);
+})();
+
 
 let leerDone=false,leerObs=null;
 function compCard(id,i){const d=DEF[id];const role=i!=null&&d.r&&d.r[i];
